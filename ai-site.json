@@ -1,0 +1,18 @@
+{
+  "name": "emirhaneracar.studio",
+  "language": "tr",
+  "instructions": "AGENTS.md",
+  "repository": "https://github.com/emirhanas2/emirhanas2.github.io",
+  "branch": "main",
+  "url": "https://emirhanas2.github.io/",
+  "admin": "https://emirhanas2.github.io/admin/",
+  "catalogSource": "data/catalog.json",
+  "catalogMirror": "catalog.js",
+  "assetsRoot": "assets/",
+  "addVideoCommand": "python3 tools/add-video.py",
+  "dryRunFlag": "--dry-run",
+  "publishFlag": "--publish",
+  "authentication": "Existing authorized GitHub connection; never store credentials in the repository",
+  "hosting": "GitHub Pages from main branch root",
+  "categories": ["oyun", "futbol", "finans", "sinematik", "arsiv", "produksiyon"]
+}

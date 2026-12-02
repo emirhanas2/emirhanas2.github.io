@@ -1,0 +1,4 @@
+.portfolio-edit.lock
+data/catalog.json.tmp
+catalog.js.tmp
+__pycache__/
