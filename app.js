@@ -1,4 +1,29 @@
 const films = window.PORTFOLIO_FILMS || [];
+const featuredGrid = document.querySelector('.featured-grid');
+if (featuredGrid) {
+  featuredGrid.replaceChildren();
+  films.filter(f => f.featured).forEach(film => {
+    const article = document.createElement('article'); article.className = 'featured-card';
+    const button = document.createElement('button'); button.className = 'featured-cover'; button.dataset.video = film.id;
+    button.setAttribute('aria-label', `${film.title} videosunu izle`);
+    if (film.poster) { const img = document.createElement('img'); img.src = `assets/${film.poster}`; img.alt = `${film.title} video kapağı`; img.loading = 'lazy'; img.width = 1280; img.height = 720; button.append(img); }
+    const kind = document.createElement('span'); kind.className = 'featured-kind'; kind.textContent = film.label;
+    const play = document.createElement('span'); play.className = 'featured-play'; play.textContent = '▶'; play.setAttribute('aria-hidden','true'); button.append(kind, play);
+    if (film.duration) { const duration = document.createElement('span'); duration.className = 'featured-duration'; duration.textContent = `${Math.floor(film.duration / 60)}:${String(Math.floor(film.duration % 60)).padStart(2,'0')}`; button.append(duration); }
+    const copy = document.createElement('div'); copy.className = 'featured-copy';
+    const title = document.createElement('h3'); title.textContent = film.title;
+    const role = document.createElement('p'); role.className = 'featured-role'; role.textContent = film.detail;
+    const description = document.createElement('p'); description.textContent = film.description || '';
+    copy.append(title,role,description); article.append(button,copy); featuredGrid.append(article);
+  });
+  document.querySelector('#one-cikanlar').hidden = !featuredGrid.children.length;
+}
+document.querySelectorAll('.hero-poster[data-video]').forEach(button => {
+  const film = films.find(f => f.id === button.dataset.video);
+  if (!film) { button.hidden = true; return; }
+  button.setAttribute('aria-label', `${film.title} videosunu izle`);
+  if (film.poster) { const img = button.querySelector('img'); img.src = `assets/${film.poster}`; img.alt = `${film.title} video kapağı`; }
+});
 const grid = document.querySelector('#video-grid');
 const countLabel = document.querySelector('#result-count');
 const normalise = value => value.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
@@ -77,6 +102,8 @@ document.querySelectorAll('[data-video]').forEach(button => button.addEventListe
   dialog.classList.toggle('landscape-player', Boolean(film.landscape));
   document.querySelector('#player-title').textContent = film.title;
   document.querySelector('#player-category').textContent = `${film.label} · ${film.detail}`;
+  document.querySelector('#player-description').textContent = film.description || '';
+  document.querySelector('#player-description').hidden = !film.description;
   document.querySelector('#video-error').hidden = true;
   const local = Boolean(film.localVideo);
   video.hidden = !local; driveFrame.hidden = local; driveLink.hidden = local;
