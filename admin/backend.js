@@ -65,7 +65,7 @@
   document.addEventListener('DOMContentLoaded',()=>{
     document.querySelector('#connect-form').onsubmit=async e=>{e.preventDefault();const button=document.querySelector('#connect'),field=document.querySelector('#access-key'),note=document.querySelector('#connect-error');button.disabled=true;note.textContent='GitHub hesabı doğrulanıyor…';token=field.value.trim();
       try{const user=await api('user');if(user.login.toLowerCase()!==OWNER)throw Error('Bu panel yalnızca emirhanas2 hesabının portfolyosunu yönetir.');const live=await remote();let saved;try{saved=JSON.parse(localStorage.getItem(STORE))}catch{}
-        draft=saved?.rows?saved:live;validate(draft.rows);
+        draft=saved?.rows && (saved.dirty || saved.pendingCommit || saved.base===live.base)?saved:live;validate(draft.rows);
         if(draft.pendingCommit&&live.base===draft.pendingCommit){draft={...live,publishStatus:{phase:'building',sha:live.base,message:'Kaydedilen yayın kontrol ediliyor…'}};}
         status=draft.publishStatus||{phase:'idle'};if(status.phase==='uploading')status={phase:'error',message:'Önceki yükleme yarım kalmış. Taslağın duruyor; yeniden yayınlayabilirsin.'};persist(draft);await preload();field.value='';document.querySelector('#login').hidden=true;document.querySelector('main').inert=false;document.querySelector('header').inert=false;document.querySelector('#logout').hidden=false;unlock();
       }catch(err){token='';note.textContent=err.message;}finally{button.disabled=false}
