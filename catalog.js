@@ -872,42 +872,6 @@ window.PORTFOLIO_FILMS = [
     "generatedCover": true
   },
   {
-    "id": "1LrxZ7UC3vGpEPdA2DnoTgIf4VjcCCgMt",
-    "driveId": "1LrxZ7UC3vGpEPdA2DnoTgIf4VjcCCgMt",
-    "title": "Referans video 1",
-    "category": "arsiv",
-    "label": "Denemeler & referanslar",
-    "detail": "Referans dosyası",
-    "poster": "generated/reference1.webp",
-    "filename": "video1_gnhlnzT18s8.mp4",
-    "folder": "reverse_analysis",
-    "generatedCover": true
-  },
-  {
-    "id": "1fwydngfKIU_U8cdLC_5D_jxwRUMr4U3f",
-    "driveId": "1fwydngfKIU_U8cdLC_5D_jxwRUMr4U3f",
-    "title": "Referans video 2",
-    "category": "arsiv",
-    "label": "Denemeler & referanslar",
-    "detail": "Referans dosyası",
-    "poster": "generated/reference2.webp",
-    "filename": "video2_kSHMhrcBgvc.mp4",
-    "folder": "reverse_analysis",
-    "generatedCover": true
-  },
-  {
-    "id": "15va87QWFekZI8E4sL-S79uLJgjN7MQHC",
-    "driveId": "15va87QWFekZI8E4sL-S79uLJgjN7MQHC",
-    "title": "Referans video 3",
-    "category": "arsiv",
-    "label": "Denemeler & referanslar",
-    "detail": "Referans dosyası",
-    "poster": "generated/reference3.webp",
-    "filename": "video3_sZYePl9PEGg.mp4",
-    "folder": "reverse_analysis",
-    "generatedCover": true
-  },
-  {
     "id": "corba",
     "title": "Çabuk Çorba",
     "label": "Absürt komedi",
