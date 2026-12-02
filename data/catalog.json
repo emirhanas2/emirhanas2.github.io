@@ -83,17 +83,6 @@
     "folder": "videolar"
   },
   {
-    "id": "1APtODnq5qD8DytimV1wIbGc5Om0S5PUp",
-    "driveId": "1APtODnq5qD8DytimV1wIbGc5Om0S5PUp",
-    "title": "CS:GO Lotto skandalı",
-    "category": "oyun",
-    "label": "Oyun hikâyeleri",
-    "detail": "Stickman anlatım",
-    "poster": "covers/1JZEf_myFaUzFO698-oDYMOw7FQeVDODJ.png",
-    "filename": "05_CSGO_Lotto_Scandal_StickmanTalker_60fps.mp4",
-    "folder": "videolar"
-  },
-  {
     "id": "1WqpBKLcvAoFDS0muzPyHbdI-nGAFVIVb",
     "driveId": "1WqpBKLcvAoFDS0muzPyHbdI-nGAFVIVb",
     "title": "Crytek & Crysis",
@@ -248,17 +237,6 @@
     "folder": "videolar"
   },
   {
-    "id": "1agYP73x6-y6YsKPAaZhxuSeHHRj5iHNA",
-    "driveId": "1agYP73x6-y6YsKPAaZhxuSeHHRj5iHNA",
-    "title": "Adriano",
-    "category": "futbol",
-    "label": "Kayıt Dışı Futbol",
-    "detail": "Video kurgu",
-    "poster": "covers/18US0GohnqsJOV3KJ1zfg0RrIJs0FaMja.jpg",
-    "filename": "adriano_kayit_disi.mp4",
-    "folder": "videolar"
-  },
-  {
     "id": "1CPKIUIfC-ar7NWeVxww1YKbzA8E06buh",
     "driveId": "1CPKIUIfC-ar7NWeVxww1YKbzA8E06buh",
     "title": "Adriano",
@@ -331,9 +309,10 @@
     "category": "finans",
     "label": "Finans hikâyeleri",
     "detail": "Video kurgu",
-    "poster": null,
+    "poster": "generated/kastelli.webp",
     "filename": "banker-kastelli.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "generatedCover": true
   },
   {
     "id": "15oeDULk9Z2V2gu5Om6LBxTViD0ckUyoS",
@@ -402,28 +381,6 @@
     "folder": "videolar"
   },
   {
-    "id": "1zbNoRNN0pAx38_Ubi3f0Kj-UDO6XScPK",
-    "driveId": "1zbNoRNN0pAx38_Ubi3f0Kj-UDO6XScPK",
-    "title": "Devil May Cry",
-    "category": "oyun",
-    "label": "Oyun hikâyeleri",
-    "detail": "Video kurgu",
-    "poster": "covers/18n6PrP1u9vUDKZvNjVBr4fAbEsNbzWGt.png",
-    "filename": "devil-may-cry.mp4",
-    "folder": "videolar"
-  },
-  {
-    "id": "1C5DIJFBAUZTvHfbbdrFluj8_utIHNYbU",
-    "driveId": "1C5DIJFBAUZTvHfbbdrFluj8_utIHNYbU",
-    "title": "Dilan Polat",
-    "category": "finans",
-    "label": "Finans hikâyeleri",
-    "detail": "Haber kurgusu",
-    "poster": "covers/16r54moRa3YMj24fLKgyAnzPCYDlF5H1k.jpg",
-    "filename": "dilan_polat_caption_news_master.mp4",
-    "folder": "videolar"
-  },
-  {
     "id": "1tJA-D1Gh_DUF1kMwxmhzh9CybavvrDYB",
     "driveId": "1tJA-D1Gh_DUF1kMwxmhzh9CybavvrDYB",
     "title": "Dilan Polat",
@@ -432,17 +389,6 @@
     "detail": "Video kurgu",
     "poster": "covers/16r54moRa3YMj24fLKgyAnzPCYDlF5H1k.jpg",
     "filename": "dilan_polat_finans_hikayesi_final.mp4",
-    "folder": "videolar"
-  },
-  {
-    "id": "1aFvkKrXN6vas1_kIQeth1mRiddYdTEew",
-    "driveId": "1aFvkKrXN6vas1_kIQeth1mRiddYdTEew",
-    "title": "Dilan Polat",
-    "category": "finans",
-    "label": "Finans hikâyeleri",
-    "detail": "Remotion kurgu",
-    "poster": "covers/1kY1jFljgtLwfBZCMkN77C45Zg3sOESoC.jpg",
-    "filename": "dilan_polat_remotion_final.mp4",
     "folder": "videolar"
   },
   {
@@ -523,28 +469,6 @@
     "folder": "videolar"
   },
   {
-    "id": "1zTXJWJN2m4F61CNMXI_rz5wf87RGqMhP",
-    "driveId": "1zTXJWJN2m4F61CNMXI_rz5wf87RGqMhP",
-    "title": "Fallout 3: Tren",
-    "category": "oyun",
-    "label": "Oyun hikâyeleri",
-    "detail": "Video kurgu",
-    "poster": "covers/1DY2PiuEv_hS1MKCsjrpqdpjvDFtTlbGk.png",
-    "filename": "fallout3-tren.mp4",
-    "folder": "videolar"
-  },
-  {
-    "id": "1lMz-1H4cswdTo4JbvGbMtjKwGZAc1gdu",
-    "driveId": "1lMz-1H4cswdTo4JbvGbMtjKwGZAc1gdu",
-    "title": "Film",
-    "category": "arsiv",
-    "label": "Denemeler & referanslar",
-    "detail": "Arşiv dosyası",
-    "poster": null,
-    "filename": "film.mp4",
-    "folder": "videolar"
-  },
-  {
     "id": "1hUmZ-HrHnIPVgE0OJbiA1sjYXy3Hm6RY",
     "driveId": "1hUmZ-HrHnIPVgE0OJbiA1sjYXy3Hm6RY",
     "title": "Galeri / 03:42",
@@ -556,17 +480,6 @@
     "folder": "videolar"
   },
   {
-    "id": "189xD_aa9UtzFBLJJQ4SR2a-aQDhi1RdP",
-    "driveId": "189xD_aa9UtzFBLJJQ4SR2a-aQDhi1RdP",
-    "title": "Oyun tarihi",
-    "category": "oyun",
-    "label": "Oyun hikâyeleri",
-    "detail": "Video kurgu",
-    "poster": "covers/1IQDH4wU4ocQXNbpZGjIntlJukX0g9bkT.png",
-    "filename": "GamingHistoryVideo.mp4",
-    "folder": "videolar"
-  },
-  {
     "id": "10mln3As8omxolRLA-kbCxKe-ycCUh0uy",
     "driveId": "10mln3As8omxolRLA-kbCxKe-ycCUh0uy",
     "title": "Gheorghe Hagi",
@@ -575,28 +488,6 @@
     "detail": "Video kurgu",
     "poster": "covers/17OxPh3iDVSOCtdoFUQYHHEZY4yzOcDcs.jpg",
     "filename": "gheorghe_hagi_kayit_disi.mp4",
-    "folder": "videolar"
-  },
-  {
-    "id": "1mSycBpnLRik0tyUfY3NgzwRa7Cg7XJwl",
-    "driveId": "1mSycBpnLRik0tyUfY3NgzwRa7Cg7XJwl",
-    "title": "GTA: Çıldıran polis",
-    "category": "oyun",
-    "label": "Oyun hikâyeleri",
-    "detail": "Video kurgu",
-    "poster": "covers/1vnyCSBuHv-a-0JywnpdzGCAO94lCXqtx.png",
-    "filename": "gta-polis.mp4",
-    "folder": "videolar"
-  },
-  {
-    "id": "1EHk98JHjdMR8zWi0mlgb3YfsOsVqgKQy",
-    "driveId": "1EHk98JHjdMR8zWi0mlgb3YfsOsVqgKQy",
-    "title": "GTA 6: Simülasyon",
-    "category": "oyun",
-    "label": "Oyun hikâyeleri",
-    "detail": "Video kurgu",
-    "poster": "covers/1oNuFdNxa4Blei4RViO0g_IRK1bNN9ARS.png",
-    "filename": "gta6-simulasyon.mp4",
     "folder": "videolar"
   },
   {
@@ -622,17 +513,6 @@
     "folder": "videolar"
   },
   {
-    "id": "1c383oQJ5Jjj6RfvZfVlbyvtv6U6_ScGG",
-    "driveId": "1c383oQJ5Jjj6RfvZfVlbyvtv6U6_ScGG",
-    "title": "Hitman: Uçan çanta",
-    "category": "oyun",
-    "label": "Oyun hikâyeleri",
-    "detail": "Video kurgu",
-    "poster": "covers/1BivLUmUkYEF_sbHoJ2g4-3UrmQb0yOcI.png",
-    "filename": "hitman-canta.mp4",
-    "folder": "videolar"
-  },
-  {
     "id": "1yZjiha5J-yyM2EjAQjC84KJrpjgakKHZ",
     "driveId": "1yZjiha5J-yyM2EjAQjC84KJrpjgakKHZ",
     "title": "İhlas Finans",
@@ -641,17 +521,6 @@
     "detail": "Remotion kurgu",
     "poster": "covers/1w2roMCiDlh6FU-2D_GZ_sgeKzDNExmFu.jpg",
     "filename": "ihlas_finans_remotion_final.mp4",
-    "folder": "videolar"
-  },
-  {
-    "id": "1lVDdO5O3nOmTkD0XsiFoqvhxQ9ez8hjH",
-    "driveId": "1lVDdO5O3nOmTkD0XsiFoqvhxQ9ez8hjH",
-    "title": "İmar Bankası",
-    "category": "finans",
-    "label": "Finans hikâyeleri",
-    "detail": "Kopya",
-    "poster": "covers/1sh7VGMj0sKzkGE91-WIAaFyG_Mqyfn5p.jpg",
-    "filename": "imar_bankasi_finans_hikayesi_final kopyası.mp4",
     "folder": "videolar"
   },
   {
@@ -688,17 +557,6 @@
     "folder": "videolar"
   },
   {
-    "id": "1gLo1lvnOv-NsT0HBZ8rXMDxUyc7--T6E",
-    "driveId": "1gLo1lvnOv-NsT0HBZ8rXMDxUyc7--T6E",
-    "title": "Kombassan Holding",
-    "category": "finans",
-    "label": "Finans hikâyeleri",
-    "detail": "Video kurgu",
-    "poster": "covers/14WcEESGMrXiU06vPTPY_fcr8_N9J0vEQ.jpg",
-    "filename": "kombassan_holding_final.mp4",
-    "folder": "videolar"
-  },
-  {
     "id": "1zHUzWTQ5ChR1Ckw4SPZKG58qWt4ZJmn5",
     "driveId": "1zHUzWTQ5ChR1Ckw4SPZKG58qWt4ZJmn5",
     "title": "Kombassan Holding",
@@ -732,28 +590,6 @@
     "folder": "videolar"
   },
   {
-    "id": "1uIVZaYTin0VbthrS4H12tDSzJTT0GFDk",
-    "driveId": "1uIVZaYTin0VbthrS4H12tDSzJTT0GFDk",
-    "title": "Minecraft: Creeper",
-    "category": "oyun",
-    "label": "Oyun hikâyeleri",
-    "detail": "Video kurgu",
-    "poster": "covers/1H_whPozFS53igY_ziatwuUz-sdxXjgaQ.png",
-    "filename": "minecraft-creeper.mp4",
-    "folder": "videolar"
-  },
-  {
-    "id": "1cLrimMufsDxymbHtw1MlAqJvQostJimR",
-    "driveId": "1cLrimMufsDxymbHtw1MlAqJvQostJimR",
-    "title": "Mortal Kombat: Ermac",
-    "category": "oyun",
-    "label": "Oyun hikâyeleri",
-    "detail": "Video kurgu",
-    "poster": "covers/12faGmTKHxmJh9TPhpOwF_b3xhXZEsKQl.png",
-    "filename": "mk-ermac.mp4",
-    "folder": "videolar"
-  },
-  {
     "id": "1bG-E6Sjyzfen-jW_K6dsdaX1MXnvKdbr",
     "driveId": "1bG-E6Sjyzfen-jW_K6dsdaX1MXnvKdbr",
     "title": "Fernando Muslera",
@@ -782,9 +618,10 @@
     "category": "arsiv",
     "label": "Denemeler & referanslar",
     "detail": "Arşiv dosyası",
-    "poster": null,
+    "poster": "generated/preview.webp",
     "filename": "preview.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "generatedCover": true
   },
   {
     "id": "1ljy5U5cVl6qiUKqvwDzAZKt039up2KfQ",
@@ -853,28 +690,6 @@
     "folder": "videolar"
   },
   {
-    "id": "1d7AaAktPyWoBNRK6KWY-nb82RdL9ZG_2",
-    "driveId": "1d7AaAktPyWoBNRK6KWY-nb82RdL9ZG_2",
-    "title": "Street Fighter II: Kombo",
-    "category": "oyun",
-    "label": "Oyun hikâyeleri",
-    "detail": "Video kurgu",
-    "poster": "covers/1oTjr40_2oILwOZaG70xp-1nuSCSOatft.png",
-    "filename": "sf2-combo.mp4",
-    "folder": "videolar"
-  },
-  {
-    "id": "1l9wef-SfRBoGBzVqLi5wF1qALF4mUyM7",
-    "driveId": "1l9wef-SfRBoGBzVqLi5wF1qALF4mUyM7",
-    "title": "Skyrim: Dev uzay programı",
-    "category": "oyun",
-    "label": "Oyun hikâyeleri",
-    "detail": "Video kurgu",
-    "poster": "covers/10l8-FM7-zJ_JYDEbBIinSSbCCZM0jxYv.png",
-    "filename": "skyrim-giant.mp4",
-    "folder": "videolar"
-  },
-  {
     "id": "17GDfdAjiiT9dcMl_B-LjxrK7m-UKuxsp",
     "driveId": "17GDfdAjiiT9dcMl_B-LjxrK7m-UKuxsp",
     "title": "Süleyman Seba",
@@ -903,9 +718,10 @@
     "category": "arsiv",
     "label": "Denemeler & referanslar",
     "detail": "Arşiv dosyası",
-    "poster": null,
+    "poster": "generated/tactics.webp",
     "filename": "tactics_demo.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "generatedCover": true
   },
   {
     "id": "1DiRDNS_7lPP_GIPSdolgXaEaxhK6Bbdn",
@@ -1002,9 +818,10 @@
     "category": "arsiv",
     "label": "Denemeler & referanslar",
     "detail": "Arşiv dosyası",
-    "poster": null,
+    "poster": "generated/video.webp",
     "filename": "video.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "generatedCover": true
   },
   {
     "id": "1VbPT54GBd3JlIE2aRFfo9csBWeZFD2FX",
@@ -1013,9 +830,10 @@
     "category": "sinematik",
     "label": "Sinematik hikâyeler",
     "detail": "Video kurgu",
-    "poster": null,
+    "poster": "generated/nightbus.webp",
     "filename": "Hat00_GeceOtobusu_Short.mp4",
-    "folder": "Hat00_GeceOtobusu"
+    "folder": "Hat00_GeceOtobusu",
+    "generatedCover": true
   },
   {
     "id": "1P9umdd-VKkthjyVDB6eIwbRrlYQjxGiT",
@@ -1024,9 +842,10 @@
     "category": "sinematik",
     "label": "Sinematik hikâyeler",
     "detail": "Video kurgu",
-    "poster": null,
+    "poster": "generated/hotel.webp",
     "filename": "Oda404_GeceOteli_Short.mp4",
-    "folder": "Oda404_GeceOteli"
+    "folder": "Oda404_GeceOteli",
+    "generatedCover": true
   },
   {
     "id": "1SA4gxsw_eknMWWT4sy_RhiIy9yAEDg0A",
@@ -1035,20 +854,10 @@
     "category": "sinematik",
     "label": "Sinematik hikâyeler",
     "detail": "Video kurgu",
-    "poster": null,
+    "poster": "generated/hotelcinema.webp",
     "filename": "Oda404_Sinematik_Short.mp4",
-    "folder": "Oda404_Sinematik_Final"
-  },
-  {
-    "id": "1jCnO-yQNm5QAhtQJGeL2M0dlLU8cjl6-",
-    "driveId": "1jCnO-yQNm5QAhtQJGeL2M0dlLU8cjl6-",
-    "title": "Otopark: Kat 3",
-    "category": "sinematik",
-    "label": "Sinematik hikâyeler",
-    "detail": "TikTok sürümü",
-    "poster": null,
-    "filename": "OtoparkKat3_tiktok.mp4",
-    "folder": "OtoparkKat3"
+    "folder": "Oda404_Sinematik_Final",
+    "generatedCover": true
   },
   {
     "id": "1Sb3F1o0MSh4OYd3Dr5GUIX6f1gGwsYrC",
@@ -1057,9 +866,10 @@
     "category": "sinematik",
     "label": "Sinematik hikâyeler",
     "detail": "YouTube sürümü",
-    "poster": null,
+    "poster": "generated/parking.webp",
     "filename": "OtoparkKat3_youtube.mp4",
-    "folder": "OtoparkKat3"
+    "folder": "OtoparkKat3",
+    "generatedCover": true
   },
   {
     "id": "1LrxZ7UC3vGpEPdA2DnoTgIf4VjcCCgMt",
@@ -1068,9 +878,10 @@
     "category": "arsiv",
     "label": "Denemeler & referanslar",
     "detail": "Referans dosyası",
-    "poster": null,
+    "poster": "generated/reference1.webp",
     "filename": "video1_gnhlnzT18s8.mp4",
-    "folder": "reverse_analysis"
+    "folder": "reverse_analysis",
+    "generatedCover": true
   },
   {
     "id": "1fwydngfKIU_U8cdLC_5D_jxwRUMr4U3f",
@@ -1079,9 +890,10 @@
     "category": "arsiv",
     "label": "Denemeler & referanslar",
     "detail": "Referans dosyası",
-    "poster": null,
+    "poster": "generated/reference2.webp",
     "filename": "video2_kSHMhrcBgvc.mp4",
-    "folder": "reverse_analysis"
+    "folder": "reverse_analysis",
+    "generatedCover": true
   },
   {
     "id": "15va87QWFekZI8E4sL-S79uLJgjN7MQHC",
@@ -1090,9 +902,10 @@
     "category": "arsiv",
     "label": "Denemeler & referanslar",
     "detail": "Referans dosyası",
-    "poster": null,
+    "poster": "generated/reference3.webp",
     "filename": "video3_sZYePl9PEGg.mp4",
-    "folder": "reverse_analysis"
+    "folder": "reverse_analysis",
+    "generatedCover": true
   },
   {
     "id": "corba",
