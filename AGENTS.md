@@ -71,3 +71,9 @@ Do not add remote-control endpoints, put GitHub tokens in files, or expose local
 3. Çabuk Çorba (2:12.00), Pull&Bear (0:07.60), TinTin (1:38.50) ve MLONA (1:46.00) için kendi çekimlerinden 1280 × 720 WebP kapaklar hazırlandı. Gömülü siyah kenarlar kırpıldı ve hafif renk ayarı yapıldı. Üretken görsel kullanılmadı. Dört kapak hem statik ana sayfaya hem kataloğun JSON ve JS kopyalarına bağlandı.
 4. Önceki etkileşimli film seçkisi, öne çıkan dört kapağın altında “Film seçkisini izle” olarak açılıyor. Kapalıyken MP4 yüklenmiyor.
 5. Tarayıcıda masaüstü ve telefon görünümü, altı konsept seçimi, ön ve yan kapaklar, klavye odağı, dört yeni görsel ve 106 kayıt doğrulandı. Üç yerel dosya yolu ve üç Drive ön izleme bağlantısı kontrol edildi.
+
+### 2026-12-04 — Altı konsepte tek bakış
+
+1. Üç kapaklı açılışın hemen altındaki konsept seçicilerine aynı altı çalışmanın kapakları ve başlıkları eklendi. Masaüstünde altı kapak tek sıra, telefonda üçer kartlık iki sıra olarak görünüyor.
+2. Konsept adı üstteki kapağı öne alıyor. Fotoğraf ve video adı aynı çalışmanın paylaşılabilir izleme bağlantısını açıyor. İki etkileşim aynı katalog kaydını ve görseli kullanıyor.
+3. Ön izlemede altı görselin yüklendiği, üç üst kapağın durduğu, seçimin doğru kapağa geçtiği ve karta klavye odağının geri döndüğü doğrulandı. 390 ve 320 pikselde yatay taşma görülmedi, arşiv 106 kaydı gösterdi.

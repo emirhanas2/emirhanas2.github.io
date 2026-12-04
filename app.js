@@ -31,12 +31,16 @@ function initialiseConceptShowcase() {
     card.querySelector('img').src = `assets/${entry.cover}`;
   }
 
+  function linkFilm(link, entry) {
+    showCover(link, entry);
+    link.href = '#izle/' + encodeURIComponent(entry.film.id);
+    link.dataset.video = entry.film.id;
+    link.setAttribute('aria-label', `${entry.film.title} videosunu izle`);
+  }
+
   function selectConcept(index) {
     const active = entries[index];
-    showCover(watch, active);
-    watch.href = '#izle/' + encodeURIComponent(active.film.id);
-    watch.dataset.video = active.film.id;
-    watch.setAttribute('aria-label', `${active.film.title} videosunu izle`);
+    linkFilm(watch, active);
     category.textContent = active.name;
     title.textContent = active.film.title;
     choices.querySelectorAll('button').forEach((button, buttonIndex) => {
@@ -54,13 +58,37 @@ function initialiseConceptShowcase() {
   }
 
   entries.forEach((entry, index) => {
+    const tile = document.createElement('div');
+    tile.className = 'concept-tile';
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'concept-choice';
     button.textContent = entry.name;
+    button.setAttribute('aria-label', `${entry.name} kapağını öne al`);
     button.setAttribute('aria-controls', 'concept-stage');
     button.addEventListener('click', () => selectConcept(index));
-    choices.append(button);
+
+    const link = document.createElement('a');
+    link.className = 'concept-tile-watch';
+    const artwork = document.createElement('span');
+    artwork.className = 'concept-tile-art';
+    const poster = document.createElement('img');
+    poster.alt = '';
+    poster.decoding = 'async';
+    poster.loading = 'lazy';
+    const play = document.createElement('span');
+    play.className = 'concept-tile-play';
+    play.textContent = '▶';
+    play.setAttribute('aria-hidden', 'true');
+    artwork.append(poster, play);
+    const filmTitle = document.createElement('strong');
+    filmTitle.className = 'concept-tile-title';
+    filmTitle.textContent = entry.film.title;
+    link.append(artwork, filmTitle);
+    linkFilm(link, entry);
+
+    tile.append(button, link);
+    choices.append(tile);
   });
   const initial = entries.findIndex(entry => entry.film.id === 'futbol');
   selectConcept(Math.max(0, initial));
