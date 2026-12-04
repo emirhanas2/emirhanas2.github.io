@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Add a portfolio video without dependencies. See AGENTS.md before publishing."""
 import argparse, hashlib, json, os, pathlib, re, shutil, subprocess, sys, math, uuid
+from datetime import datetime
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from urllib.parse import urlparse, parse_qs
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CATEGORIES = {'oyun':'Oyun hikâyeleri','futbol':'Kayıt Dışı Futbol','finans':'Finans hikâyeleri','sinematik':'Sinematik hikâyeler','arsiv':'Denemeler & referanslar','produksiyon':'Film & prodüksiyon'}
@@ -56,6 +58,11 @@ def main():
     else:
         video,relative=asset(a.video,'video');row.update(localVideo=relative,filename=video.name);copies.append((video,relative))
         if any(r.get('localVideo')==relative for r in rows):raise ValueError('This video file already exists.')
+    try:
+        added_on = datetime.now(ZoneInfo('Europe/Istanbul')).date()
+    except ZoneInfoNotFoundError:
+        added_on = datetime.now().date()
+    row['addedOn'] = added_on.isoformat()
     if a.duration is not None:row['duration']=a.duration
     if a.dry_run:print(json.dumps({'dryRun':True,'video':row},ensure_ascii=False,indent=2));return
     lock=ROOT/'.portfolio-edit.lock'

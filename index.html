@@ -7,6 +7,8 @@
   <title>Emirhan Eracar — Görsel Hikâye Anlatıcısı</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css"><script src="catalog.js" defer></script><script src="app.js" defer></script>
+  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="studio.css">
 </head>
 <body>
   <a class="skip" href="#main">İçeriğe geç</a>
@@ -15,24 +17,36 @@
     <nav aria-label="Ana menü"><a href="#one-cikanlar">Seçili işler</a><a href="#hakkimda">Hakkımda</a><a class="nav-pill" href="#yaklasim">Nasıl çalışıyorum?</a></nav>
   </header>
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="spark" aria-hidden="true">✳</span> BAĞIMSIZ YARATICI PORTFOLYO</p>
-        <h1 id="hero-title">Hikâyeyi<br><em>hissettir.</em></h1>
-        <p class="hero-role">Görsel Hikâye Anlatıcısı,<br>Video Editörü &amp; İletişim Tasarımcısı</p>
-        <p class="intro">Markaların ve içerik üreticilerinin hikâyelerini; yüksek etkileşimli video kurguları, modern grafik tasarımlar ve stratejik iletişim diliyle hayata geçiriyorum.</p>
-        <a class="primary" href="#one-cikanlar">İşlerimi keşfet <span aria-hidden="true">✳</span></a>
-      </div>
-      <div class="hero-stage" aria-label="Çalışmalarımdan bir seçki">
-        <div class="stage-caption"><span>KURGUDAN KADRAJA.</span><span>FİKİRDEN ETKİYE.</span></div>
-        <button class="hero-poster poster-left" data-video="gta" aria-label="GTA 6 sızıntısı videosunu izle"><img src="assets/gta.png" alt="GTA 6 sızıntısı video kapağı" fetchpriority="high"></button>
-        <button class="hero-poster poster-right" data-video="futbol" aria-label="10 numaranın evrimi videosunu izle"><img src="assets/futbol.jpg" alt="Kayıt Dışı Futbol: 10 numaranın evrimi" fetchpriority="high"></button>
-        <button class="hero-poster poster-main" data-video="ataturk" aria-label="Son düdük çalmadı videosunu izle"><img src="assets/ataturk.jpg" alt="Kayıt Dışı Futbol: Son düdük çalmadı" fetchpriority="high"><span class="round-play" aria-hidden="true">▶</span><span class="poster-label">BİR HİKÂYE BAŞLAT</span></button>
-        <div class="studio-stamp" aria-hidden="true"><span>FİKİR.</span><span>KURGU.</span><span>ETKİ.</span></div>
-        <span class="stage-foot">KISA VİDEOLAR. UZUN SÜREN ETKİ.</span>
+    <section class="studio-hero wrap" aria-labelledby="hero-title">
+      <div class="studio-frame">
+        <div class="studio-reel">
+          <img src="assets/studio/reel.webp" alt="" width="1000" height="562" fetchpriority="high">
+          <video id="studio-reel" data-src="assets/studio/reel.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <button type="button" class="studio-reel-control" id="studio-reel-control" aria-controls="studio-reel" hidden>
+            <span class="studio-reel-icon" aria-hidden="true"></span><span class="studio-reel-action">Ön izlemeyi oynat</span>
+          </button>
+        </div>
+        <div class="studio-copy">
+          <h1 id="hero-title">Hikâyeyi<br><em>hissettir.</em></h1>
+          <p class="studio-role">Görsel Hikâye Anlatıcısı,<br>Video Editörü &amp; İletişim Tasarımcısı</p>
+          <div class="studio-actions">
+            <a class="primary" id="studio-selected-link" href="#one-cikanlar">Seçili işleri izle</a>
+            <a class="studio-archive-link" id="studio-archive-link" href="#isler">Video arşivi</a>
+          </div>
+        </div>
       </div>
     </section>
-    <div class="discipline-strip" aria-label="Çalışma alanlarım"><div>VIDEO EDITING <span>✳</span> VISUAL STORYTELLING <span>✳</span> COMMUNICATION DESIGN <span>✳</span> CREATIVE PRODUCTION</div></div>
+    <section class="portal-showcase wrap" id="portal" aria-labelledby="portal-title" hidden>
+      <div class="portal-frame">
+        <div class="portal-copy">
+          <p class="eyebrow">KISA VİDEO SERİSİ</p>
+          <h2 id="portal-title">Portal<span>.</span></h2>
+          <p>Sanatın, algının ve insan davranışının saklı ayrıntıları.</p>
+          <a class="portal-link" href="#portal-bolumleri"></a>
+        </div>
+        <div class="portal-episodes" id="portal-episodes"></div>
+      </div>
+    </section>
     <section class="featured wrap section" id="one-cikanlar" aria-labelledby="featured-title">
       <div class="section-top"><div><p class="eyebrow">ÖNE ÇIKAN PROJELER</p><h2 id="featured-title">Fikirden<br><em>son kareye.</em></h2></div><p>Kısa film, moda, reklam ve müzik.<br>Hikâyenin farklı hâllerinden seçili çalışmalar.</p></div>
       <div class="featured-grid">
@@ -43,14 +57,47 @@
       </div><a class="archive-link" href="#isler">Tüm video arşivini keşfet</a>
     </section>
     <section class="works wrap section" id="isler" aria-labelledby="works-title">
-      <div class="section-top"><div><p class="eyebrow">VİDEO ARŞİVİ</p><h2 id="works-title">Her karede<br>bir <em>hikâye.</em></h2></div><p>Oyun dünyasından futbolun hafızasına;<br>finans hikâyelerinden sinematik anlatılara.</p></div>
-      <div class="gallery-bar"><div class="filters" role="group" aria-label="Videoları konuya göre filtrele"><button class="active" data-filter="all" aria-pressed="true">Tüm videolar</button><button data-filter="produksiyon" aria-pressed="false">Film &amp; prodüksiyon</button><button data-filter="oyun" aria-pressed="false">Oyun hikâyeleri</button><button data-filter="futbol" aria-pressed="false">Kayıt Dışı Futbol</button><button data-filter="finans" aria-pressed="false">Finans hikâyeleri</button><button data-filter="sinematik" aria-pressed="false">Sinematik hikâyeler</button><button data-filter="arsiv" aria-pressed="false">Denemeler &amp; referanslar</button></div><p id="result-count" aria-live="polite">Video arşivi</p></div>
-      <div class="gallery-search"><label for="video-search">Arşivde ara</label><input id="video-search" type="search" placeholder="Video adı, konu veya dosya adı…" autocomplete="off"><p>Her çalışma tek bir sürümle listelenir; referans videoları ayrıca etiketlenmiştir.</p></div><div class="video-grid" id="video-grid"></div><p id="empty-gallery" hidden>Bu aramayla eşleşen video yok. Başka bir kelime veya kategori deneyebilirsin.</p>
+      <div class="section-top">
+        <div><p class="eyebrow">VİDEO ARŞİVİ</p><h2 id="works-title">Her karede<br>bir <em>hikâye.</em></h2></div>
+        <p class="archive-total" id="archive-total" hidden></p>
+      </div>
+      <div class="archive-controls">
+        <div class="archive-controls-row">
+          <div class="archive-search">
+            <label for="video-search">Arşivde ara</label>
+            <input id="video-search" type="search" placeholder="Video adı veya konu" autocomplete="off">
+          </div>
+          <div class="archive-sort">
+            <label for="video-sort">Sıralama</label>
+            <select id="video-sort">
+              <option value="latest">Son eklenenler önce</option>
+              <option value="title">Başlığa göre</option>
+            </select>
+          </div>
+        </div>
+        <div class="filters" role="group" aria-label="Videoları konuya göre filtrele">
+          <button class="active" type="button" data-filter="all" aria-pressed="true">Tümü</button>
+          <button type="button" id="son-eklenenler" data-filter="latest" aria-pressed="false" hidden>Son eklenenler</button>
+          <button type="button" id="portal-bolumleri" data-filter="portal" aria-pressed="false" hidden>Portal serisi</button>
+          <button type="button" data-filter="produksiyon" aria-pressed="false">Film &amp; prodüksiyon</button>
+          <button type="button" data-filter="oyun" aria-pressed="false">Oyun hikâyeleri</button>
+          <button type="button" data-filter="futbol" aria-pressed="false">Kayıt Dışı Futbol</button>
+          <button type="button" data-filter="finans" aria-pressed="false">Finans hikâyeleri</button>
+          <button type="button" data-filter="sinematik" aria-pressed="false">Sinematik hikâyeler</button>
+          <button type="button" data-filter="arsiv" aria-pressed="false">Denemeler &amp; referanslar</button>
+        </div>
+      </div>
+      <div class="archive-results">
+        <p id="result-count" role="status">Video arşivi</p>
+        <button type="button" id="clear-gallery" hidden>Filtreleri temizle</button>
+      </div>
+      <div class="video-grid" id="video-grid"></div>
+      <p id="empty-gallery" hidden>Bu aramayla eşleşen video yok. Başka bir kelime veya kategori deneyebilirsin.</p>
       <noscript><p>Video galerisini kullanmak için JavaScript’i etkinleştirin. <a href="assets/mount.mp4">Mount &amp; Blade videosunu açın.</a></p></noscript>
     </section>
     <section class="about section" id="hakkimda" aria-labelledby="about-title"><div class="wrap about-grid">
       <div class="about-art" aria-hidden="true"><span class="art-label">EMİRHAN ERACAR / STUDIO</span><div class="art-letters">ee<span>✳</span></div><div class="art-bottom"><span>GÖRSEL DÜŞÜN.<br>STRATEJİK ANLAT.</span><span>VIDEO<br>DESIGN<br>STORY</span></div></div>
-      <div class="about-copy"><p class="eyebrow">KADRAJIN ARKASINDA</p><h2 id="about-title">Yaratıcılık,<br><em>bir amaçla.</em></h2><h3>Stratejik iletişim ve yaratıcı prodüksiyon bir arada.</h3><p>Halkla İlişkiler ve Reklamcılık eğitimimi, görsel tasarım ve video prodüksiyon yetkinliklerimle birleştirerek uçtan uca dijital içerikler üretiyorum.</p><p>Kurumsal medya deneyimim ve ajans pratiğim sayesinde; bir projenin yalnızca estetik görünmesini değil, hedef kitlede doğru etkiyi yaratmasını sağlıyorum.</p><div class="expertise"><span>Video kurgu</span><span>Grafik tasarım</span><span>Stratejik iletişim</span><span>Yapay zekâ destekli medya</span></div></div>
+      <div class="about-copy"><p class="eyebrow">KADRAJIN ARKASINDA</p><h2 id="about-title">Yaratıcılık,<br><em>bir amaçla.</em></h2><h3>Stratejik iletişim ve yaratıcı prodüksiyon bir arada.</h3><p>Markaların ve içerik üreticilerinin hikâyelerini yüksek etkileşimli video kurguları, modern grafik tasarımlar ve stratejik iletişim diliyle hayata geçiriyorum.</p><p>Halkla İlişkiler ve Reklamcılık eğitimimi, görsel tasarım ve video prodüksiyon yetkinliklerimle birleştirerek uçtan uca dijital içerikler üretiyorum.</p><p>Kurumsal medya deneyimim ve ajans pratiğim sayesinde; bir projenin yalnızca estetik görünmesini değil, hedef kitlede doğru etkiyi yaratmasını sağlıyorum.</p><div class="expertise"><span>Video kurgu</span><span>Grafik tasarım</span><span>Stratejik iletişim</span><span>Yapay zekâ destekli medya</span></div></div>
     </div></section>
     <section class="projects wrap section" aria-labelledby="projects-title"><div class="section-top"><div><p class="eyebrow">TEK BİR FORMATA SIĞMAYAN FİKİRLER</p><h2 id="projects-title">Farklı disiplinler.<br><em>Aynı bakış.</em></h2></div><p>Video prodüksiyonunun ötesinde,<br>üzerinde çalıştığım marka ve iletişim projeleri.</p></div>
       <div class="project-list">

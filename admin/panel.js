@@ -24,7 +24,15 @@ function base64(file){return new Promise((resolve,reject)=>{const r=new FileRead
 async function upload(file,kind){$('#file-status').textContent=kind==='cover'?'Kapak hazırlanıyor…':'Video yükleniyor…';const result=await request('/api/upload',{kind,base64:await base64(file)});state.uploads[result.path]=result.path.split('/').pop();return result.path;}
 function parseDrive(value){let url;try{url=new URL(value)}catch{throw Error('Geçerli bir Drive paylaşım bağlantısı gir.')}if(url.hostname!=='drive.google.com'||url.protocol!=='https:')throw Error('Google Drive paylaşım bağlantısı kullan.');const id=url.pathname.match(/\/file\/d\/([\w-]+)/)?.[1]||url.searchParams.get('id');if(!id||!/^[\w-]{20,100}$/.test(id))throw Error('Video bağlantısı geçersiz.');return id;}
 $('#form').onsubmit=async e=>{e.preventDefault();if(working)return;$('#form-error').textContent='';working=true;$('#save').disabled=true;$('#close').disabled=true;controls();
-  try{const row=editing?structuredClone(editing):{id:crypto.randomUUID(),filename:'',folder:'Yönetim paneli'};row.title=$('#title').value.trim();if(!row.title)throw Error('Başlık yaz.');row.category=$('#category').value;row.label=state.categories[row.category];row.detail=$('#detail').value.trim()||'Video kurgu';row.description=$('#description').value.trim();row.featured=$('#featured').checked;row.landscape=$('#landscape').checked;
+  try{
+    const dateParts = new Intl.DateTimeFormat('tr-TR', {
+      timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts();
+    const parts = Object.fromEntries(dateParts.map(({ type, value }) => [type, value]));
+    const row=editing?structuredClone(editing):{
+      id:crypto.randomUUID(),filename:'',folder:'Yönetim paneli',
+      addedOn:`${parts.year}-${parts.month}-${parts.day}`
+    };row.title=$('#title').value.trim();if(!row.title)throw Error('Başlık yaz.');row.category=$('#category').value;row.label=state.categories[row.category];row.detail=$('#detail').value.trim()||'Video kurgu';row.description=$('#description').value.trim();row.featured=$('#featured').checked;row.landscape=$('#landscape').checked;
     const cover=$('#cover-file').files[0],video=$('#video-file').files[0],source=$('#source').value;
     if(!cover&&!row.poster)throw Error('Bir kapak görseli seç.');if(cover&&cover.size>12*1024*1024)throw Error('Kapak en fazla 12 MB olabilir.');
     if(source==='drive'){row.driveId=parseDrive($('#drive').value.trim());delete row.localVideo;delete row.duration;row.filename='Google Drive videosu';}
