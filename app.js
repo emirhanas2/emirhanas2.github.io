@@ -25,46 +25,141 @@ if (featuredGrid) {
 
 function initialiseStudioReel() {
   const reel = document.querySelector('#studio-reel');
+  const still = document.querySelector('#studio-reel-still');
   const control = document.querySelector('#studio-reel-control');
-  if (!reel || !control || !('IntersectionObserver' in window)) return;
-
   const action = control.querySelector('.studio-reel-action');
+  const rail = document.querySelector('#studio-cues');
+  const filmButton = document.querySelector('#studio-cue-film');
+  const filmTitle = document.querySelector('#studio-cue-title');
   const playerDialog = document.querySelector('#player');
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dataPreference = window.matchMedia('(prefers-reduced-data: reduce)');
   const connection = navigator.connection;
+
+  // Match the actual cut positions in assets/studio/reel.mp4, in seconds.
+  const cues = [
+    { id: 'mlona', start: 0, still: 'assets/studio/reel.webp' },
+    { id: 'pullbear', start: 2.96, still: 'assets/studio/cues/pullbear.webp' },
+    { id: 'tintin', start: 5.96, still: 'assets/studio/cues/tintin.webp' },
+    { id: 'corba', start: 8.96, still: 'assets/studio/cues/corba.webp' }
+  ].map(cue => ({ ...cue, film: films.find(film => film.id === cue.id) }));
+
   let inView = false;
   let userPreference = null;
-  let unavailable = false;
+  let playbackUnavailable = false;
+  let activeCue;
+  let pendingSeek = null;
+
+  function showCue(cue) {
+    if (activeCue === cue) return;
+    activeCue = cue;
+    if (still.getAttribute('src') !== cue.still) still.src = cue.still;
+
+    filmButton.hidden = !cue.film;
+    if (cue.film) {
+      filmButton.dataset.video = cue.id;
+      filmTitle.textContent = cue.film.title;
+    }
+    for (const item of cues) {
+      if (!item.button) continue;
+      item.button.setAttribute('aria-pressed', String(item === cue));
+      item.button.style.removeProperty('--cue-progress');
+    }
+  }
+
+  function seekPendingCue() {
+    if (pendingSeek !== null && reel.readyState > 0) {
+      reel.currentTime = pendingSeek;
+      pendingSeek = null;
+    }
+  }
+
+  for (const cue of cues) {
+    if (!cue.film) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'studio-cue';
+    button.setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-label', `${cue.film.title} ön izleme karesi`);
+
+    const image = document.createElement('img');
+    image.src = cue.still;
+    image.alt = '';
+    image.loading = 'lazy';
+    image.width = 1000;
+    image.height = 562;
+    const copy = document.createElement('span');
+    const title = document.createElement('strong');
+    title.textContent = cue.film.title;
+    const kind = document.createElement('small');
+    kind.textContent = cue.film.label;
+    copy.append(title, kind);
+    button.append(image, copy);
+
+    button.addEventListener('click', () => {
+      userPreference = false;
+      reel.pause();
+      reel.classList.remove('has-frame');
+      pendingSeek = cue.start + 0.04;
+      seekPendingCue();
+      showCue(cue);
+    });
+    cue.button = button;
+    rail.append(button);
+  }
+  rail.hidden = rail.children.length === 0;
+  showCue(cues[0]);
 
   function syncPlayback() {
     const prefersStillImage = motionPreference.matches || dataPreference.matches || connection?.saveData;
-    const mayPlay = userPreference ?? !prefersStillImage;
-    if (unavailable || !inView || document.hidden || playerDialog?.open || !mayPlay) {
+    if (playbackUnavailable || !inView || document.hidden || playerDialog?.open || !(userPreference ?? !prefersStillImage)) {
       if (!reel.paused) reel.pause();
+      if (prefersStillImage && userPreference !== true) reel.classList.remove('has-frame');
       return;
     }
     if (!reel.paused) return;
     if (!reel.getAttribute('src')) reel.src = reel.dataset.src;
+    seekPendingCue();
     reel.play().catch(() => {});
   }
 
   function updateControl() {
     control.classList.toggle('is-playing', !reel.paused);
-    action.textContent = reel.paused ? 'Ön izlemeyi oynat' : 'Ön izlemeyi duraklat';
+    const label = reel.paused ? 'Ön izlemeyi oynat' : 'Ön izlemeyi duraklat';
+    action.textContent = label;
+    control.setAttribute('aria-label', label);
   }
 
+  function updatePlayingCue() {
+    if (reel.paused || reel.seeking || pendingSeek !== null) return;
+    const index = cues.findLastIndex(cue => cue.start <= reel.currentTime);
+    if (index < 0) return;
+    const cue = cues[index];
+    showCue(cue);
+    const end = cues[index + 1]?.start ?? reel.duration;
+    if (cue.button && end > cue.start) {
+      const progress = Math.min(100, 100 * (reel.currentTime - cue.start) / (end - cue.start));
+      cue.button.style.setProperty('--cue-progress', `${progress}%`);
+    }
+  }
+
+  if (!('IntersectionObserver' in window)) return;
   reel.muted = true;
   control.hidden = false;
   control.addEventListener('click', () => {
     userPreference = reel.paused;
     syncPlayback();
   });
+  reel.addEventListener('loadedmetadata', seekPendingCue);
   reel.addEventListener('play', updateControl);
   reel.addEventListener('pause', updateControl);
-  reel.addEventListener('playing', () => reel.classList.add('has-frame'));
+  reel.addEventListener('playing', () => {
+    reel.classList.add('has-frame');
+    updatePlayingCue();
+  });
+  reel.addEventListener('timeupdate', updatePlayingCue);
   reel.addEventListener('error', () => {
-    unavailable = true;
+    playbackUnavailable = true;
     control.hidden = true;
     reel.classList.remove('has-frame');
   });
@@ -123,6 +218,8 @@ const normalise = value => value.toLocaleLowerCase('tr').normalize('NFD').replac
 const search = document.querySelector('#video-search');
 const archiveSort = document.querySelector('#video-sort');
 const clearGallery = document.querySelector('#clear-gallery');
+const archiveDiscover = document.querySelector('#archive-discover');
+let lastDiscovery;
 const filterButtons = [...document.querySelectorAll('#isler [data-filter]')];
 const archiveDate = film => /^\d{4}-\d{2}-\d{2}$/.test(film.addedOn) ? film.addedOn : '';
 const newestArchiveDate = films.map(archiveDate).sort().at(-1) || '';
@@ -206,6 +303,7 @@ function filterGallery() {
   countLabel.textContent = count === films.length ? `${count} video` : `${films.length} videodan ${count} sonuç`;
   document.querySelector('#empty-gallery').hidden = count > 0;
   clearGallery.hidden = activeFilter === 'all' && !query;
+  archiveDiscover.hidden = count < 2;
 }
 
 function selectGalleryFilter(category) {
@@ -243,6 +341,19 @@ clearGallery.addEventListener('click', () => {
   search.focus();
   selectGalleryFilter('all');
 });
+for (const link of document.querySelectorAll('[data-archive-all]')) {
+  link.addEventListener('click', () => {
+    search.value = '';
+    selectGalleryFilter('all');
+  });
+}
+archiveDiscover.addEventListener('click', () => {
+  const candidates = archiveCards.filter(card => !card.article.hidden && card.film.id !== lastDiscovery);
+  delete archiveDiscover.dataset.video;
+  if (!candidates.length) return;
+  lastDiscovery = candidates[Math.floor(Math.random() * candidates.length)].film.id;
+  archiveDiscover.dataset.video = lastDiscovery;
+});
 sortGallery();
 filterGallery();
 const archiveShortcuts = [
@@ -265,49 +376,235 @@ function openArchiveShortcut(hash) {
 for (const shortcut of archiveShortcuts.filter(item => item.available)) {
   document.querySelector(`a[href="${shortcut.key}"]`).addEventListener('click', () => openArchiveShortcut(shortcut.key));
 }
-window.addEventListener('hashchange', () => openArchiveShortcut(location.hash));
+window.addEventListener('hashchange', event => {
+  if (!new URL(event.oldURL).hash.startsWith('#izle/')) openArchiveShortcut(location.hash);
+});
 openArchiveShortcut(location.hash);
 
 const dialog = document.querySelector('#player');
 const video = document.querySelector('#video-player');
-const driveFrame = document.querySelector('#drive-player');
+let driveFrame = document.querySelector('#drive-player');
+const driveLoading = document.querySelector('#screening-drive-loading');
+const driveStill = document.querySelector('#screening-drive-still');
 const driveLink = document.querySelector('#drive-direct');
-const hint = document.querySelector('.player-hint');
-let opener;
-document.querySelectorAll('[data-video]').forEach(button => button.addEventListener('click', () => {
-  const film = films.find(item => item.id === button.dataset.video); if (!film) return;
-  opener = button;
+const screeningTitle = document.querySelector('#player-title');
+const screeningCategory = document.querySelector('#player-category');
+const screeningDetail = document.querySelector('#player-detail');
+const screeningDescription = document.querySelector('#player-description');
+const screeningError = document.querySelector('#video-error');
+const screeningRelatedList = document.querySelector('#screening-related-list');
+const screeningRelated = screeningRelatedList.closest('section');
+const screeningShareStatus = document.querySelector('#screening-share-status');
+const screeningShareFallback = document.querySelector('#screening-share-fallback');
+const screeningShareUrl = document.querySelector('#screening-share-url');
+const screeningFilms = new Map(films.map(film => [film.id, film]));
+const screeningPrefix = '#izle/';
+let activeScreening = null;
+let screeningOpener = null;
+
+function screeningHash(film) {
+  return screeningPrefix + encodeURIComponent(film.id);
+}
+
+function filmFromScreeningHash(hash) {
+  if (!hash.startsWith(screeningPrefix)) return undefined;
+  try {
+    return screeningFilms.get(decodeURIComponent(hash.slice(screeningPrefix.length)));
+  } catch {
+    return undefined;
+  }
+}
+
+function screeningUrl(film) {
+  const url = new URL(location.href);
+  url.hash = screeningHash(film);
+  return url;
+}
+
+function renderScreeningRecommendations(film) {
+  const series = [];
+  const category = [];
+  for (const other of films) {
+    if (other === film) continue;
+    if (film.series && other.series === film.series) series.push(other);
+    else if (other.category === film.category) category.push(other);
+  }
+  const candidates = [...series, ...category].slice(0, 3);
+  const tiles = candidates.map(candidate => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = screeningHash(candidate);
+    link.dataset.video = candidate.id;
+    const cover = document.createElement('span');
+    cover.className = 'screening-related-cover';
+    if (candidate.poster) {
+      const image = document.createElement('img');
+      image.src = `assets/${candidate.poster}`;
+      image.alt = '';
+      image.loading = 'lazy';
+      cover.append(image);
+    }
+    const name = document.createElement('span');
+    name.textContent = candidate.title;
+    link.append(cover, name);
+    item.append(link);
+    return item;
+  });
+  screeningRelatedList.replaceChildren(...tiles);
+  screeningRelated.hidden = tiles.length === 0;
+}
+
+function releaseScreeningMedia() {
+  if (video.hasAttribute('src')) {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
+  driveFrame.removeAttribute('src');
+  driveLoading.hidden = true;
+}
+
+function openScreening(film, playOnOpen = false) {
+  if (activeScreening === film && dialog.open) return;
+  releaseScreeningMedia();
+  activeScreening = film;
   dialog.classList.toggle('landscape-player', Boolean(film.landscape));
-  document.querySelector('#player-title').textContent = film.title;
-  document.querySelector('#player-category').textContent = `${film.label} · ${film.detail}`;
-  document.querySelector('#player-description').textContent = film.description || '';
-  document.querySelector('#player-description').hidden = !film.description;
-  document.querySelector('#video-error').hidden = true;
+  screeningTitle.textContent = film.title;
+  screeningCategory.textContent = film.label;
+  screeningDetail.textContent = film.detail;
+  screeningDetail.hidden = !film.detail;
+  screeningDescription.textContent = film.description || '';
+  screeningDescription.hidden = !film.description;
+  screeningError.hidden = true;
+  screeningShareStatus.textContent = '';
+  screeningShareFallback.hidden = true;
+  renderScreeningRecommendations(film);
   const local = Boolean(film.localVideo);
-  video.hidden = !local; driveFrame.hidden = local; driveLink.hidden = local;
-  driveLink.href = `https://drive.google.com/file/d/${film.driveId}/view`;
+  video.hidden = !local;
+  driveFrame.hidden = local;
+  driveLink.hidden = local;
   if (local) {
     video.poster = film.poster ? `assets/${film.poster}` : '';
     video.src = `assets/${film.localVideo}`;
     document.querySelector('#video-direct').href = video.src;
-    hint.textContent = 'Ses ve tam ekran için oynatıcı kontrollerini kullanabilirsin.';
   } else {
-    driveFrame.title = `${film.title} — Google Drive video oynatıcısı`;
-    driveFrame.src = `https://drive.google.com/file/d/${film.driveId}/preview`;
-    hint.textContent = 'Google hesabına giriş yapmadan izleyebilirsin. Oynatıcı açılmazsa “Drive’da aç” bağlantısını kullan.';
+    const driveBase = `https://drive.google.com/file/d/${encodeURIComponent(film.driveId)}`;
+    if (film.poster) driveStill.src = `assets/${film.poster}`;
+    else driveStill.removeAttribute('src');
+    driveLoading.hidden = false;
+    const frame = driveFrame.cloneNode(false);
+    frame.classList.add('is-loading');
+    frame.title = `${film.title} — Google Drive video oynatıcısı`;
+    frame.addEventListener('load', () => {
+      if (driveFrame !== frame) return;
+      frame.classList.remove('is-loading');
+      driveLoading.hidden = true;
+    }, { once: true });
+    frame.src = `${driveBase}/preview`;
+    driveFrame.replaceWith(frame);
+    driveFrame = frame;
+    driveLink.href = `${driveBase}/view`;
   }
-  dialog.showModal(); document.body.classList.add('modal-open');
-  if (local) video.play().catch(() => {});
-}));
-document.querySelector('#close-player').addEventListener('click', () => dialog.close());
+  if (!dialog.open) {
+    document.body.classList.add('modal-open');
+    dialog.showModal();
+  }
+  dialog.scrollTop = 0;
+  screeningTitle.focus({ preventScroll: true });
+  if (local && playOnOpen) video.play().catch(() => {});
+}
+
+function focusArchive(scroll) {
+  const heading = document.querySelector('#works-title');
+  heading.tabIndex = -1;
+  if (scroll) document.querySelector('#isler').scrollIntoView({ block: 'start' });
+  heading.focus({ preventScroll: true });
+}
+
+function dismissScreening() {
+  if (!dialog.open) return;
+  dialog.close();
+  releaseScreeningMedia();
+  activeScreening = null;
+  document.body.classList.remove('modal-open');
+  if (screeningOpener?.isConnected && !screeningOpener.closest('[hidden]')) {
+    screeningOpener.focus({ preventScroll: true });
+  } else {
+    focusArchive(false);
+  }
+}
+
+function closeScreeningRoute() {
+  if (!dialog.open) return;
+  const openedFromPage = history.state?.screeningFromPage === true;
+  dismissScreening();
+  if (openedFromPage) {
+    history.back();
+  } else {
+    const url = new URL(location.href);
+    url.hash = '#isler';
+    history.replaceState(history.state, '', url);
+    focusArchive(true);
+  }
+}
+
+function syncScreeningRoute() {
+  const film = filmFromScreeningHash(location.hash);
+  if (!film) {
+    dismissScreening();
+    return;
+  }
+  if (!history.state?.screeningFromPage) screeningOpener = null;
+  openScreening(film);
+}
+
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const trigger = event.target.closest('button[data-video], a[data-video]');
+  const film = trigger && screeningFilms.get(trigger.dataset.video);
+  if (!film) return;
+  event.preventDefault();
+  if (dialog.open) {
+    history.replaceState(history.state, '', screeningUrl(film));
+  } else {
+    screeningOpener = trigger;
+    history.pushState({ ...history.state, screeningFromPage: true }, '', screeningUrl(film));
+  }
+  openScreening(film, true);
+});
+
+document.querySelector('#screening-share').addEventListener('click', async () => {
+  const film = activeScreening;
+  if (!film) return;
+  const url = screeningUrl(film).href;
+  try {
+    await navigator.clipboard.writeText(url);
+    if (film !== activeScreening) return;
+    screeningShareStatus.textContent = 'Bağlantı kopyalandı.';
+    screeningShareFallback.hidden = true;
+  } catch {
+    if (film !== activeScreening) return;
+    screeningShareStatus.textContent = 'Seçili bağlantıyı kopyalayabilirsin.';
+    screeningShareFallback.hidden = false;
+    screeningShareUrl.value = url;
+    screeningShareUrl.focus();
+    screeningShareUrl.select();
+  }
+});
+
+document.querySelector('#close-player').addEventListener('click', closeScreeningRoute);
+dialog.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeScreeningRoute();
+});
 dialog.addEventListener('click', event => {
   if (event.target === dialog) {
     const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeScreeningRoute();
   }
 });
-dialog.addEventListener('close', () => {
-  video.pause(); video.removeAttribute('src'); video.load();
-  driveFrame.removeAttribute('src'); document.body.classList.remove('modal-open'); opener?.focus();
+video.addEventListener('error', () => {
+  if (activeScreening?.localVideo && video.getAttribute('src')) screeningError.hidden = false;
 });
-video.addEventListener('error', () => { if (video.getAttribute('src')) document.querySelector('#video-error').hidden = false; });
+window.addEventListener('hashchange', syncScreeningRoute);
+syncScreeningRoute();

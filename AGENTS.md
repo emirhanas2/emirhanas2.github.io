@@ -8,7 +8,7 @@ This is the owner's live portfolio, https://emirhanas2.github.io/ . Speak Turkis
 - GitHub Pages deploys the repository root from `main` automatically.
 - Buildless HTML/CSS/JS; no installation or build required for the site.
 - `data/catalog.json` is the source of truth. `catalog.js` must contain the identical array assigned to `window.PORTFOLIO_FILMS`.
-- `index.html`, `style.css`, `studio.css`, `archive.css`, `app.js`: public site. Featured projects are rendered from catalog `featured: true`. Keep the cinematic opening and archive controls in their scoped CSS files. The opening uses `assets/studio/reel.mp4` and its matching WebP still.
+- `index.html`, `style.css`, `studio.css`, `archive.css`, `screening.css`, `app.js`: public site. Featured projects are rendered from catalog `featured: true`. Keep the cinematic opening and archive controls in their scoped CSS files. The opening uses `assets/studio/reel.mp4` and its matching WebP still.
 - `assets/`: publicly served video files and covers.
 - `admin/`: browser management panel. Its edits commit to this same repository. Fetch latest changes before editing to avoid overwriting another device's updates.
 - `tools/add-video.py`: dependency-free Python 3 helper for adding videos, synchronizing both catalog files, and optionally publishing.
@@ -30,7 +30,7 @@ This is the owner's live portfolio, https://emirhanas2.github.io/ . Speak Turkis
 
 ## Editing / removing / reordering
 Edit `data/catalog.json`, then regenerate `catalog.js` with JSON serialization (never execute arbitrary data as code). Preserve unknown fields. A record needs `id`, `title`, `category`, `label`, `detail`, `poster`, `filename`, and either `localVideo` or `driveId`. `poster` and `localVideo` are relative to `assets/`, without a leading slash. Optional: `description`, `featured`, `landscape`, `duration`, `generatedCover`, `addedOn` (date added to the site as YYYY-MM-DD). New CLI and admin additions populate this date. The archive renders all videos by default, sorts dated entries first, and uses the most recent dated batch for “Son eklenenler”. Undated records retain catalog order. `series: "portal"` groups Portal episodes for the home page showcase and the dedicated archive filter.
-Removing means remove the catalog record, not the user's Drive source file. Updating a cover means copy a new asset and point the record to it. Always commit the JSON and JS together. Do not reintroduce previously removed reference videos or duplicates from old inventories. When a featured film appears in the opening reel, update the reel and its still if removing it. Do not publish hidden test/sample videos; test with isolated fixtures.
+Removing means remove the catalog record, not the user's Drive source file. Updating a cover means copy a new asset and point the record to it. Always commit the JSON and JS together. Do not reintroduce previously removed reference videos or duplicates from old inventories. The player resolves `#izle/<id>` links directly from stable catalog IDs. When a featured film changes in the opening reel, update the clip, stills in `assets/studio/` and cut positions in `initialiseStudioReel()` together. Do not publish hidden test/sample videos; test with isolated fixtures.
 
 ## Security and constraints
 Do not add remote-control endpoints, put GitHub tokens in files, or expose local machines to the internet. Other AIs need repository/file access plus authorized GitHub write access; this project cannot give every chat service automatic access. The public management panel uses a user-supplied fine-grained GitHub key in tab memory, limited to this repo's Contents read/write. Never persist that key or print it. Drafts in that panel are device-local; published changes are shared.
@@ -51,3 +51,13 @@ Do not add remote-control endpoints, put GitHub tokens in files, or expose local
 9. Portal bölümü kapaklardan üç çalışmayı öne çıkarıyor ve 18 bölümü arşivde tek bağlantıyla açıyor. Görünür kartlar doğrudan ilgili videoyu açıyor.
 10. JavaScript sözdizimi, yükleme aracı deneme kipi, katalog eşitliği ve medya yolları kontrol edildi. Masaüstü ve 390 px telefon ön izlemesinde Portal filtresi (18 bölüm), son eklenenler (24 video), Türkçe arama, sıralama, filtre temizleme (106 sonuç) ve Drive oynatıcısının açılışı doğrulandı. Azaltılmış hareket tercihinde seçkinin sabit kareyle açıldığı kontrol edildi.
 11. Site tasarımı ve 24 video `62b0068` değişikliğiyle GitHub Pages’e yayınlandı. Yayın işi başarıyla tamamlandı. Canlı sitede 106 video, 24 son eklenen ve 18 Portal bölümü doğrulandı. Canlı katalog, tasarım dosyaları ve açılış karesi yerel sürümle eşleşti.
+
+
+### 2026-12-04 — Etkileşimli seçki ve izleme deneyimi
+
+1. Açılış seçkisinin gerçek kesim noktaları 0, 2,96, 5,96 ve 8,96 saniye olarak ölçüldü. Dört çalışmanın adı ve karesi seçkiyle eşlendi. Bir kareye dokunmak sabit ön izlemeyi seçiyor, oynatmak seçili yerden devam ediyor. Ayrı düğme çalışmanın tam videosunu açıyor.
+2. Üç yeni WebP kare mevcut reel dosyasından çıkarıldı. Ana menüye tam arşiv bağlantısı eklendi. Tam arşiv bağlantıları açık arama ve filtreyi temizliyor. Portal kapaklarının oynat simgesi telefonda da görünüyor.
+3. Video penceresi oynatıcı ve proje bilgilerini bir araya getirecek şekilde düzenlendi. “Bunları da izle” bölümü önce aynı seriden, sonra aynı kategoriden en fazla üç iş gösteriyor. Drive oynatıcısı hazırlanırken eser kapağı gösteriliyor.
+4. Katalog kimliklerine dayanan `#izle/<id>` bağlantıları ve bağlantı kopyalama eklendi. Doğrudan URL yerel videoyu sesli otomatik başlatmadan açıyor. Arşivden açılan videoya geri dönüldüğünde arama ve filtre korunuyor. Escape odağı açan düğmeye geri taşıyor.
+5. “Sürpriz video” arşivde görünür olan sonuçlardan seçim yapıyor, peş peşe aynı işi seçmiyor ve ikiden az sonuç varsa gizleniyor.
+6. Tarayıcıda kesim geçişleri, manuel oynatma ve duraklatma, mobil genişlik, hareket azaltma, veri tasarrufu ve reel yüklenemediğinde sabit kare kontrol edildi. Yerel ve Drive kaynakları, öneriler, paylaşım bağlantısı, geri ve ileri geçiş, odak ve Portal filtresindeki sürpriz video doğrulandı. Arşivdeki 106 kayıt değişmedi.

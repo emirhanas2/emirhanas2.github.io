@@ -256,3 +256,23 @@
     margin-top: .35rem;
   }
 }
+
+.archive-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .75rem;
+}
+
+#archive-discover:not([hidden]) {
+  min-height: 2.5rem;
+  padding: .43rem .8rem;
+  border: 1px solid #5b6644;
+  border-radius: 2rem;
+  background: #252c1b;
+  color: var(--lime);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+#archive-discover:hover { border-color: var(--lime); background: #303923; }

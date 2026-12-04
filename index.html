@@ -9,23 +9,29 @@
   <link rel="stylesheet" href="style.css"><script src="catalog.js" defer></script><script src="app.js" defer></script>
   <link rel="stylesheet" href="archive.css">
   <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="screening.css">
 </head>
 <body>
   <a class="skip" href="#main">İçeriğe geç</a>
   <header class="header wrap">
     <a class="wordmark" href="#" aria-label="Emirhan Eracar Studio ana sayfa">emirhaneracar<span>.studio</span></a>
-    <nav aria-label="Ana menü"><a href="#one-cikanlar">Seçili işler</a><a href="#hakkimda">Hakkımda</a><a class="nav-pill" href="#yaklasim">Nasıl çalışıyorum?</a></nav>
+    <nav aria-label="Ana menü"><a class="nav-selected" href="#one-cikanlar">Seçili işler</a><a data-archive-all href="#isler">Arşiv</a><a href="#hakkimda">Hakkımda</a></nav>
   </header>
   <main id="main">
     <section class="studio-hero wrap" aria-labelledby="hero-title">
       <div class="studio-frame">
         <div class="studio-reel">
-          <img src="assets/studio/reel.webp" alt="" width="1000" height="562" fetchpriority="high">
+          <img id="studio-reel-still" src="assets/studio/reel.webp" alt="" width="1000" height="562" fetchpriority="high">
           <video id="studio-reel" data-src="assets/studio/reel.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <button class="studio-cue-film" id="studio-cue-film" type="button" hidden>
+            <span class="studio-cue-play" aria-hidden="true">▶</span>
+            <span><strong id="studio-cue-title"></strong><span>Filmi izle</span></span>
+          </button>
           <button type="button" class="studio-reel-control" id="studio-reel-control" aria-controls="studio-reel" hidden>
             <span class="studio-reel-icon" aria-hidden="true"></span><span class="studio-reel-action">Ön izlemeyi oynat</span>
           </button>
         </div>
+        <div class="studio-cues" id="studio-cues" role="group" aria-label="Açılış seçkisinden kare seç" hidden></div>
         <div class="studio-copy">
           <h1 id="hero-title">Hikâyeyi<br><em>hissettir.</em></h1>
           <p class="studio-role">Görsel Hikâye Anlatıcısı,<br>Video Editörü &amp; İletişim Tasarımcısı</p>
@@ -54,7 +60,7 @@
         <article class="featured-card"><button class="featured-cover" data-video="pullbear" aria-label="Pull&amp;Bear videosunu izle"><img src="assets/featured/pullbear.jpg" alt="Pull&amp;Bear filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Konsept moda filmi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">0:33</span></button><div class="featured-copy"><h3>Pull&amp;Bear</h3><p class="featured-role">Yaratıcı yönetim · Oyunculuk · Kurgu</p><p>Trend değil, tavır giy. Şehir ritmini, stil ve hareket üzerinden anlatan kurgusal marka filmi.</p></div></article>
         <article class="featured-card"><button class="featured-cover" data-video="tintin" aria-label="TinTin videosunu izle"><img src="assets/featured/tintin.jpg" alt="TinTin filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Konsept reklam filmi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">2:07</span></button><div class="featured-copy"><h3>TinTin</h3><p class="featured-role">Senaryo · Çekim · Oyunculuk · Kurgu</p><p>Bindin gittin. Durakta başlayan sıradan bir bekleyişi hareketli bir hikâyeye dönüştüren scooter reklamı.</p></div></article>
         <article class="featured-card"><button class="featured-cover" data-video="mlona" aria-label="MLONA — HIT MACHINE videosunu izle"><img src="assets/featured/mlona.jpg" alt="MLONA — HIT MACHINE filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Müzik klibi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">2:14</span></button><div class="featured-copy"><h3>MLONA — HIT MACHINE</h3><p class="featured-role">Kurgu · Renk düzenleme</p><p>Gün batımı, basketbol sahası ve analog bir his. Müziğin ritmini sıcak renkler ve retro dokularla tamamlayan klip.</p></div></article>
-      </div><a class="archive-link" href="#isler">Tüm video arşivini keşfet</a>
+      </div><a class="archive-link" data-archive-all href="#isler">Tüm video arşivini keşfet</a>
     </section>
     <section class="works wrap section" id="isler" aria-labelledby="works-title">
       <div class="section-top">
@@ -89,7 +95,10 @@
       </div>
       <div class="archive-results">
         <p id="result-count" role="status">Video arşivi</p>
-        <button type="button" id="clear-gallery" hidden>Filtreleri temizle</button>
+        <div class="archive-result-actions">
+          <button type="button" id="clear-gallery" hidden>Filtreleri temizle</button>
+          <button type="button" id="archive-discover" hidden aria-label="Sonuçlar arasından sürpriz bir video izle">Sürpriz video</button>
+        </div>
       </div>
       <div class="video-grid" id="video-grid"></div>
       <p id="empty-gallery" hidden>Bu aramayla eşleşen video yok. Başka bir kelime veya kategori deneyebilirsin.</p>
@@ -109,6 +118,43 @@
     </section>
     <section class="approach wrap section" id="yaklasim" aria-labelledby="approach-title"><p class="eyebrow">YAKLAŞIMIM</p><h2 id="approach-title">İyi görünmenin<br><em>bir adım ötesi.</em></h2><div class="approach-grid"><article><span class="approach-icon" aria-hidden="true">✳</span><h3>Önce hikâye.</h3><p>Mesajı, hedef kitleyi ve yaratmak istediğimiz etkiyi merkeze alıyorum.</p></article><article><span class="approach-icon" aria-hidden="true">◒</span><h3>Sonra ritim.</h3><p>Kurgu, ses, tipografi ve görsel dili hikâyenin akışına göre bir araya getiriyorum.</p></article><article><span class="approach-icon" aria-hidden="true">▧</span><h3>Her yerde tutarlılık.</h3><p>Kısa videodan marka kimliğine, her temas noktasında aynı fikrin izini sürüyorum.</p></article></div></section>
   </main>
-  <footer class="wrap"><div class="footer-top"><p>Her şey bir<br><em>hikâyeyle başlar.</em></p><a href="#isler">Seçkiyi yeniden keşfet</a></div><div class="footer-bottom"><a class="wordmark" href="#">emirhaneracar<span>.studio</span></a><span>EMİRHAN ERACAR · YARATICI PORTFOLYO</span><a href="#">Başa dön</a></div></footer>
-  <dialog id="player" aria-labelledby="player-title"><div class="player-top"><div><p class="eyebrow" id="player-category"></p><h2 id="player-title"></h2></div><button id="close-player" aria-label="Videoyu kapat">✕</button></div><p id="player-description" hidden></p><video id="video-player" controls playsinline preload="none"></video><iframe id="drive-player" hidden title="Google Drive video oynatıcısı" allow="autoplay; fullscreen" allowfullscreen></iframe><a id="drive-direct" class="drive-direct" hidden target="_blank" rel="noopener noreferrer">Drive’da aç</a><p class="player-hint">Ses ve tam ekran için oynatıcı kontrollerini kullanabilirsin.</p><p id="video-error" hidden>Video yüklenemedi. <a id="video-direct" href="">Videoyu doğrudan aç</a>.</p></dialog>
+  <footer class="wrap"><div class="footer-top"><p>Her şey bir<br><em>hikâyeyle başlar.</em></p><a data-archive-all href="#isler">Arşivi keşfet</a></div><div class="footer-bottom"><a class="wordmark" href="#">emirhaneracar<span>.studio</span></a><span>EMİRHAN ERACAR · YARATICI PORTFOLYO</span><a href="#">Başa dön</a></div></footer>
+  <dialog id="player" class="screening-player" aria-labelledby="player-title">
+    <header class="screening-header">
+      <div>
+        <p class="screening-category" id="player-category"></p>
+        <h2 id="player-title" tabindex="-1"></h2>
+      </div>
+      <button type="button" id="close-player" aria-label="Videoyu kapat">✕</button>
+    </header>
+    <div class="screening-layout">
+      <div class="screening-media">
+        <div class="screening-media-well">
+          <video id="video-player" hidden controls playsinline preload="none"></video>
+          <iframe id="drive-player" hidden title="Google Drive video oynatıcısı" allow="autoplay; fullscreen" allowfullscreen></iframe>
+          <div id="screening-drive-loading" class="screening-drive-loading" hidden>
+            <img id="screening-drive-still" alt="">
+            <span role="status">Video yükleniyor…</span>
+          </div>
+        </div>
+        <p id="video-error" hidden>Video yüklenemedi. <a id="video-direct">Videoyu doğrudan aç</a>.</p>
+      </div>
+      <div class="screening-sidebar">
+        <p id="player-detail"></p>
+        <p id="player-description" hidden></p>
+        <div class="screening-actions">
+          <button type="button" id="screening-share">Bağlantıyı kopyala</button>
+          <a id="drive-direct" class="drive-direct" hidden target="_blank" rel="noopener noreferrer">Drive’da aç</a>
+        </div>
+        <p class="screening-share-status" id="screening-share-status" role="status"></p>
+        <label id="screening-share-fallback" hidden>Video bağlantısı
+          <input type="url" id="screening-share-url" readonly>
+        </label>
+        <section class="screening-related" aria-labelledby="screening-related-title" hidden>
+          <h3 id="screening-related-title">Bunları da izle</h3>
+          <ul id="screening-related-list"></ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
 </body></html>
