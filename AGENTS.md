@@ -8,7 +8,7 @@ This is the owner's live portfolio, https://emirhanas2.github.io/ . Speak Turkis
 - GitHub Pages deploys the repository root from `main` automatically.
 - Buildless HTML/CSS/JS; no installation or build required for the site.
 - `data/catalog.json` is the source of truth. `catalog.js` must contain the identical array assigned to `window.PORTFOLIO_FILMS`.
-- `index.html`, `style.css`, `studio.css`, `archive.css`, `screening.css`, `app.js`: public site. Featured projects are rendered from catalog `featured: true`. Keep the cinematic opening and archive controls in their scoped CSS files. The opening uses `assets/studio/reel.mp4` and its matching WebP still.
+- `index.html`, `style.css`, `studio.css`, `archive.css`, `screening.css`, `app.js`: public site. Featured projects are rendered from catalog `featured: true`. Keep the cinematic opening and archive controls in their scoped CSS files. When coordinating public markup changes with JavaScript or CSS changes, update the matching asset version in the HTML so a cached older script is not reused. The opening uses `assets/studio/reel.mp4` and its matching WebP still.
 - `assets/`: publicly served video files and covers.
 - `admin/`: browser management panel. Its edits commit to this same repository. Fetch latest changes before editing to avoid overwriting another device's updates.
 - `tools/add-video.py`: dependency-free Python 3 helper for adding videos, synchronizing both catalog files, and optionally publishing.
@@ -61,3 +61,4 @@ Do not add remote-control endpoints, put GitHub tokens in files, or expose local
 4. Katalog kimliklerine dayanan `#izle/<id>` bağlantıları ve bağlantı kopyalama eklendi. Doğrudan URL yerel videoyu sesli otomatik başlatmadan açıyor. Arşivden açılan videoya geri dönüldüğünde arama ve filtre korunuyor. Escape odağı açan düğmeye geri taşıyor.
 5. “Sürpriz video” arşivde görünür olan sonuçlardan seçim yapıyor, peş peşe aynı işi seçmiyor ve ikiden az sonuç varsa gizleniyor.
 6. Tarayıcıda kesim geçişleri, manuel oynatma ve duraklatma, mobil genişlik, hareket azaltma, veri tasarrufu ve reel yüklenemediğinde sabit kare kontrol edildi. Yerel ve Drive kaynakları, öneriler, paylaşım bağlantısı, geri ve ileri geçiş, odak ve Portal filtresindeki sürpriz video doğrulandı. Arşivdeki 106 kayıt değişmedi.
+7. Ana sayfada JavaScript ve stil dosyalarının sürüm adresleri eşlendi. Yeni HTML’in tarayıcıda kalmış eski etkileşim kodunu yeniden kullanması önlendi.
