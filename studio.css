@@ -1,8 +1,4 @@
-/* A film frame opens the studio. The WebP remains visible until the reel plays. */
-.studio-hero {
-  padding-bottom: clamp(2.25rem, 5vw, 4.5rem);
-}
-
+/* Selected films and the Portal showcase. */
 .studio-frame {
   display: grid;
   grid-template-rows: minmax(clamp(31rem, 48vw, 41rem), auto) auto;
@@ -14,8 +10,7 @@
   background: #0b0d0a;
 }
 
-.studio-reel,
-.studio-copy {
+.studio-reel {
   grid-area: 1 / 1;
 }
 
@@ -55,63 +50,10 @@
     linear-gradient(0deg, #0b0d0ad4, transparent 34%);
 }
 
-.studio-copy {
-  z-index: 1;
-  align-self: center;
-  width: fit-content;
-  max-width: 78%;
-  padding: clamp(2rem, 6vw, 5.5rem);
-}
-
-.studio-copy h1 {
-  margin: 0 0 clamp(1.35rem, 3vw, 2rem);
-  font-size: clamp(4.3rem, 8.5vw, 8.25rem);
-  letter-spacing: -.085em;
-  line-height: .89;
-}
-
-.studio-copy h1 em {
-  display: inline-block;
-  padding-right: .12em;
-  letter-spacing: -.075em;
-}
-
-.studio-role {
-  color: #e4e8dd;
-  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
-  font-size: clamp(1rem, 1.8vw, 1.25rem);
-  line-height: 1.55;
-}
-
-.studio-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .65rem 1.2rem;
-}
-
-.studio-actions .primary[hidden],
 .studio-cue-film[hidden],
 .studio-cues[hidden],
 .studio-reel-control[hidden] {
   display: none;
-}
-
-.studio-actions .primary {
-  min-height: 3rem;
-}
-
-.studio-archive-link {
-  padding: .55rem .2rem;
-  color: #f3f6e8;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: #a1b176;
-  text-underline-offset: .28em;
-}
-
-.studio-archive-link:hover {
-  color: var(--lime);
 }
 
 .studio-reel-control,
@@ -315,7 +257,6 @@
     grid-template-rows: auto auto auto;
   }
 
-  .studio-copy { grid-row: 3; }
   .studio-cues {
     grid-row: 2;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -328,8 +269,7 @@
     padding-block: .6rem;
   }
 
-  .studio-reel,
-  .studio-copy {
+  .studio-reel {
     grid-area: auto;
   }
 
@@ -340,15 +280,6 @@
 
   .studio-reel::after {
     background: linear-gradient(0deg, #0b0d0ab5, transparent 38%);
-  }
-
-  .studio-copy {
-    max-width: 100%;
-    padding: clamp(1.25rem, 6vw, 3rem);
-  }
-
-  .studio-copy h1 {
-    font-size: clamp(3rem, 13vw, 5.5rem);
   }
 
   .studio-reel-control {
@@ -422,4 +353,33 @@
   .header .nav-selected { display: none; }
   .studio-cue small { display: none; }
   .studio-cue strong { font-size: .84rem; white-space: normal; }
+}
+
+.featured-reel {
+  margin-top: 38px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #141712;
+}
+
+.featured-reel > summary {
+  padding: 14px clamp(16px, 4vw, 28px);
+  min-height: 58px;
+  gap: 14px;
+}
+.featured-reel > summary > span:first-child {
+  color: var(--text);
+  font-size: clamp(1.04rem, 2vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.featured-reel-summary { color: var(--muted); font-size: .875rem; }
+.featured-reel-frame { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 13px 13px; }
+.featured-reel-frame .studio-reel { margin-left: 0; height: clamp(220px, 45vw, 500px); }
+.featured-reel-frame .studio-reel::after { background: linear-gradient(0deg, #0b0d0ac7, transparent 40%); }
+.featured-reel-frame { grid-template-rows: auto auto; }
+.featured-reel-frame .studio-cues { grid-row: 2; }
+
+@media (max-width: 420px) {
+  .featured-reel-summary { display: none; }
 }

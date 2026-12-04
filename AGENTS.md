@@ -8,7 +8,7 @@ This is the owner's live portfolio, https://emirhanas2.github.io/ . Speak Turkis
 - GitHub Pages deploys the repository root from `main` automatically.
 - Buildless HTML/CSS/JS; no installation or build required for the site.
 - `data/catalog.json` is the source of truth. `catalog.js` must contain the identical array assigned to `window.PORTFOLIO_FILMS`.
-- `index.html`, `style.css`, `studio.css`, `archive.css`, `screening.css`, `app.js`: public site. Featured projects are rendered from catalog `featured: true`. Keep the cinematic opening and archive controls in their scoped CSS files. When coordinating public markup changes with JavaScript or CSS changes, update the matching asset version in the HTML so a cached older script is not reused. The opening uses `assets/studio/reel.mp4` and its matching WebP still.
+- `index.html`, `style.css`, `concepts.css`, `studio.css`, `archive.css`, `screening.css`, `app.js`: public site. Featured projects are rendered from catalog `featured: true`. Keep the cinematic opening and archive controls in their scoped CSS files. When coordinating public markup changes with JavaScript or CSS changes, update the matching asset version in the HTML so a cached older script is not reused. The opening fan selects one catalog film per finished concept in `initialiseConceptShowcase()`. Hero-only optimized variants live in `assets/concepts/`. The film preview below the featured works uses `assets/studio/reel.mp4` and its matching WebP still.
 - `assets/`: publicly served video files and covers.
 - `admin/`: browser management panel. Its edits commit to this same repository. Fetch latest changes before editing to avoid overwriting another device's updates.
 - `tools/add-video.py`: dependency-free Python 3 helper for adding videos, synchronizing both catalog files, and optionally publishing.
@@ -62,3 +62,12 @@ Do not add remote-control endpoints, put GitHub tokens in files, or expose local
 5. “Sürpriz video” arşivde görünür olan sonuçlardan seçim yapıyor, peş peşe aynı işi seçmiyor ve ikiden az sonuç varsa gizleniyor.
 6. Tarayıcıda kesim geçişleri, manuel oynatma ve duraklatma, mobil genişlik, hareket azaltma, veri tasarrufu ve reel yüklenemediğinde sabit kare kontrol edildi. Yerel ve Drive kaynakları, öneriler, paylaşım bağlantısı, geri ve ileri geçiş, odak ve Portal filtresindeki sürpriz video doğrulandı. Arşivdeki 106 kayıt değişmedi.
 7. Ana sayfada JavaScript ve stil dosyalarının sürüm adresleri eşlendi. Yeni HTML’in tarayıcıda kalmış eski etkileşim kodunu yeniden kullanması önlendi.
+
+
+### 2026-12-04 — Üç kapaklı açılış ve doğal film kapakları
+
+1. İlk yayın `e2ea3ce` incelendi. Üst üste gelen üç kapak fikri ana sayfaya geri getirildi. Ortadaki kapak seçili videoyu açıyor, yan kapaklar öne alınabiliyor ve alt sıradan altı konsept arasında seçim yapılabiliyor.
+2. Seçkiye GTA 6: Büyük sızıntı (oyun), 10 numaranın evrimi (futbol), Gizli Kafatası (Portal), Demirbank (finans), Gece benzinliği (sinematik hikâye) ve Çabuk Çorba (prodüksiyon) alındı. Bunlar izlenme sıralaması bulunmadığı için temsil gücü ve görsel çeşitliliğe dayanan editoryal seçimler. Deneme ve referanslar arşivde bulunuyor.
+3. Çabuk Çorba (2:12.00), Pull&Bear (0:07.60), TinTin (1:38.50) ve MLONA (1:46.00) için kendi çekimlerinden 1280 × 720 WebP kapaklar hazırlandı. Gömülü siyah kenarlar kırpıldı ve hafif renk ayarı yapıldı. Üretken görsel kullanılmadı. Dört kapak hem statik ana sayfaya hem kataloğun JSON ve JS kopyalarına bağlandı.
+4. Önceki etkileşimli film seçkisi, öne çıkan dört kapağın altında “Film seçkisini izle” olarak açılıyor. Kapalıyken MP4 yüklenmiyor.
+5. Tarayıcıda masaüstü ve telefon görünümü, altı konsept seçimi, ön ve yan kapaklar, klavye odağı, dört yeni görsel ve 106 kayıt doğrulandı. Üç yerel dosya yolu ve üç Drive ön izleme bağlantısı kontrol edildi.

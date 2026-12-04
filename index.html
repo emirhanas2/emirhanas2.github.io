@@ -6,9 +6,10 @@
   <meta name="description" content="Emirhan Eracar — görsel hikâye anlatıcısı, video editörü ve iletişim tasarımcısı. Video, tasarım ve stratejik iletişimden seçili çalışmalar.">
   <title>Emirhan Eracar — Görsel Hikâye Anlatıcısı</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css"><script src="catalog.js" defer></script><script src="app.js?v=screening-20261204" defer></script>
+  <link rel="stylesheet" href="style.css"><script src="catalog.js?v=featured-20261204" defer></script><script src="app.js?v=concepts-20261204" defer></script>
   <link rel="stylesheet" href="archive.css?v=screening-20261204">
-  <link rel="stylesheet" href="studio.css?v=screening-20261204">
+  <link rel="stylesheet" href="studio.css?v=concepts-20261204">
+  <link rel="stylesheet" href="concepts.css?v=concepts-20261204">
   <link rel="stylesheet" href="screening.css?v=screening-20261204">
 </head>
 <body>
@@ -18,10 +19,44 @@
     <nav aria-label="Ana menü"><a class="nav-selected" href="#one-cikanlar">Seçili işler</a><a data-archive-all href="#isler">Arşiv</a><a href="#hakkimda">Hakkımda</a></nav>
   </header>
   <main id="main">
-    <section class="studio-hero wrap" aria-labelledby="hero-title">
-      <div class="studio-frame">
+    <section class="concept-home wrap" id="konseptler" aria-labelledby="hero-title">
+      <div class="concept-hero">
+        <div class="concept-copy">
+          <p class="concept-kicker">Her konseptten bir hikâye</p>
+          <h1 id="hero-title">Hikâyeyi<br><em>hissettir.</em></h1>
+          <p class="concept-role">Görsel Hikâye Anlatıcısı,<br>Video Editörü &amp; İletişim Tasarımcısı</p>
+          <div class="concept-actions">
+            <a class="primary" id="studio-selected-link" href="#one-cikanlar">Seçili filmler</a>
+            <a class="concept-archive-link" id="studio-archive-link" href="#isler">Video arşivi</a>
+          </div>
+        </div>
+        <div class="concept-stage" id="concept-stage" aria-label="Konseptlerden seçili videolar" hidden>
+          <button class="concept-card concept-side concept-previous" type="button" hidden><img alt="" decoding="async"></button>
+          <button class="concept-card concept-side concept-next" type="button" hidden><img alt="" decoding="async"></button>
+          <a class="concept-card concept-main" id="concept-watch">
+            <img alt="" fetchpriority="high" decoding="async">
+            <span class="concept-caption">
+              <span><span id="concept-category"></span><strong id="concept-film-title"></strong></span>
+              <span class="concept-play" aria-hidden="true">▶</span>
+            </span>
+          </a>
+        </div>
+      </div>
+      <div class="concept-choices" id="concept-choices" role="group" aria-label="Portfolyo konseptini seç" hidden></div>
+    </section>
+    <section class="featured wrap section" id="one-cikanlar" aria-labelledby="featured-title">
+      <div class="section-top"><div><p class="eyebrow">ÖNE ÇIKAN PROJELER</p><h2 id="featured-title">Fikirden<br><em>son kareye.</em></h2></div><p>Kısa film, moda, reklam ve müzik.<br>Hikâyenin farklı hâllerinden seçili çalışmalar.</p></div>
+      <div class="featured-grid">
+        <article class="featured-card"><button class="featured-cover" data-video="corba" aria-label="Çabuk Çorba videosunu izle"><img src="assets/featured/covers/corba.webp" alt="Çabuk Çorba filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Absürt komedi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">2:41</span></button><div class="featured-copy"><h3>Çabuk Çorba</h3><p class="featured-role">Senaryo · Oyunculuk · Kurgu</p><p>Gündelik bir çorba telaşı, tekinsiz bir misafirlik. Gerilimle absürt mizahı aynı sofrada buluşturan kısa film.</p></div></article>
+        <article class="featured-card"><button class="featured-cover" data-video="pullbear" aria-label="Pull&amp;Bear videosunu izle"><img src="assets/featured/covers/pullbear.webp" alt="Pull&amp;Bear filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Konsept moda filmi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">0:33</span></button><div class="featured-copy"><h3>Pull&amp;Bear</h3><p class="featured-role">Yaratıcı yönetim · Oyunculuk · Kurgu</p><p>Trend değil, tavır giy. Şehir ritmini, stil ve hareket üzerinden anlatan kurgusal marka filmi.</p></div></article>
+        <article class="featured-card"><button class="featured-cover" data-video="tintin" aria-label="TinTin videosunu izle"><img src="assets/featured/covers/tintin.webp" alt="TinTin filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Konsept reklam filmi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">2:07</span></button><div class="featured-copy"><h3>TinTin</h3><p class="featured-role">Senaryo · Çekim · Oyunculuk · Kurgu</p><p>Bindin gittin. Durakta başlayan sıradan bir bekleyişi hareketli bir hikâyeye dönüştüren scooter reklamı.</p></div></article>
+        <article class="featured-card"><button class="featured-cover" data-video="mlona" aria-label="MLONA — HIT MACHINE videosunu izle"><img src="assets/featured/covers/mlona.webp" alt="MLONA — HIT MACHINE filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Müzik klibi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">2:14</span></button><div class="featured-copy"><h3>MLONA — HIT MACHINE</h3><p class="featured-role">Kurgu · Renk düzenleme</p><p>Gün batımı, basketbol sahası ve analog bir his. Müziğin ritmini sıcak renkler ve retro dokularla tamamlayan klip.</p></div></article>
+      </div><a class="archive-link" data-archive-all href="#isler">Tüm video arşivini keşfet</a>
+      <details class="featured-reel" id="film-seckisi">
+        <summary><span>Film seçkisini izle</span><span class="featured-reel-summary">12 saniye</span><span class="plus" aria-hidden="true">+</span></summary>
+      <div class="studio-frame featured-reel-frame">
         <div class="studio-reel">
-          <img id="studio-reel-still" src="assets/studio/reel.webp" alt="" width="1000" height="562" fetchpriority="high">
+          <img id="studio-reel-still" src="assets/studio/reel.webp" alt="" width="1000" height="562" loading="lazy">
           <video id="studio-reel" data-src="assets/studio/reel.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           <button class="studio-cue-film" id="studio-cue-film" type="button" hidden>
             <span class="studio-cue-play" aria-hidden="true">▶</span>
@@ -31,16 +66,9 @@
             <span class="studio-reel-icon" aria-hidden="true"></span><span class="studio-reel-action">Ön izlemeyi oynat</span>
           </button>
         </div>
-        <div class="studio-cues" id="studio-cues" role="group" aria-label="Açılış seçkisinden kare seç" hidden></div>
-        <div class="studio-copy">
-          <h1 id="hero-title">Hikâyeyi<br><em>hissettir.</em></h1>
-          <p class="studio-role">Görsel Hikâye Anlatıcısı,<br>Video Editörü &amp; İletişim Tasarımcısı</p>
-          <div class="studio-actions">
-            <a class="primary" id="studio-selected-link" href="#one-cikanlar">Seçili işleri izle</a>
-            <a class="studio-archive-link" id="studio-archive-link" href="#isler">Video arşivi</a>
-          </div>
-        </div>
+        <div class="studio-cues" id="studio-cues" role="group" aria-label="Film seçkisinden kare seç" hidden></div>
       </div>
+      </details>
     </section>
     <section class="portal-showcase wrap" id="portal" aria-labelledby="portal-title" hidden>
       <div class="portal-frame">
@@ -52,15 +80,6 @@
         </div>
         <div class="portal-episodes" id="portal-episodes"></div>
       </div>
-    </section>
-    <section class="featured wrap section" id="one-cikanlar" aria-labelledby="featured-title">
-      <div class="section-top"><div><p class="eyebrow">ÖNE ÇIKAN PROJELER</p><h2 id="featured-title">Fikirden<br><em>son kareye.</em></h2></div><p>Kısa film, moda, reklam ve müzik.<br>Hikâyenin farklı hâllerinden seçili çalışmalar.</p></div>
-      <div class="featured-grid">
-        <article class="featured-card"><button class="featured-cover" data-video="corba" aria-label="Çabuk Çorba videosunu izle"><img src="assets/featured/corba.jpg" alt="Çabuk Çorba filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Absürt komedi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">2:41</span></button><div class="featured-copy"><h3>Çabuk Çorba</h3><p class="featured-role">Senaryo · Oyunculuk · Kurgu</p><p>Gündelik bir çorba telaşı, tekinsiz bir misafirlik. Gerilimle absürt mizahı aynı sofrada buluşturan kısa film.</p></div></article>
-        <article class="featured-card"><button class="featured-cover" data-video="pullbear" aria-label="Pull&amp;Bear videosunu izle"><img src="assets/featured/pullbear.jpg" alt="Pull&amp;Bear filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Konsept moda filmi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">0:33</span></button><div class="featured-copy"><h3>Pull&amp;Bear</h3><p class="featured-role">Yaratıcı yönetim · Oyunculuk · Kurgu</p><p>Trend değil, tavır giy. Şehir ritmini, stil ve hareket üzerinden anlatan kurgusal marka filmi.</p></div></article>
-        <article class="featured-card"><button class="featured-cover" data-video="tintin" aria-label="TinTin videosunu izle"><img src="assets/featured/tintin.jpg" alt="TinTin filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Konsept reklam filmi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">2:07</span></button><div class="featured-copy"><h3>TinTin</h3><p class="featured-role">Senaryo · Çekim · Oyunculuk · Kurgu</p><p>Bindin gittin. Durakta başlayan sıradan bir bekleyişi hareketli bir hikâyeye dönüştüren scooter reklamı.</p></div></article>
-        <article class="featured-card"><button class="featured-cover" data-video="mlona" aria-label="MLONA — HIT MACHINE videosunu izle"><img src="assets/featured/mlona.jpg" alt="MLONA — HIT MACHINE filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Müzik klibi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">2:14</span></button><div class="featured-copy"><h3>MLONA — HIT MACHINE</h3><p class="featured-role">Kurgu · Renk düzenleme</p><p>Gün batımı, basketbol sahası ve analog bir his. Müziğin ritmini sıcak renkler ve retro dokularla tamamlayan klip.</p></div></article>
-      </div><a class="archive-link" data-archive-all href="#isler">Tüm video arşivini keşfet</a>
     </section>
     <section class="works wrap section" id="isler" aria-labelledby="works-title">
       <div class="section-top">

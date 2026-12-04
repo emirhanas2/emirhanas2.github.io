@@ -1,4 +1,75 @@
 const films = window.PORTFOLIO_FILMS || [];
+function initialiseConceptShowcase() {
+  const stage = document.querySelector('#concept-stage');
+  const choices = document.querySelector('#concept-choices');
+  const watch = document.querySelector('#concept-watch');
+  const previous = stage.querySelector('.concept-previous');
+  const next = stage.querySelector('.concept-next');
+  const category = document.querySelector('#concept-category');
+  const title = document.querySelector('#concept-film-title');
+
+  // Editorial picks are listed in the order of the cover rail.
+  const entries = [
+    { category: 'oyun', name: 'Oyun hikâyeleri', filmId: 'gta', cover: 'concepts/gta.webp' },
+    { category: 'futbol', name: 'Kayıt Dışı Futbol', filmId: 'futbol', cover: 'concepts/futbol.webp' },
+    { series: 'portal', name: 'Portal', filmId: 'portal-01' },
+    { category: 'finans', name: 'Finans hikâyeleri', filmId: '16d7xFfs8SBTR3pTMK05PBEs3UQ2WKUWj', cover: 'concepts/demirbank.webp' },
+    { category: 'sinematik', name: 'Sinematik hikâyeler', filmId: '1X3IUF30V6XkbZA9lQmMNOsZpdbTrG_cy', cover: 'concepts/gece-benzinligi.webp' },
+    { category: 'produksiyon', name: 'Film & prodüksiyon', filmId: 'corba' }
+  ].map(entry => {
+    const selectedFilm = films.find(film => film.id === entry.filmId && film.poster);
+    const alternative = selectedFilm ? null : films.find(film => film.poster && (
+      entry.series ? film.series === entry.series : film.category === entry.category && !film.series
+    ));
+    const film = selectedFilm || alternative;
+    return film ? { name: entry.name, film, cover: selectedFilm && entry.cover ? entry.cover : film.poster } : null;
+  }).filter(Boolean);
+
+  if (entries.length === 0) return;
+
+  function showCover(card, entry) {
+    card.querySelector('img').src = `assets/${entry.cover}`;
+  }
+
+  function selectConcept(index) {
+    const active = entries[index];
+    showCover(watch, active);
+    watch.href = '#izle/' + encodeURIComponent(active.film.id);
+    watch.dataset.video = active.film.id;
+    watch.setAttribute('aria-label', `${active.film.title} videosunu izle`);
+    category.textContent = active.name;
+    title.textContent = active.film.title;
+    choices.querySelectorAll('button').forEach((button, buttonIndex) => {
+      button.setAttribute('aria-pressed', String(index === buttonIndex));
+    });
+    for (const [button, step] of [[previous, -1], [next, 1]]) {
+      button.hidden = entries.length <= (step === 1 ? 2 : 1);
+      if (button.hidden) continue;
+      const adjacentIndex = (index + step + entries.length) % entries.length;
+      const adjacent = entries[adjacentIndex];
+      showCover(button, adjacent);
+      button.setAttribute('aria-label', `${adjacent.name} kapağını öne al`);
+      button.onclick = () => selectConcept(adjacentIndex);
+    }
+  }
+
+  entries.forEach((entry, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'concept-choice';
+    button.textContent = entry.name;
+    button.setAttribute('aria-controls', 'concept-stage');
+    button.addEventListener('click', () => selectConcept(index));
+    choices.append(button);
+  });
+  const initial = entries.findIndex(entry => entry.film.id === 'futbol');
+  selectConcept(Math.max(0, initial));
+  choices.hidden = false;
+  stage.hidden = false;
+}
+
+initialiseConceptShowcase();
+
 const featuredGrid = document.querySelector('.featured-grid');
 if (featuredGrid) {
   featuredGrid.replaceChildren();
