@@ -14,7 +14,7 @@ function initialiseConceptShowcase() {
     { category: 'futbol', name: 'Kayıt Dışı Futbol', filmId: 'futbol', cover: 'concepts/futbol.webp' },
     { series: 'portal', name: 'Portal', filmId: 'portal-01' },
     { category: 'finans', name: 'Finans hikâyeleri', filmId: '16d7xFfs8SBTR3pTMK05PBEs3UQ2WKUWj', cover: 'concepts/demirbank.webp' },
-    { category: 'sinematik', name: 'Sinematik hikâyeler', filmId: '1X3IUF30V6XkbZA9lQmMNOsZpdbTrG_cy', cover: 'concepts/gece-benzinligi.webp' },
+    { category: 'sinematik', name: 'Sinematik hikâyeler', filmId: '1SDu0qaeOG7DoYMbkqJ9R0iQ_vSIHuW6z', cover: 'concepts/gece-metrosu.webp' },
     { category: 'produksiyon', name: 'Film & prodüksiyon', filmId: 'corba' }
   ].map(entry => {
     const selectedFilm = films.find(film => film.id === entry.filmId && film.poster);

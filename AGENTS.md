@@ -77,3 +77,8 @@ Do not add remote-control endpoints, put GitHub tokens in files, or expose local
 1. Üç kapaklı açılışın hemen altındaki konsept seçicilerine aynı altı çalışmanın kapakları ve başlıkları eklendi. Masaüstünde altı kapak tek sıra, telefonda üçer kartlık iki sıra olarak görünüyor.
 2. Konsept adı üstteki kapağı öne alıyor. Fotoğraf ve video adı aynı çalışmanın paylaşılabilir izleme bağlantısını açıyor. İki etkileşim aynı katalog kaydını ve görseli kullanıyor.
 3. Ön izlemede altı görselin yüklendiği, üç üst kapağın durduğu, seçimin doğru kapağa geçtiği ve karta klavye odağının geri döndüğü doğrulandı. 390 ve 320 pikselde yatay taşma görülmedi, arşiv 106 kaydı gösterdi.
+
+### 2026-12-08 — Sinematik vitrin seçimi
+
+1. Ana sayfadaki “Sinematik hikâyeler” seçkisinde Gece benzinliği yerine Gece metrosu seçildi. Üstteki üçlü vitrin ve alttaki altı kapak aynı video kaydını kullanıyor. Videonun mevcut kapağından daha hafif bir WebP hazırlandı.
+2. Tarayıcıda yeni kapağın her iki konumu ve doğru Drive ön izlemesini açtığı görüldü. Drive bağlantısı oturumsuz açıldı. Gece benzinliği ve diğer videolar 106 kayıtlı arşivde duruyor.
