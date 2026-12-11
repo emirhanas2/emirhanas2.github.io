@@ -5,6 +5,7 @@
   "repository": "https://github.com/emirhanas2/emirhanas2.github.io",
   "branch": "main",
   "url": "https://emirhanas2.github.io/",
+  "library": "https://emirhanas2.github.io/icerikler/",
   "admin": "https://emirhanas2.github.io/admin/",
   "catalogSource": "data/catalog.json",
   "catalogMirror": "catalog.js",

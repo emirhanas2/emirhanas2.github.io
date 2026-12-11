@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101110">
+  <meta name="description" content="Emirhan Eracar Studio video arşivi. Portal, oyun, futbol, finans, sinematik hikâyeler ve prodüksiyon çalışmalarını keşfet.">
+  <title>Tüm içeriklerim — Emirhan Eracar Studio</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/library.css?v=library-20261211">
+  <link rel="stylesheet" href="/screening.css?v=screening-20261204">
+  <script src="/catalog.js?v=library-20261211" defer></script>
+  <script src="/library.js?v=library-20261211" defer></script>
+  <script src="/player.js?v=library-20261211" defer></script>
+</head>
+<body class="library-page">
+  <a class="skip" href="#isler">İçeriğe geç</a>
+  <header class="header wrap">
+    <a class="wordmark" href="/" aria-label="Emirhan Eracar Studio ana sayfa">emirhaneracar<span>.studio</span></a>
+    <nav aria-label="Ana menü">
+      <a href="/">Ana sayfa</a>
+      <a href="/icerikler/" aria-current="page">İçerikler</a>
+    </nav>
+  </header>
+  <main class="library wrap" id="isler" aria-labelledby="works-title">
+    <div class="library-intro">
+      <div>
+        <h1 id="works-title" tabindex="-1">Tüm <em>içeriklerim.</em></h1>
+        <p>Bir konu seç veya arşivin tamamını keşfet.</p>
+      </div>
+      <p class="library-total" id="library-total" hidden><strong></strong> video</p>
+    </div>
+    <span id="son-eklenenler" class="library-anchor" aria-hidden="true"></span>
+    <div class="library-tools" hidden>
+      <nav aria-label="Arşiv konuları" class="library-nav" id="library-topics"></nav>
+      <div class="library-tools-row">
+        <div class="library-search">
+          <label for="video-search">Arşivde ara</label>
+          <input id="video-search" type="search" placeholder="Video adı veya konu" autocomplete="off">
+        </div>
+        <div class="library-sort">
+          <label for="video-sort">Sıralama</label>
+          <select id="video-sort">
+            <option value="latest">Son eklenenler önce</option>
+            <option value="title">Başlığa göre</option>
+          </select>
+        </div>
+        <button type="button" id="archive-discover" class="library-discover" hidden>Sürpriz video</button>
+      </div>
+    </div>
+    <div class="library-status">
+      <p id="result-count" role="status"></p>
+      <button type="button" id="clear-gallery" hidden>Aramayı temizle</button>
+    </div>
+    <div id="library-groups"></div>
+    <p id="empty-gallery" hidden>Bu aramayla eşleşen video yok. Başka bir kelime deneyebilirsin.</p>
+    <noscript><p>Video arşivini açmak için JavaScript’i etkinleştir.</p></noscript>
+  </main>
+  <footer class="wrap">
+    <div class="footer-bottom">
+      <a class="wordmark" href="/">emirhaneracar<span>.studio</span></a>
+      <span>EMİRHAN ERACAR · YARATICI PORTFOLYO</span>
+      <a href="#isler">Başa dön</a>
+    </div>
+  </footer>
+  <dialog id="player" class="screening-player" aria-labelledby="player-title">
+    <header class="screening-header">
+      <div>
+        <p class="screening-category" id="player-category"></p>
+        <h2 id="player-title" tabindex="-1"></h2>
+      </div>
+      <button type="button" id="close-player" aria-label="Videoyu kapat">✕</button>
+    </header>
+    <div class="screening-layout">
+      <div class="screening-media">
+        <div class="screening-media-well">
+          <video id="video-player" hidden controls playsinline preload="none"></video>
+          <iframe id="drive-player" hidden title="Google Drive video oynatıcısı" allow="autoplay; fullscreen" allowfullscreen></iframe>
+          <div id="screening-drive-loading" class="screening-drive-loading" hidden>
+            <img id="screening-drive-still" alt="">
+            <span role="status">Video yükleniyor…</span>
+          </div>
+        </div>
+        <p id="video-error" hidden>Video yüklenemedi. <a id="video-direct">Videoyu doğrudan aç</a>.</p>
+      </div>
+      <div class="screening-sidebar">
+        <p id="player-detail"></p>
+        <p id="player-description" hidden></p>
+        <div class="screening-actions">
+          <button type="button" id="screening-share">Bağlantıyı kopyala</button>
+          <a id="drive-direct" class="drive-direct" hidden target="_blank" rel="noopener noreferrer">Drive’da aç</a>
+        </div>
+        <p class="screening-share-status" id="screening-share-status" role="status"></p>
+        <label id="screening-share-fallback" hidden>Video bağlantısı
+          <input type="url" id="screening-share-url" readonly>
+        </label>
+        <section class="screening-related" aria-labelledby="screening-related-title" hidden>
+          <h3 id="screening-related-title">Bunları da izle</h3>
+          <ul id="screening-related-list"></ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

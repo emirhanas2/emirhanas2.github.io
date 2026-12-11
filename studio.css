@@ -1,4 +1,4 @@
-/* Selected films and the Portal showcase. */
+/* Selected films and the link to the complete collection. */
 .studio-frame {
   display: grid;
   grid-template-rows: minmax(clamp(31rem, 48vw, 41rem), auto) auto;
@@ -287,68 +287,6 @@
   }
 }
 
-.portal-showcase { margin-top: clamp(48px, 7vw, 105px); }
-.portal-frame {
-  display: grid;
-  grid-template-columns: minmax(215px, 1fr) minmax(0, 2.3fr);
-  align-items: center;
-  gap: clamp(28px, 5vw, 74px);
-  padding: clamp(22px, 4vw, 56px);
-  border: 1px solid #34394b;
-  border-radius: 22px;
-  background: radial-gradient(ellipse at 80% 2%, #212b3d 0%, #151923 55%, #141722 100%);
-}
-.portal-copy h2 {
-  font-size: clamp(3.8rem, 7.7vw, 7.4rem);
-  letter-spacing: -.085em;
-  line-height: .9;
-  margin: 0 0 24px;
-}
-.portal-copy h2 span { color: var(--lime); }
-.portal-copy .eyebrow { margin-bottom: 17px; color: #b9c1d2; }
-.portal-copy > p:not(.eyebrow) { max-width: 280px; color: #c3cadd; margin-bottom: 23px; }
-.portal-link { display: inline-block; padding-bottom: 4px; border-bottom: 1px solid var(--lime); font-weight: 600; }
-.portal-link:hover { color: var(--lime); }
-.portal-episodes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(9px, 1.3vw, 18px); }
-.portal-episode {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  gap: 9px;
-  position: relative;
-  padding: 0 0 12px;
-  background: #11141d;
-  border: 1px solid #ffffff24;
-  border-radius: 12px;
-  overflow: hidden;
-  text-align: left;
-}
-.portal-episode img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
-.portal-episode span:not(.portal-play) { font-size: .95rem; line-height: 1.35; padding: 0 9px; align-self: center; }
-.portal-play {
-  display: grid;
-  place-items: center;
-  position: absolute;
-  inset: 8px 8px auto auto;
-  width: 32px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #101110e8;
-  color: #f2f3ec;
-  border: 1px solid #ffffff55;
-  font-size: .71rem;
-}
-.portal-episode:hover { border-color: var(--lime); }
-.portal-episode:hover .portal-play { background: var(--lime); color: #101110; }
-
-@media (max-width: 760px) {
-  .portal-frame { grid-template-columns: 1fr; gap: 24px; border-radius: 16px; }
-  .portal-copy h2 { margin-bottom: 15px; }
-  .portal-episode { border-radius: 7px; }
-  .portal-episode span:not(.portal-play) { font-size: .82rem; padding: 0 6px; }
-  .portal-play { width: 22px; inset: 5px 5px auto auto; font-size: .56rem; }
-}
-
-
 @media (max-width: 420px) {
   .header .nav-selected { display: none; }
   .studio-cue small { display: none; }
@@ -382,4 +320,52 @@
 
 @media (max-width: 420px) {
   .featured-reel-summary { display: none; }
+}
+
+
+.home-library {
+  padding-bottom: clamp(52px, 7vw, 100px);
+}
+
+.home-library-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: clamp(22px, 5vw, 60px);
+  border: 1px solid #454f34;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #242b1b, #161a15 65%);
+}
+
+.home-library h2 {
+  margin-bottom: 12px;
+  font-size: clamp(2.15rem, 5vw, 4.25rem);
+}
+
+.home-library p {
+  max-width: 45ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.home-library-action {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+#home-library-count {
+  color: var(--lime);
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#home-library-count:empty { display: none; }
+
+@media (max-width: 640px) {
+  .home-library-inner { align-items: flex-start; flex-direction: column; }
+  .home-library-action { align-items: flex-start; }
 }

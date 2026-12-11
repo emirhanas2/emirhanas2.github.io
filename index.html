@@ -6,9 +6,9 @@
   <meta name="description" content="Emirhan Eracar — görsel hikâye anlatıcısı, video editörü ve iletişim tasarımcısı. Video, tasarım ve stratejik iletişimden seçili çalışmalar.">
   <title>Emirhan Eracar — Görsel Hikâye Anlatıcısı</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css"><script src="catalog.js?v=featured-20261204" defer></script><script src="app.js?v=gece-metrosu-20261208" defer></script>
-  <link rel="stylesheet" href="archive.css?v=screening-20261204">
-  <link rel="stylesheet" href="studio.css?v=concepts-20261204">
+  <link rel="stylesheet" href="style.css"><script src="catalog.js?v=featured-20261204" defer></script><script src="app.js?v=library-20261211" defer></script>
+  <script src="/player.js?v=library-20261211" defer></script>
+  <link rel="stylesheet" href="studio.css?v=library-20261211">
   <link rel="stylesheet" href="concepts.css?v=concept-covers-20261204">
   <link rel="stylesheet" href="screening.css?v=screening-20261204">
 </head>
@@ -16,7 +16,7 @@
   <a class="skip" href="#main">İçeriğe geç</a>
   <header class="header wrap">
     <a class="wordmark" href="#" aria-label="Emirhan Eracar Studio ana sayfa">emirhaneracar<span>.studio</span></a>
-    <nav aria-label="Ana menü"><a class="nav-selected" href="#one-cikanlar">Seçili işler</a><a data-archive-all href="#isler">Arşiv</a><a href="#hakkimda">Hakkımda</a></nav>
+    <nav aria-label="Ana menü"><a class="nav-selected" href="#one-cikanlar">Seçili işler</a><a href="/icerikler/">Tüm içeriklerim</a><a href="#hakkimda">Hakkımda</a></nav>
   </header>
   <main id="main">
     <section class="concept-home wrap" id="konseptler" aria-labelledby="hero-title">
@@ -27,7 +27,7 @@
           <p class="concept-role">Görsel Hikâye Anlatıcısı,<br>Video Editörü &amp; İletişim Tasarımcısı</p>
           <div class="concept-actions">
             <a class="primary" id="studio-selected-link" href="#one-cikanlar">Seçili filmler</a>
-            <a class="concept-archive-link" id="studio-archive-link" href="#isler">Video arşivi</a>
+            <a class="concept-archive-link" href="/icerikler/">Tüm içeriklerim</a>
           </div>
         </div>
         <div class="concept-stage" id="concept-stage" aria-label="Konseptlerden seçili videolar" hidden>
@@ -51,7 +51,7 @@
         <article class="featured-card"><button class="featured-cover" data-video="pullbear" aria-label="Pull&amp;Bear videosunu izle"><img src="assets/featured/covers/pullbear.webp" alt="Pull&amp;Bear filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Konsept moda filmi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">0:33</span></button><div class="featured-copy"><h3>Pull&amp;Bear</h3><p class="featured-role">Yaratıcı yönetim · Oyunculuk · Kurgu</p><p>Trend değil, tavır giy. Şehir ritmini, stil ve hareket üzerinden anlatan kurgusal marka filmi.</p></div></article>
         <article class="featured-card"><button class="featured-cover" data-video="tintin" aria-label="TinTin videosunu izle"><img src="assets/featured/covers/tintin.webp" alt="TinTin filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Konsept reklam filmi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">2:07</span></button><div class="featured-copy"><h3>TinTin</h3><p class="featured-role">Senaryo · Çekim · Oyunculuk · Kurgu</p><p>Bindin gittin. Durakta başlayan sıradan bir bekleyişi hareketli bir hikâyeye dönüştüren scooter reklamı.</p></div></article>
         <article class="featured-card"><button class="featured-cover" data-video="mlona" aria-label="MLONA — HIT MACHINE videosunu izle"><img src="assets/featured/covers/mlona.webp" alt="MLONA — HIT MACHINE filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Müzik klibi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">2:14</span></button><div class="featured-copy"><h3>MLONA — HIT MACHINE</h3><p class="featured-role">Kurgu · Renk düzenleme</p><p>Gün batımı, basketbol sahası ve analog bir his. Müziğin ritmini sıcak renkler ve retro dokularla tamamlayan klip.</p></div></article>
-      </div><a class="archive-link" data-archive-all href="#isler">Tüm video arşivini keşfet</a>
+      </div>
       <details class="featured-reel" id="film-seckisi">
         <summary><span>Film seçkisini izle</span><span class="featured-reel-summary">12 saniye</span><span class="plus" aria-hidden="true">+</span></summary>
       <div class="studio-frame featured-reel-frame">
@@ -70,58 +70,17 @@
       </div>
       </details>
     </section>
-    <section class="portal-showcase wrap" id="portal" aria-labelledby="portal-title" hidden>
-      <div class="portal-frame">
-        <div class="portal-copy">
-          <p class="eyebrow">KISA VİDEO SERİSİ</p>
-          <h2 id="portal-title">Portal<span>.</span></h2>
-          <p>Sanatın, algının ve insan davranışının saklı ayrıntıları.</p>
-          <a class="portal-link" href="#portal-bolumleri"></a>
+    <section class="home-library wrap" aria-labelledby="home-library-title">
+      <div class="home-library-inner">
+        <div>
+          <h2 id="home-library-title">Tüm içeriklerim</h2>
+          <p>Oyun, futbol, finans, Portal ve diğer projeler. Konu konu, tek bir yerde.</p>
         </div>
-        <div class="portal-episodes" id="portal-episodes"></div>
-      </div>
-    </section>
-    <section class="works wrap section" id="isler" aria-labelledby="works-title">
-      <div class="section-top">
-        <div><p class="eyebrow">VİDEO ARŞİVİ</p><h2 id="works-title">Her karede<br>bir <em>hikâye.</em></h2></div>
-        <p class="archive-total" id="archive-total" hidden></p>
-      </div>
-      <div class="archive-controls">
-        <div class="archive-controls-row">
-          <div class="archive-search">
-            <label for="video-search">Arşivde ara</label>
-            <input id="video-search" type="search" placeholder="Video adı veya konu" autocomplete="off">
-          </div>
-          <div class="archive-sort">
-            <label for="video-sort">Sıralama</label>
-            <select id="video-sort">
-              <option value="latest">Son eklenenler önce</option>
-              <option value="title">Başlığa göre</option>
-            </select>
-          </div>
-        </div>
-        <div class="filters" role="group" aria-label="Videoları konuya göre filtrele">
-          <button class="active" type="button" data-filter="all" aria-pressed="true">Tümü</button>
-          <button type="button" id="son-eklenenler" data-filter="latest" aria-pressed="false" hidden>Son eklenenler</button>
-          <button type="button" id="portal-bolumleri" data-filter="portal" aria-pressed="false" hidden>Portal serisi</button>
-          <button type="button" data-filter="produksiyon" aria-pressed="false">Film &amp; prodüksiyon</button>
-          <button type="button" data-filter="oyun" aria-pressed="false">Oyun hikâyeleri</button>
-          <button type="button" data-filter="futbol" aria-pressed="false">Kayıt Dışı Futbol</button>
-          <button type="button" data-filter="finans" aria-pressed="false">Finans hikâyeleri</button>
-          <button type="button" data-filter="sinematik" aria-pressed="false">Sinematik hikâyeler</button>
-          <button type="button" data-filter="arsiv" aria-pressed="false">Denemeler &amp; referanslar</button>
+        <div class="home-library-action">
+          <span id="home-library-count"></span>
+          <a class="primary" href="/icerikler/">Tüm videolara göz at</a>
         </div>
       </div>
-      <div class="archive-results">
-        <p id="result-count" role="status">Video arşivi</p>
-        <div class="archive-result-actions">
-          <button type="button" id="clear-gallery" hidden>Filtreleri temizle</button>
-          <button type="button" id="archive-discover" hidden aria-label="Sonuçlar arasından sürpriz bir video izle">Sürpriz video</button>
-        </div>
-      </div>
-      <div class="video-grid" id="video-grid"></div>
-      <p id="empty-gallery" hidden>Bu aramayla eşleşen video yok. Başka bir kelime veya kategori deneyebilirsin.</p>
-      <noscript><p>Video galerisini kullanmak için JavaScript’i etkinleştirin. <a href="assets/mount.mp4">Mount &amp; Blade videosunu açın.</a></p></noscript>
     </section>
     <section class="about section" id="hakkimda" aria-labelledby="about-title"><div class="wrap about-grid">
       <div class="about-art" aria-hidden="true"><span class="art-label">EMİRHAN ERACAR / STUDIO</span><div class="art-letters">ee<span>✳</span></div><div class="art-bottom"><span>GÖRSEL DÜŞÜN.<br>STRATEJİK ANLAT.</span><span>VIDEO<br>DESIGN<br>STORY</span></div></div>
@@ -137,7 +96,7 @@
     </section>
     <section class="approach wrap section" id="yaklasim" aria-labelledby="approach-title"><p class="eyebrow">YAKLAŞIMIM</p><h2 id="approach-title">İyi görünmenin<br><em>bir adım ötesi.</em></h2><div class="approach-grid"><article><span class="approach-icon" aria-hidden="true">✳</span><h3>Önce hikâye.</h3><p>Mesajı, hedef kitleyi ve yaratmak istediğimiz etkiyi merkeze alıyorum.</p></article><article><span class="approach-icon" aria-hidden="true">◒</span><h3>Sonra ritim.</h3><p>Kurgu, ses, tipografi ve görsel dili hikâyenin akışına göre bir araya getiriyorum.</p></article><article><span class="approach-icon" aria-hidden="true">▧</span><h3>Her yerde tutarlılık.</h3><p>Kısa videodan marka kimliğine, her temas noktasında aynı fikrin izini sürüyorum.</p></article></div></section>
   </main>
-  <footer class="wrap"><div class="footer-top"><p>Her şey bir<br><em>hikâyeyle başlar.</em></p><a data-archive-all href="#isler">Arşivi keşfet</a></div><div class="footer-bottom"><a class="wordmark" href="#">emirhaneracar<span>.studio</span></a><span>EMİRHAN ERACAR · YARATICI PORTFOLYO</span><a href="#">Başa dön</a></div></footer>
+  <footer class="wrap"><div class="footer-top"><p>Her şey bir<br><em>hikâyeyle başlar.</em></p><a href="/icerikler/">Tüm içeriklerim</a></div><div class="footer-bottom"><a class="wordmark" href="#">emirhaneracar<span>.studio</span></a><span>EMİRHAN ERACAR · YARATICI PORTFOLYO</span><a href="#">Başa dön</a></div></footer>
   <dialog id="player" class="screening-player" aria-labelledby="player-title">
     <header class="screening-header">
       <div>
