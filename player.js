@@ -82,7 +82,7 @@ function releaseScreeningMedia() {
   driveLoading.hidden = true;
 }
 
-function openScreening(film, playOnOpen = false) {
+function openScreening(film, playOnOpen = false, start = 0) {
   if (activeScreening === film && dialog.open) return;
   releaseScreeningMedia();
   activeScreening = film;
@@ -104,6 +104,7 @@ function openScreening(film, playOnOpen = false) {
   if (local) {
     video.poster = film.poster ? `/assets/${film.poster}` : '';
     video.src = `/assets/${film.localVideo}`;
+    if (start > 0 && start < film.duration) video.currentTime = start;
     document.querySelector('#video-direct').href = video.src;
   } else {
     const driveBase = `https://drive.google.com/file/d/${encodeURIComponent(film.driveId)}`;
@@ -193,7 +194,7 @@ document.addEventListener('click', event => {
     screeningOpener = trigger;
     history.pushState({ ...history.state, screeningFromPage: true }, '', screeningUrl(film));
   }
-  openScreening(film, true);
+  openScreening(film, true, Number(trigger.dataset.start));
 });
 
 document.querySelector('#screening-share').addEventListener('click', async () => {

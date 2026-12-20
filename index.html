@@ -4,56 +4,88 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101110">
   <meta name="description" content="Emirhan Eracar — görsel hikâye anlatıcısı, video editörü ve iletişim tasarımcısı. Video, tasarım ve stratejik iletişimden seçili çalışmalar.">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Emirhan Eracar — Görsel Hikâye Anlatıcısı">
+  <meta property="og:description" content="Emirhan Eracar — görsel hikâye anlatıcısı, video editörü ve iletişim tasarımcısı. Video, tasarım ve stratejik iletişimden seçili çalışmalar.">
+  <meta property="og:image" content="https://emirhanas2.github.io/assets/studio/portfolio.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Emirhan Eracar’ın Satürn, Rıdvan Dilmen ve Gece metrosu kapaklarından oluşan seçkisi">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Emirhan Eracar — Görsel Hikâye Anlatıcısı</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css"><script src="catalog.js?v=featured-20261204" defer></script><script src="app.js?v=library-20261211" defer></script>
-  <script src="/player.js?v=library-20261211" defer></script>
+  <link rel="stylesheet" href="style.css"><script src="catalog.js?v=premiere-1" defer></script><script src="app.js?v=premiere-1" defer></script>
+  <script src="/player.js?v=premiere-1" defer></script>
   <link rel="stylesheet" href="studio.css?v=library-20261211">
-  <link rel="stylesheet" href="concepts.css?v=concept-covers-20261204">
+  <link rel="stylesheet" href="concepts.css?v=premiere-1">
   <link rel="stylesheet" href="screening.css?v=screening-20261204">
+  <link rel="stylesheet" href="/studio-ui.css?v=premiere-1">
+  <script src="/studio-ui.js?v=premiere-1" defer></script>
 </head>
-<body>
+<body class="home-page">
   <a class="skip" href="#main">İçeriğe geç</a>
   <header class="header wrap">
-    <a class="wordmark" href="#" aria-label="Emirhan Eracar Studio ana sayfa">emirhaneracar<span>.studio</span></a>
+    <a class="wordmark" href="#" aria-label="Emirhan Eracar Studio ana sayfa"><svg class="brand-symbol" viewBox="0 0 46 32" aria-hidden="true"><path fill="currentColor" d="M9 2h16l-4 7H5Zm-5 10h16l-4 7H0Zm0 10h16l-4 7H0Zm26-20h16l-4 7H26Zm-5 10h16l-4 7H21Zm0 10h16l-4 7H21Z"/></svg>emirhaneracar<span>.studio</span></a>
     <nav aria-label="Ana menü"><a class="nav-selected" href="#one-cikanlar">Seçili işler</a><a href="/icerikler/">Tüm içeriklerim</a><a href="#hakkimda">Hakkımda</a></nav>
+    <a class="contact-open" href="mailto:emirhaneracar@gmail.com" data-contact>Bana ulaşın <svg class="arrow-up" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   </header>
   <main id="main">
     <section class="concept-home wrap" id="konseptler" aria-labelledby="hero-title">
+      <div class="sky" aria-hidden="true">
+        <canvas id="starlight"></canvas>
+      </div>
       <div class="concept-hero">
         <div class="concept-copy">
-          <p class="concept-kicker">Her konseptten bir hikâye</p>
-          <h1 id="hero-title">Hikâyeyi<br><em>hissettir.</em></h1>
-          <p class="concept-role">Görsel Hikâye Anlatıcısı,<br>Video Editörü &amp; İletişim Tasarımcısı</p>
+          <p class="concept-kicker">Görsel hikâye anlatıcısı</p>
+          <h1 id="hero-title">Emirhan<br><em>Eracar.<svg aria-hidden="true" viewBox="0 0 430 34" fill="none"><path d="M3 30Q130 5 339 4Q393 4 426 12Q224 2 55 32" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></em></h1>
+          <p class="concept-role">Video editörü <span>&amp;</span> iletişim tasarımcısı</p>
           <div class="concept-actions">
-            <a class="primary" id="studio-selected-link" href="#one-cikanlar">Seçili filmler</a>
-            <a class="concept-archive-link" href="/icerikler/">Tüm içeriklerim</a>
+            <button class="primary reel-trigger" type="button" aria-haspopup="dialog" aria-controls="film-seckisi"><span class="play-shape" aria-hidden="true"></span>Showreel’i izle <small>00:12</small></button>
+            <a class="concept-archive-link" href="/icerikler/">Tüm içeriklerim <svg class="arrow-up" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
           </div>
         </div>
-        <div class="concept-stage" id="concept-stage" aria-label="Konseptlerden seçili videolar" hidden>
-          <button class="concept-card concept-side concept-previous" type="button" hidden><img alt="" decoding="async"></button>
-          <button class="concept-card concept-side concept-next" type="button" hidden><img alt="" decoding="async"></button>
-          <a class="concept-card concept-main" id="concept-watch">
-            <img alt="" fetchpriority="high" decoding="async">
-            <span class="concept-caption">
-              <span><span id="concept-category"></span><strong id="concept-film-title"></strong></span>
-              <span class="concept-play" aria-hidden="true">▶</span>
-            </span>
-          </a>
+        <div class="deck">
+          <div class="concept-stage" id="concept-stage" role="group" aria-label="Konseptlerden seçili videolar" hidden>
+            <svg class="orbit" aria-hidden="true" viewBox="0 0 800 620" fill="none">
+              <g transform="rotate(-23 400 310)">
+                <ellipse cx="400" cy="310" rx="405" ry="195" stroke="currentColor" stroke-opacity=".35"/>
+                <ellipse cx="400" cy="310" rx="427" ry="225" stroke="currentColor" stroke-dasharray="1 9" stroke-linecap="round" stroke-opacity=".4"/>
+                <circle cx="58" cy="414.46" r="4" fill="currentColor"/><circle cx="735" cy="200.4" r="4" fill="currentColor"/>
+              </g>
+              <path id="twinkle" d="M0 -19Q1 -1 15 0Q1 1 0 19Q-1 1 -15 0Q-1 -1 0 -19" fill="currentColor" transform="translate(87 153)"/>
+              <use href="#twinkle" transform="translate(683 399) scale(.6)"/>
+            </svg>
+            <button class="concept-card concept-side concept-previous" type="button" hidden><img alt="" draggable="false" decoding="async"></button>
+            <button class="concept-card concept-side concept-next" type="button" hidden><img alt="" draggable="false" decoding="async"></button>
+            <a class="concept-card concept-main" id="concept-watch" draggable="false">
+              <img alt="" draggable="false" fetchpriority="high" decoding="async">
+              <span class="concept-play" aria-hidden="true"><span class="play-shape"></span></span>
+            </a>
+          </div>
+          <div class="deck-controls" hidden>
+            <button type="button" data-step="-1" aria-label="Önceki kapak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-7 7 7 7M4 12h16"/></svg></button>
+            <span class="deck-caption" aria-live="polite" aria-atomic="true"><small id="concept-category"></small><strong id="concept-film-title"></strong></span>
+            <button type="button" data-step="1" aria-label="Sonraki kapak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 5 7 7-7 7M4 12h16"/></svg></button>
+          </div>
         </div>
+      </div>
+      <div class="rail-top">
+        <h2><span aria-hidden="true">✳</span>Konsept seçkisi</h2>
+        <a href="/icerikler/#son-eklenenler" id="latest-link"><span>Son eklenenler</span><svg class="arrow-up" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
       </div>
       <div class="concept-choices" id="concept-choices" role="group" aria-label="Konseptlerin video kapakları" hidden></div>
     </section>
     <section class="featured wrap section" id="one-cikanlar" aria-labelledby="featured-title">
-      <div class="section-top"><div><p class="eyebrow">ÖNE ÇIKAN PROJELER</p><h2 id="featured-title">Fikirden<br><em>son kareye.</em></h2></div><p>Kısa film, moda, reklam ve müzik.<br>Hikâyenin farklı hâllerinden seçili çalışmalar.</p></div>
+      <div class="section-top"><div><p class="eyebrow">KURGU &amp; PRODÜKSİYON</p><h2 id="featured-title">Seçili <em>filmler.</em></h2></div><p>Kısa film, moda, reklam ve müzik.<br><button type="button" class="reel-trigger replay" aria-haspopup="dialog"><span class="play-shape" aria-hidden="true"></span> Showreel’i izle</button></p></div>
       <div class="featured-grid">
         <article class="featured-card"><button class="featured-cover" data-video="corba" aria-label="Çabuk Çorba videosunu izle"><img src="assets/featured/covers/corba.webp" alt="Çabuk Çorba filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Absürt komedi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">2:41</span></button><div class="featured-copy"><h3>Çabuk Çorba</h3><p class="featured-role">Senaryo · Oyunculuk · Kurgu</p><p>Gündelik bir çorba telaşı, tekinsiz bir misafirlik. Gerilimle absürt mizahı aynı sofrada buluşturan kısa film.</p></div></article>
         <article class="featured-card"><button class="featured-cover" data-video="pullbear" aria-label="Pull&amp;Bear videosunu izle"><img src="assets/featured/covers/pullbear.webp" alt="Pull&amp;Bear filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Konsept moda filmi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">0:33</span></button><div class="featured-copy"><h3>Pull&amp;Bear</h3><p class="featured-role">Yaratıcı yönetim · Oyunculuk · Kurgu</p><p>Trend değil, tavır giy. Şehir ritmini, stil ve hareket üzerinden anlatan kurgusal marka filmi.</p></div></article>
         <article class="featured-card"><button class="featured-cover" data-video="tintin" aria-label="TinTin videosunu izle"><img src="assets/featured/covers/tintin.webp" alt="TinTin filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Konsept reklam filmi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">2:07</span></button><div class="featured-copy"><h3>TinTin</h3><p class="featured-role">Senaryo · Çekim · Oyunculuk · Kurgu</p><p>Bindin gittin. Durakta başlayan sıradan bir bekleyişi hareketli bir hikâyeye dönüştüren scooter reklamı.</p></div></article>
         <article class="featured-card"><button class="featured-cover" data-video="mlona" aria-label="MLONA — HIT MACHINE videosunu izle"><img src="assets/featured/covers/mlona.webp" alt="MLONA — HIT MACHINE filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Müzik klibi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">2:14</span></button><div class="featured-copy"><h3>MLONA — HIT MACHINE</h3><p class="featured-role">Kurgu · Renk düzenleme</p><p>Gün batımı, basketbol sahası ve analog bir his. Müziğin ritmini sıcak renkler ve retro dokularla tamamlayan klip.</p></div></article>
       </div>
-      <details class="featured-reel" id="film-seckisi">
-        <summary><span>Film seçkisini izle</span><span class="featured-reel-summary">12 saniye</span><span class="plus" aria-hidden="true">+</span></summary>
+      <dialog id="film-seckisi" aria-labelledby="reel-title">
+        <header class="dialog-bar"><h2 id="reel-title">Showreel <small>00:12</small></h2><button class="dismiss" type="button" aria-label="Seçkiyi kapat">×</button></header>
       <div class="studio-frame featured-reel-frame">
         <div class="studio-reel">
           <img id="studio-reel-still" src="assets/studio/reel.webp" alt="" width="1000" height="562" loading="lazy">
@@ -68,13 +100,13 @@
         </div>
         <div class="studio-cues" id="studio-cues" role="group" aria-label="Film seçkisinden kare seç" hidden></div>
       </div>
-      </details>
+      </dialog>
     </section>
     <section class="home-library wrap" aria-labelledby="home-library-title">
       <div class="home-library-inner">
         <div>
           <h2 id="home-library-title">Tüm içeriklerim</h2>
-          <p>Oyun, futbol, finans, Portal ve diğer projeler. Konu konu, tek bir yerde.</p>
+          <p>Ölçek, Portal, oyun, futbol, finans ve daha fazlası. Konuya göre gez veya aradığın videoyu bul.</p>
         </div>
         <div class="home-library-action">
           <span id="home-library-count"></span>
@@ -96,7 +128,7 @@
     </section>
     <section class="approach wrap section" id="yaklasim" aria-labelledby="approach-title"><p class="eyebrow">YAKLAŞIMIM</p><h2 id="approach-title">İyi görünmenin<br><em>bir adım ötesi.</em></h2><div class="approach-grid"><article><span class="approach-icon" aria-hidden="true">✳</span><h3>Önce hikâye.</h3><p>Mesajı, hedef kitleyi ve yaratmak istediğimiz etkiyi merkeze alıyorum.</p></article><article><span class="approach-icon" aria-hidden="true">◒</span><h3>Sonra ritim.</h3><p>Kurgu, ses, tipografi ve görsel dili hikâyenin akışına göre bir araya getiriyorum.</p></article><article><span class="approach-icon" aria-hidden="true">▧</span><h3>Her yerde tutarlılık.</h3><p>Kısa videodan marka kimliğine, her temas noktasında aynı fikrin izini sürüyorum.</p></article></div></section>
   </main>
-  <footer class="wrap"><div class="footer-top"><p>Her şey bir<br><em>hikâyeyle başlar.</em></p><a href="/icerikler/">Tüm içeriklerim</a></div><div class="footer-bottom"><a class="wordmark" href="#">emirhaneracar<span>.studio</span></a><span>EMİRHAN ERACAR · YARATICI PORTFOLYO</span><a href="#">Başa dön</a></div></footer>
+  <footer class="wrap"><div class="footer-top"><p>Bir fikrin mi var?<br><em>Konuşalım.</em></p><a class="contact-open" href="mailto:emirhaneracar@gmail.com" data-contact>Bana ulaşın <svg class="arrow-up" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div><div class="footer-bottom"><a class="wordmark" href="#">emirhaneracar<span>.studio</span></a><a class="footer-mail" href="mailto:emirhaneracar@gmail.com">emirhaneracar@gmail.com</a><a href="#">Başa dön</a></div></footer>
   <dialog id="player" class="screening-player" aria-labelledby="player-title">
     <header class="screening-header">
       <div>
@@ -121,6 +153,7 @@
         <p id="player-detail"></p>
         <p id="player-description" hidden></p>
         <div class="screening-actions">
+          <a class="film-contact" href="mailto:emirhaneracar@gmail.com" data-contact>Bu iş hakkında yaz <svg class="arrow-up" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
           <button type="button" id="screening-share">Bağlantıyı kopyala</button>
           <a id="drive-direct" class="drive-direct" hidden target="_blank" rel="noopener noreferrer">Drive’da aç</a>
         </div>

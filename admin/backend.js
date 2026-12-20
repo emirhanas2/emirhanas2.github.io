@@ -2,7 +2,7 @@
 (() => {
   if (window.top !== window.self) { document.documentElement.textContent = 'Paneli doğrudan kendi adresinden aç.'; return; }
   const REPO='emirhanas2/emirhanas2.github.io', OWNER='emirhanas2', STORE='emirhan-studio-draft-v1';
-  const categories={oyun:'Oyun hikâyeleri',futbol:'Kayıt Dışı Futbol',finans:'Finans hikâyeleri',sinematik:'Sinematik hikâyeler',arsiv:'Denemeler & referanslar',produksiyon:'Film & prodüksiyon'};
+  const categories={oyun:'Oyun hikâyeleri',futbol:'Kayıt Dışı Futbol',finans:'Finans hikâyeleri',olcek:'Ölçek',sinematik:'Sinematik hikâyeler',arsiv:'Denemeler & referanslar',produksiyon:'Film & prodüksiyon'};
   let token='',draft,status={phase:'idle'},busy=false;const urls=new Map();
   let unlock;const ready=new Promise(resolve=>unlock=resolve);
   const decode=value=>new TextDecoder().decode(Uint8Array.from(atob(value.replace(/\s/g,'')),c=>c.charCodeAt(0)));

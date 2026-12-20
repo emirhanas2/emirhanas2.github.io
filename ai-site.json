@@ -15,5 +15,5 @@
   "publishFlag": "--publish",
   "authentication": "Existing authorized GitHub connection; never store credentials in the repository",
   "hosting": "GitHub Pages from main branch root",
-  "categories": ["oyun", "futbol", "finans", "sinematik", "arsiv", "produksiyon"]
+  "categories": ["oyun", "futbol", "finans", "olcek", "sinematik", "arsiv", "produksiyon"]
 }

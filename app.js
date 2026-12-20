@@ -9,20 +9,24 @@ function initialiseConceptShowcase() {
   const title = document.querySelector('#concept-film-title');
 
   // Editorial picks are listed in the order of the cover rail.
+  const controls = document.querySelector('.deck-controls');
+  const sky = document.querySelector('.sky');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const entries = [
-    { category: 'oyun', name: 'Oyun hikâyeleri', filmId: 'gta', cover: 'concepts/gta.webp' },
-    { category: 'futbol', name: 'Kayıt Dışı Futbol', filmId: 'futbol', cover: 'concepts/futbol.webp' },
-    { series: 'portal', name: 'Portal', filmId: 'portal-01' },
-    { category: 'finans', name: 'Finans hikâyeleri', filmId: '16d7xFfs8SBTR3pTMK05PBEs3UQ2WKUWj', cover: 'concepts/demirbank.webp' },
-    { category: 'sinematik', name: 'Sinematik hikâyeler', filmId: '1SDu0qaeOG7DoYMbkqJ9R0iQ_vSIHuW6z', cover: 'concepts/gece-metrosu.webp' },
-    { category: 'produksiyon', name: 'Film & prodüksiyon', filmId: 'corba' }
+    { category: 'olcek', name: 'Ölçek', filmId: 'olcek-07', tint: '#ce6e30' },
+    { category: 'sinematik', name: 'Sinematik', filmId: '1SDu0qaeOG7DoYMbkqJ9R0iQ_vSIHuW6z', cover: 'concepts/gece-metrosu.webp', tint: '#bf4225' },
+    { series: 'portal', name: 'Portal', filmId: 'portal-01', tint: '#659681' },
+    { category: 'oyun', name: 'Oyun', filmId: 'quake-roket', tint: '#995cac' },
+    { category: 'finans', name: 'Finans', filmId: '16d7xFfs8SBTR3pTMK05PBEs3UQ2WKUWj', cover: 'concepts/demirbank.webp', tint: '#928451' },
+    { category: 'produksiyon', name: 'Prodüksiyon', filmId: 'corba', tint: '#996341' },
+    { category: 'futbol', name: 'Futbol', filmId: 'ridvan-dilmen', tint: '#4266b0' }
   ].map(entry => {
     const selectedFilm = films.find(film => film.id === entry.filmId && film.poster);
     const alternative = selectedFilm ? null : films.find(film => film.poster && (
       entry.series ? film.series === entry.series : film.category === entry.category && !film.series
     ));
     const film = selectedFilm || alternative;
-    return film ? { name: entry.name, film, cover: selectedFilm && entry.cover ? entry.cover : film.poster } : null;
+    return film ? { name: entry.name, tint: entry.tint, film, cover: selectedFilm && entry.cover ? entry.cover : film.poster } : null;
   }).filter(Boolean);
 
   if (entries.length === 0) return;
@@ -38,24 +42,93 @@ function initialiseConceptShowcase() {
     link.setAttribute('aria-label', `${entry.film.title} videosunu izle`);
   }
 
-  function selectConcept(index) {
-    const active = entries[index];
+  let index = -1;
+  const cards = [previous, watch, next];
+
+  function selectConcept(target, direction = 0) {
+    const current = (target + entries.length) % entries.length;
+    if (index === current) return;
+    const step = direction || Math.sign(current - index);
+    const active = entries[current];
+    sky.style.setProperty('--tint', active.tint);
     linkFilm(watch, active);
     category.textContent = active.name;
     title.textContent = active.film.title;
     choices.querySelectorAll('button').forEach((button, buttonIndex) => {
-      button.setAttribute('aria-pressed', String(index === buttonIndex));
+      button.setAttribute('aria-pressed', String(current === buttonIndex));
     });
-    for (const [button, step] of [[previous, -1], [next, 1]]) {
-      button.hidden = entries.length <= (step === 1 ? 2 : 1);
+    for (const [button, offset] of [[previous, -1], [next, 1]]) {
+      button.hidden = entries.length <= (offset === 1 ? 2 : 1);
       if (button.hidden) continue;
-      const adjacentIndex = (index + step + entries.length) % entries.length;
-      const adjacent = entries[adjacentIndex];
+      const adjacent = entries[(current + offset + entries.length) % entries.length];
       showCover(button, adjacent);
-      button.setAttribute('aria-label', `${adjacent.name} kapağını öne al`);
-      button.onclick = () => selectConcept(adjacentIndex);
+      button.setAttribute('aria-label', adjacent.name + ' kapağını öne al');
     }
+
+    if (index >= 0 && !motion.matches && watch.animate) {
+      // Use independent transform properties so the resting fan remains intact.
+      cards.forEach((card, i) => {
+        card.getAnimations().filter(a => a.id === 'deal').forEach(a => a.cancel());
+        card.animate([
+          { translate: (step * (i === 1 ? 38 : 16)) + '% 3%', rotate: step * 9 + 'deg', opacity: .25 },
+          { translate: '0 0', rotate: '0deg', opacity: 1 }
+        ], { duration: 430, easing: 'cubic-bezier(.18,.82,.2,1)', id: 'deal' });
+      });
+    }
+    index = current;
   }
+
+  function advance(step) { selectConcept(index + step, step); }
+  previous.addEventListener('click', () => advance(-1));
+  next.addEventListener('click', () => advance(1));
+  controls.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => advance(Number(button.dataset.step)));
+  });
+  document.querySelector('.deck').addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      advance(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+
+  // A vertical gesture still scrolls the page. A swipe never launches the film.
+  let start;
+  let swiped = false;
+  stage.addEventListener('pointerdown', event => {
+    swiped = false;
+    if (event.isPrimary && event.button === 0) {
+      start = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    }
+  });
+  stage.addEventListener('pointercancel', () => { start = null; });
+  stage.addEventListener('pointerup', event => {
+    if (start?.id !== event.pointerId) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      swiped = true;
+      advance(dx < 0 ? 1 : -1);
+    }
+  });
+  stage.addEventListener('click', event => {
+    if (swiped && event.detail) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    swiped = false;
+  }, true);
+  stage.addEventListener('pointermove', event => {
+    if (motion.matches || event.pointerType !== 'mouse') return;
+    const rect = stage.getBoundingClientRect();
+    stage.style.setProperty('--lean', ((event.clientX - rect.left) / rect.width - .5) * 10 + 'deg');
+    stage.style.setProperty('--pitch', (.5 - (event.clientY - rect.top) / rect.height) * 8 + 'deg');
+  });
+  stage.addEventListener('pointerleave', () => {
+    stage.style.removeProperty('--lean');
+    stage.style.removeProperty('--pitch');
+    start = null;
+  });
 
   entries.forEach((entry, index) => {
     const tile = document.createElement('div');
@@ -66,7 +139,10 @@ function initialiseConceptShowcase() {
     button.textContent = entry.name;
     button.setAttribute('aria-label', `${entry.name} kapağını öne al`);
     button.setAttribute('aria-controls', 'concept-stage');
-    button.addEventListener('click', () => selectConcept(index));
+    button.addEventListener('click', () => {
+      selectConcept(index);
+      if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'center' });
+    });
 
     const link = document.createElement('a');
     link.className = 'concept-tile-watch';
@@ -78,7 +154,7 @@ function initialiseConceptShowcase() {
     poster.loading = 'lazy';
     const play = document.createElement('span');
     play.className = 'concept-tile-play';
-    play.textContent = '▶';
+    play.classList.add('play-shape');
     play.setAttribute('aria-hidden', 'true');
     artwork.append(poster, play);
     const filmTitle = document.createElement('strong');
@@ -90,13 +166,57 @@ function initialiseConceptShowcase() {
     tile.append(button, link);
     choices.append(tile);
   });
-  const initial = entries.findIndex(entry => entry.film.id === 'futbol');
-  selectConcept(Math.max(0, initial));
+  selectConcept(0);
+  controls.hidden = entries.length < 2;
   choices.hidden = false;
   stage.hidden = false;
 }
 
 initialiseConceptShowcase();
+
+// A 4 × 4 WebP sheet contains the midpoint of each sixteenth of the film.
+// The original poster at stop zero always plays from the beginning.
+function addScenePicker(cover, film) {
+  if (!['corba', 'pullbear', 'mlona', 'tintin'].includes(film.id) ||
+      film.localVideo !== 'featured/' + film.id + '.mp4' || !film.duration) return cover;
+  const container = document.createElement('div');
+  container.className = 'film-preview';
+  const frame = document.createElement('span');
+  frame.className = 'scene-frame';
+  frame.setAttribute('aria-hidden', 'true');
+  cover.insertBefore(frame, cover.querySelector('.featured-kind'));
+  const label = document.createElement('label');
+  label.className = 'scene-picker';
+  label.innerHTML = '<span>Sahne seç</span><input type="range" min="0" max="16" value="0"><span class="scene-clock" aria-hidden="true">0:00</span>';
+  const slider = label.querySelector('input');
+  const clock = label.querySelector('.scene-clock');
+  const sheet = new Image();
+  slider.setAttribute('aria-label', film.title + ' için başlangıç sahnesi seç');
+  slider.setAttribute('aria-valuetext', 'Filmin başı');
+  function loadFrames() {
+    if (!sheet.src) sheet.src = '/assets/studio/frames/' + film.id + '.webp';
+  }
+  sheet.addEventListener('load', () => { frame.style.backgroundImage = 'url("' + sheet.src + '")'; });
+  slider.addEventListener('pointerenter', loadFrames);
+  slider.addEventListener('focus', loadFrames);
+  slider.addEventListener('input', () => {
+    loadFrames();
+    const stop = slider.valueAsNumber;
+    const n = stop - 1;
+    const seconds = stop ? (n + .5) * Math.floor(film.duration) / 16 : 0;
+    const timecode = Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+    clock.textContent = timecode;
+    frame.hidden = !stop;
+    frame.style.backgroundPosition = (n % 4 * 100 / 3) + '% ' + (Math.floor(n / 4) * 100 / 3) + '%';
+    cover.dataset.start = seconds;
+    slider.style.setProperty('--position', stop * 100 / 16 + '%');
+    slider.setAttribute('aria-valuetext', stop ? timecode : 'Filmin başı');
+    cover.setAttribute('aria-label', film.title + ' videosunu ' + (stop ? timecode + ' konumundan' : 'baştan') + ' izle');
+  });
+  frame.hidden = true;
+  container.append(cover, label);
+  return container;
+}
 
 const featuredGrid = document.querySelector('.featured-grid');
 if (featuredGrid) {
@@ -113,7 +233,7 @@ if (featuredGrid) {
     const title = document.createElement('h3'); title.textContent = film.title;
     const role = document.createElement('p'); role.className = 'featured-role'; role.textContent = film.detail;
     const description = document.createElement('p'); description.textContent = film.description || '';
-    copy.append(title,role,description); article.append(button,copy); featuredGrid.append(article);
+    copy.append(title,role,description); article.append(addScenePicker(button, film),copy); featuredGrid.append(article);
   });
   document.querySelector('#one-cikanlar').hidden = !featuredGrid.children.length;
   if (!featuredGrid.children.length) {
@@ -210,7 +330,7 @@ function initialiseStudioReel() {
 
   function syncPlayback() {
     const prefersStillImage = motionPreference.matches || dataPreference.matches || connection?.saveData;
-    if (playbackUnavailable || !inView || document.hidden || playerDialog?.open || !(userPreference ?? !prefersStillImage)) {
+    if (!modal.open || playbackUnavailable || !inView || document.hidden || playerDialog?.open || !(userPreference ?? !prefersStillImage)) {
       if (!reel.paused) reel.pause();
       if (prefersStillImage && userPreference !== true) reel.classList.remove('has-frame');
       return;
@@ -241,7 +361,25 @@ function initialiseStudioReel() {
     }
   }
 
-  if (!('IntersectionObserver' in window)) return;
+  const modal = document.querySelector('#film-seckisi');
+  document.querySelectorAll('.reel-trigger').forEach(button => {
+    button.addEventListener('click', () => {
+      modal.showModal();
+      userPreference = true;
+      inView = true;
+      syncPlayback();
+    });
+  });
+  modal.querySelector('.dismiss').addEventListener('click', () => modal.close());
+  modal.addEventListener('close', () => {
+    inView = false;
+    reel.pause();
+    if (reel.readyState) reel.currentTime = 0;
+    reel.classList.remove('has-frame');
+    pendingSeek = null;
+    showCue(cues[0]);
+  });
+
   reel.muted = true;
   control.hidden = false;
   control.addEventListener('click', () => {
@@ -262,7 +400,7 @@ function initialiseStudioReel() {
     reel.classList.remove('has-frame');
   });
 
-  new IntersectionObserver(([entry]) => {
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting && entry.intersectionRatio >= 0.15;
     syncPlayback();
   }, { threshold: 0.15 }).observe(reel);
@@ -283,7 +421,14 @@ function redirectPreviousArchiveLink() {
   location.replace('/icerikler/' + destination);
 }
 const libraryCount = document.querySelector('#home-library-count');
-if (films.length) libraryCount.textContent = `${films.length} video`;
+if (films.length) {
+  libraryCount.textContent = films.length + ' video';
+  const last = films.map(film => film.addedOn).filter(Boolean).sort().at(-1);
+  if (last) {
+    const count = films.filter(film => film.addedOn === last).length;
+    document.querySelector('#latest-link span').textContent = 'Son eklenen ' + count + ' video';
+  }
+}
 
 window.addEventListener('hashchange', redirectPreviousArchiveLink);
 redirectPreviousArchiveLink();

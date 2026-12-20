@@ -2,6 +2,7 @@
   const films = window.PORTFOLIO_FILMS || [];
   const topicDefinitions = [
     ['produksiyon', 'Film ve prodüksiyon'],
+    ['olcek', 'Ölçek'],
     ['portal-bolumleri', 'Portal'],
     ['oyun', 'Oyun hikâyeleri'],
     ['futbol', 'Kayıt Dışı Futbol'],

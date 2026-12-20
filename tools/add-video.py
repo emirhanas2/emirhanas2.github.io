@@ -5,7 +5,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from urllib.parse import urlparse, parse_qs
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-CATEGORIES = {'oyun':'Oyun hikâyeleri','futbol':'Kayıt Dışı Futbol','finans':'Finans hikâyeleri','sinematik':'Sinematik hikâyeler','arsiv':'Denemeler & referanslar','produksiyon':'Film & prodüksiyon'}
+CATEGORIES = {'oyun':'Oyun hikâyeleri','futbol':'Kayıt Dışı Futbol','finans':'Finans hikâyeleri','olcek':'Ölçek','sinematik':'Sinematik hikâyeler','arsiv':'Denemeler & referanslar','produksiyon':'Film & prodüksiyon'}
 def run(*args):
     return subprocess.check_output(args, cwd=ROOT, text=True).strip()
 def drive(value):
