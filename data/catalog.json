@@ -302,19 +302,6 @@
     "duration": 34
   },
   {
-    "id": "quake-roket",
-    "title": "Quake’te roketle zıplamak",
-    "category": "oyun",
-    "label": "Oyun hikâyeleri",
-    "detail": "Kısa animasyon",
-    "description": "Roket patlamasının oyuncuların hareket biçimini değiştirdiği an.",
-    "poster": "premiere/quake-roket.webp",
-    "filename": "20_Quake_Roket_Ziplamasi_BlenderPainterly_youtube.mp4",
-    "folder": "videolar",
-    "driveId": "14aytUuGNsLgQNrHFqGD8nFmZs5ZDqnrz",
-    "addedOn": "2026-12-20"
-  },
-  {
     "id": "silent-hill-sis",
     "title": "Silent Hill’in sisi",
     "category": "oyun",

@@ -16,7 +16,7 @@ function initialiseConceptShowcase() {
     { category: 'olcek', name: 'Ölçek', filmId: 'olcek-07', tint: '#ce6e30' },
     { category: 'sinematik', name: 'Sinematik', filmId: '1SDu0qaeOG7DoYMbkqJ9R0iQ_vSIHuW6z', cover: 'concepts/gece-metrosu.webp', tint: '#bf4225' },
     { series: 'portal', name: 'Portal', filmId: 'portal-01', tint: '#659681' },
-    { category: 'oyun', name: 'Oyun', filmId: 'quake-roket', tint: '#995cac' },
+    { category: 'oyun', name: 'Oyun', filmId: 'gta', cover: 'concepts/gta.webp', tint: '#995cac' },
     { category: 'finans', name: 'Finans', filmId: '16d7xFfs8SBTR3pTMK05PBEs3UQ2WKUWj', cover: 'concepts/demirbank.webp', tint: '#928451' },
     { category: 'produksiyon', name: 'Prodüksiyon', filmId: 'corba', tint: '#996341' },
     { category: 'futbol', name: 'Futbol', filmId: 'ridvan-dilmen', tint: '#4266b0' }
