@@ -124,3 +124,7 @@ Do not add remote-control endpoints, put GitHub tokens in files, or expose local
 9. İki katalog eşitliği, benzersiz kimlikler, başlıklar, dosya adları, yollar, 141 kapak, galeri ve bölüm görselleri, JavaScript sözdizimi, iki oynatıcıdaki HTML eşitliği kontrol edildi. Yeni altı MP4 baştan sona çözüldü. Tarayıcıda iki sayfa 320–1920 piksel arası 22 genişlikte denendi. Yedi vitrin videosu, müzikli seçki, bölümden tam filme geçiş, geri dönüş, dokunma, arama ve filtrelenmiş listede gezinme denendi.
 10. Yerelde azaltılmış hareket ayarında, Çabuk Çorba’nın seçilen 15. saniyeden başlaması ve film adının ve bağlantısının iletişim formuna aktarılması doğrulandı.
 11. `aadc7ec` [GitHub Pages yayını](https://github.com/emirhanas2/emirhanas2.github.io/actions/runs/50941015182) tamamlandı. 29 yayımlanmış dosya yerel içerikle bire bir eşleşti. Altı MP4 dosyasının istenen bayt aralığını sunduğu doğrulandı. Canlı sitede Eko-Art sergi afişi büyütüldü, sosyal bağlantılar ve formun zorunlu alanları görüldü. Mobil arşivde 141 video ve 40 son eklenen iş doğrulandı. Showreel ve Satürn videosu canlı sayfada oynatıldı.
+
+### 2026-12-22 — Hakkımda bölümünde deneyim düzeltmesi
+
+Kullanıcının açıklamasına göre iş deneyimi “Üniversitenin basın biriminde çalıştım.” olarak düzeltildi. Sitenin HTML, JavaScript ve JSON dosyaları tarandı. Bu bilgi yalnızca ana sayfadaki Hakkımda bölümünde geçiyordu.
