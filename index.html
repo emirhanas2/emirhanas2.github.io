@@ -15,19 +15,19 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Emirhan Eracar — Görsel Hikâye Anlatıcısı</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css"><script src="catalog.js?v=premiere-2" defer></script><script src="app.js?v=premiere-2" defer></script>
-  <script src="/player.js?v=premiere-1" defer></script>
-  <link rel="stylesheet" href="studio.css?v=library-20261211">
-  <link rel="stylesheet" href="concepts.css?v=premiere-1">
-  <link rel="stylesheet" href="screening.css?v=screening-20261204">
-  <link rel="stylesheet" href="/studio-ui.css?v=premiere-1">
-  <script src="/studio-ui.js?v=premiere-1" defer></script>
+  <link rel="stylesheet" href="style.css"><script src="catalog.js?v=studio-1222a" defer></script><script src="app.js?v=studio-1222a" defer></script>
+  <script src="/player.js?v=studio-1222a" defer></script>
+  <link rel="stylesheet" href="studio.css?v=studio-1222a">
+  <link rel="stylesheet" href="concepts.css?v=studio-1222a">
+  <link rel="stylesheet" href="screening.css?v=studio-1222a">
+  <link rel="stylesheet" href="/studio-ui.css?v=studio-1222a">
+  <script src="/studio-ui.js?v=studio-1222a" defer></script>
 </head>
 <body class="home-page">
   <a class="skip" href="#main">İçeriğe geç</a>
   <header class="header wrap">
     <a class="wordmark" href="#" aria-label="Emirhan Eracar Studio ana sayfa"><svg class="brand-symbol" viewBox="0 0 46 32" aria-hidden="true"><path fill="currentColor" d="M9 2h16l-4 7H5Zm-5 10h16l-4 7H0Zm0 10h16l-4 7H0Zm26-20h16l-4 7H26Zm-5 10h16l-4 7H21Zm0 10h16l-4 7H21Z"/></svg>emirhaneracar<span>.studio</span></a>
-    <nav aria-label="Ana menü"><a class="nav-selected" href="#one-cikanlar">Seçili işler</a><a href="/icerikler/">Tüm içeriklerim</a><a href="#hakkimda">Hakkımda</a></nav>
+    <nav aria-label="Ana menü"><a class="nav-selected" href="#one-cikanlar">Seçili işler</a><a href="/icerikler/">Tüm içeriklerim</a><a class="design-link" href="#tasarim">Tasarım</a><a href="#hakkimda">Hakkımda</a></nav>
     <a class="contact-open" href="mailto:emirhaneracar@gmail.com" data-contact>Bana ulaşın <svg class="arrow-up" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   </header>
   <main id="main">
@@ -41,7 +41,7 @@
           <h1 id="hero-title">Emirhan<br><em>Eracar.<svg aria-hidden="true" viewBox="0 0 430 34" fill="none"><path d="M3 30Q130 5 339 4Q393 4 426 12Q224 2 55 32" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></em></h1>
           <p class="concept-role">Video editörü <span>&amp;</span> iletişim tasarımcısı</p>
           <div class="concept-actions">
-            <button class="primary reel-trigger" type="button" aria-haspopup="dialog" aria-controls="film-seckisi"><span class="play-shape" aria-hidden="true"></span>Showreel’i izle <small>00:12</small></button>
+            <button class="primary reel-trigger" type="button" aria-haspopup="dialog" aria-controls="film-seckisi"><span class="play-shape" aria-hidden="true"></span>Showreel’i izle <small>00:32</small></button>
             <a class="concept-archive-link" href="/icerikler/">Tüm içeriklerim <svg class="arrow-up" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
           </div>
         </div>
@@ -85,21 +85,13 @@
         <article class="featured-card"><button class="featured-cover" data-video="mlona" aria-label="MLONA — HIT MACHINE videosunu izle"><img src="assets/featured/covers/mlona.webp" alt="MLONA — HIT MACHINE filminden bir kare" loading="lazy" width="1280" height="720"><span class="featured-kind">Müzik klibi</span><span class="featured-play" aria-hidden="true">▶</span><span class="featured-duration">2:14</span></button><div class="featured-copy"><h3>MLONA — HIT MACHINE</h3><p class="featured-role">Kurgu · Renk düzenleme</p><p>Gün batımı, basketbol sahası ve analog bir his. Müziğin ritmini sıcak renkler ve retro dokularla tamamlayan klip.</p></div></article>
       </div>
       <dialog id="film-seckisi" aria-labelledby="reel-title">
-        <header class="dialog-bar"><h2 id="reel-title">Showreel <small>00:12</small></h2><button class="dismiss" type="button" aria-label="Seçkiyi kapat">×</button></header>
-      <div class="studio-frame featured-reel-frame">
-        <div class="studio-reel">
-          <img id="studio-reel-still" src="assets/studio/reel.webp" alt="" width="1000" height="562" loading="lazy">
-          <video id="studio-reel" data-src="assets/studio/reel.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-          <button class="studio-cue-film" id="studio-cue-film" type="button" hidden>
-            <span class="studio-cue-play" aria-hidden="true">▶</span>
-            <span><strong id="studio-cue-title"></strong><span>Filmi izle</span></span>
-          </button>
-          <button type="button" class="studio-reel-control" id="studio-reel-control" aria-controls="studio-reel" hidden>
-            <span class="studio-reel-icon" aria-hidden="true"></span><span class="studio-reel-action">Ön izlemeyi oynat</span>
-          </button>
+        <header class="dialog-bar"><h2 id="reel-title">Showreel <small>00:32</small></h2><button class="dismiss" type="button" aria-label="Seçkiyi kapat">×</button></header>
+        <video id="studio-reel" aria-label="Emirhan Eracar’ın dört film ve altı kısa videodan hazırladığı müzikli seçki" playsinline controls preload="none" poster="assets/studio/showreel.webp" data-src="assets/studio/showreel.mp4"></video>
+        <div class="cut-list" role="group" aria-label="Seçkide bir bölüme git"></div>
+        <div class="cut-links">
+          <a class="cut-watch"></a>
+          <a href="/icerikler/">Tüm içeriklerim ↗</a>
         </div>
-        <div class="studio-cues" id="studio-cues" role="group" aria-label="Film seçkisinden kare seç" hidden></div>
-      </div>
       </dialog>
     </section>
     <section class="home-library wrap" aria-labelledby="home-library-title">
@@ -114,21 +106,75 @@
         </div>
       </div>
     </section>
-    <section class="about section" id="hakkimda" aria-labelledby="about-title"><div class="wrap about-grid">
-      <div class="about-art" aria-hidden="true"><span class="art-label">EMİRHAN ERACAR / STUDIO</span><div class="art-letters">ee<span>✳</span></div><div class="art-bottom"><span>GÖRSEL DÜŞÜN.<br>STRATEJİK ANLAT.</span><span>VIDEO<br>DESIGN<br>STORY</span></div></div>
-      <div class="about-copy"><p class="eyebrow">KADRAJIN ARKASINDA</p><h2 id="about-title">Yaratıcılık,<br><em>bir amaçla.</em></h2><h3>Stratejik iletişim ve yaratıcı prodüksiyon bir arada.</h3><p>Markaların ve içerik üreticilerinin hikâyelerini yüksek etkileşimli video kurguları, modern grafik tasarımlar ve stratejik iletişim diliyle hayata geçiriyorum.</p><p>Halkla İlişkiler ve Reklamcılık eğitimimi, görsel tasarım ve video prodüksiyon yetkinliklerimle birleştirerek uçtan uca dijital içerikler üretiyorum.</p><p>Kurumsal medya deneyimim ve ajans pratiğim sayesinde; bir projenin yalnızca estetik görünmesini değil, hedef kitlede doğru etkiyi yaratmasını sağlıyorum.</p><div class="expertise"><span>Video kurgu</span><span>Grafik tasarım</span><span>Stratejik iletişim</span><span>Yapay zekâ destekli medya</span></div></div>
-    </div></section>
-    <section class="projects wrap section" aria-labelledby="projects-title"><div class="section-top"><div><p class="eyebrow">TEK BİR FORMATA SIĞMAYAN FİKİRLER</p><h2 id="projects-title">Farklı disiplinler.<br><em>Aynı bakış.</em></h2></div><p>Video prodüksiyonunun ötesinde,<br>üzerinde çalıştığım marka ve iletişim projeleri.</p></div>
-      <div class="project-list">
-        <details><summary><span>Kontrol Sende</span><span class="project-type">SOSYAL FARKINDALIK</span><span class="plus" aria-hidden="true">+</span></summary><p>Sosyal farkındalık kampanyası. Stratejik iletişim yaklaşımını yaratıcı içerik üretimiyle bir araya getirdiğim çalışmalarım arasında.</p></details>
-        <details><summary><span>Academatch</span><span class="project-type">MARKA KİMLİĞİ</span><span class="plus" aria-hidden="true">+</span></summary><p>Kurumsal marka kimliği çalışması. Görsel tasarım ve iletişim dilini aynı bütünün parçaları olarak ele aldığım projelerimden.</p></details>
-        <details><summary><span>Altın &amp; Kül</span><span class="project-type">VİDEO &amp; HİKÂYE ANLATIMI</span><span class="plus" aria-hidden="true">+</span></summary><p>YouTube ve Reels için yüksek izlenme odaklı video kurguları ürettiğim içerik projelerimden.</p></details>
-        <details><summary><span>Vokal.io</span><span class="project-type">YAPAY ZEKÂ &amp; MEDYA</span><span class="plus" aria-hidden="true">+</span></summary><p>Yapay zekâ destekli medya çalışmalarım arasında yer alan proje.</p></details>
+    <section class="design-work wrap section" id="tasarim" aria-labelledby="design-title">
+      <div class="section-top">
+        <div>
+          <p class="eyebrow">AFİŞ &amp; DİJİTAL TASARIM</p>
+          <h2 id="design-title">Tasarım <em>işlerim.</em></h2>
+        </div>
+        <p>Üç afiş ve bir dublaj deneyimi.<br>Detayları görmek için bir iş seç.</p>
+      </div>
+      <div class="print-grid">
+        <a class="print" href="assets/design/eko-art-sergi.webp">
+          <div class="print-stage forest"><img loading="lazy" src="assets/design/eko-art-sergi.webp" alt="Eko-Art sergisi için iç içe geçmiş ağaç silüetleri ve sarı bilgi şeridi"></div>
+          <h3>Eko-Art <span aria-hidden="true">↗</span></h3>
+          <p>Plastik Sanatlar Topluluğu · Sergi afişi</p>
+        </a>
+        <a class="print" href="assets/design/kronotat.webp">
+          <div class="print-stage wood"><img loading="lazy" src="assets/design/kronotat.webp" alt="Krono-Tat’ın ahşap gövdeli Hatıra Lezzet Çıkarıcısı ve ürün detayları"></div>
+          <h3>Krono-Tat <span aria-hidden="true">↗</span></h3>
+          <p>Hayalî ürün · Tanıtım afişi</p>
+        </a>
+        <a class="print" href="assets/design/ziraat.webp">
+          <div class="print-stage red"><img loading="lazy" src="assets/design/ziraat.webp" alt="Ziraat Bankası için kırmızı zemin ve arşiv fotoğrafıyla 8 Mart konsepti"></div>
+          <h3>8 Mart <span aria-hidden="true">↗</span></h3>
+          <p>Ziraat Bankası · Konsept afiş</p>
+        </a>
+      </div>
+      <a class="print interface" href="assets/design/vokal.webp">
+        <div class="print-stage night"><img loading="lazy" src="assets/design/vokal.webp" alt="Vokal.io Son Sinyal ekranı, dağların arasında iki telsiz ve rol seçimi"></div>
+        <div>
+          <p class="eyebrow">ETKİLEŞİMLİ MEDYA</p>
+          <h3>Vokal.io <span aria-hidden="true">↗</span></h3>
+          <p>“Son Sinyal” için iki kişilik bir dublaj deneyimi. Ada ve Efe’yi sırayla seslendiriyor, kayıtlarını dinliyor ve kısa filmi kendi seslerinle tamamlıyorsun.</p>
+        </div>
+      </a>
+      <dialog id="work-view" aria-labelledby="work-name">
+        <header class="dialog-bar">
+          <h2 id="work-name"></h2>
+          <button class="dismiss" type="button" aria-label="Tasarımı kapat">×</button>
+        </header>
+        <a class="full-print" target="_blank" rel="noopener noreferrer" title="Tam boyutta aç"><img alt=""></a>
+        <div class="print-actions">
+          <button type="button" aria-label="Önceki tasarım" data-direction="-1">←</button>
+          <a target="_blank" rel="noopener noreferrer">Tam boyutta aç ↗</a>
+          <button type="button" aria-label="Sonraki tasarım" data-direction="1">→</button>
+        </div>
+      </dialog>
+    </section>
+    <section class="about section" id="hakkimda" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div><p class="eyebrow">HAKKIMDA</p><h2 id="about-title">Merhaba,<br>ben <em>Emirhan.</em></h2></div>
+        <div class="about-copy">
+          <p>Video editörü ve iletişim tasarımcısıyım. Bazen bir futbolcunun hikâyesini bir dakikaya sığdırıyorum. Bazen de yazdığım kısa filmde kamera karşısına geçiyorum.</p>
+          <p>Halkla İlişkiler ve Reklamcılık eğitimi aldım. Ajansta ve kurumsal medyada çalıştım. İşlerim arasında Kontrol Sende farkındalık kampanyası, Academatch marka kimliği ve Altın &amp; Kül video kurguları da var.</p>
+          <a href="mailto:emirhaneracar@gmail.com" data-contact>Birlikte çalışalım ↗</a>
+        </div>
       </div>
     </section>
-    <section class="approach wrap section" id="yaklasim" aria-labelledby="approach-title"><p class="eyebrow">YAKLAŞIMIM</p><h2 id="approach-title">İyi görünmenin<br><em>bir adım ötesi.</em></h2><div class="approach-grid"><article><span class="approach-icon" aria-hidden="true">✳</span><h3>Önce hikâye.</h3><p>Mesajı, hedef kitleyi ve yaratmak istediğimiz etkiyi merkeze alıyorum.</p></article><article><span class="approach-icon" aria-hidden="true">◒</span><h3>Sonra ritim.</h3><p>Kurgu, ses, tipografi ve görsel dili hikâyenin akışına göre bir araya getiriyorum.</p></article><article><span class="approach-icon" aria-hidden="true">▧</span><h3>Her yerde tutarlılık.</h3><p>Kısa videodan marka kimliğine, her temas noktasında aynı fikrin izini sürüyorum.</p></article></div></section>
   </main>
-  <footer class="wrap"><div class="footer-top"><p>Bir fikrin mi var?<br><em>Konuşalım.</em></p><a class="contact-open" href="mailto:emirhaneracar@gmail.com" data-contact>Bana ulaşın <svg class="arrow-up" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div><div class="footer-bottom"><a class="wordmark" href="#">emirhaneracar<span>.studio</span></a><a class="footer-mail" href="mailto:emirhaneracar@gmail.com">emirhaneracar@gmail.com</a><a href="#">Başa dön</a></div></footer>
+  <footer class="wrap"><div class="footer-top"><p>Bir fikrin mi var?<br><em>Konuşalım.</em></p><a class="contact-open" href="mailto:emirhaneracar@gmail.com" data-contact>Bana ulaşın <svg class="arrow-up" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div><div class="footer-bottom">
+      <div class="socials">
+        <a href="https://www.instagram.com/2eemirhann/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/emirhan-eracar-600435283/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="wordmark" href="#">emirhaneracar<span>.studio</span></a><a class="footer-mail" href="mailto:emirhaneracar@gmail.com">emirhaneracar@gmail.com</a><a href="#">Başa dön</a></div></footer>
+  <a href="mailto:emirhaneracar@gmail.com" class="quick-contact" data-contact aria-label="Bana ulaşın" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <rect x="2" y="4.5" width="20" height="15" rx="4"/><path d="m3.5 6 7.3 6a2 2 0 0 0 2.4 0l7.3-6"/>
+    </svg>
+    <span>Bana ulaşın</span>
+  </a>
   <dialog id="player" class="screening-player" aria-labelledby="player-title">
     <header class="screening-header">
       <div>
@@ -146,6 +192,11 @@
             <img id="screening-drive-still" alt="">
             <span role="status">Video yükleniyor…</span>
           </div>
+        </div>
+        <div class="screening-step" role="group" aria-label="Videolar arasında gezin" hidden>
+          <button type="button" data-jump="-1" aria-label="Önceki video">←</button>
+          <span class="step-count" aria-live="polite"></span>
+          <button type="button" data-jump="1" aria-label="Sonraki video">→</button>
         </div>
         <p id="video-error" hidden>Video yüklenemedi. <a id="video-direct">Videoyu doğrudan aç</a>.</p>
       </div>

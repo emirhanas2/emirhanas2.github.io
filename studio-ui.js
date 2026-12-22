@@ -1,5 +1,21 @@
 (() => {
   const email = 'emirhaneracar@gmail.com';
+  const formURL = 'https://docs.google.com/forms/d/e/1FAIpQLScRuWKkJjIl4CpLeKk3mnFr7ZT8_Qy6hPD3phjR6u_XroDhhw/viewform';
+  const quick = document.querySelector('.quick-contact');
+  const topLink = document.querySelector('.header [data-contact]');
+  const footerLink = document.querySelector('footer [data-contact]');
+  if ('IntersectionObserver' in window) {
+    const visibleContacts = new Set();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visibleContacts.add(entry.target);
+        else visibleContacts.delete(entry.target);
+      }
+      quick.hidden = visibleContacts.size > 0;
+    });
+    observer.observe(topLink);
+    if (footerLink) observer.observe(footerLink);
+  } else quick.hidden = false;
   const modal = document.createElement('dialog');
   modal.id = 'iletisim';
   modal.setAttribute('aria-labelledby', 'contact-heading');
@@ -11,17 +27,33 @@
     <div class="letter">
       <div class="recipient"><a href="mailto:${email}">${email}</a><button type="button" id="copy-address">Kopyala</button></div>
       <span id="copy-status" role="status"></span>
-      <label for="letter-subject">Konu</label>
-      <input id="letter-subject" maxlength="100" placeholder="Örn. Yeni bir reklam filmi">
-      <label for="letter-body">Mesajın</label>
-      <textarea rows="4" id="letter-body" maxlength="800" placeholder="Aklındaki projeyi anlat…"></textarea>
-      <p class="film-note" hidden></p>
-      <p>Taslağı açıp e-posta uygulamanda Gönder’e bas.</p>
-      <div class="mail-options">
-        <a class="primary" id="mail-draft" href="mailto:${email}">E-postada aç <span aria-hidden="true">↗</span></a>
-        <a id="gmail-draft" target="_blank" rel="noopener noreferrer">Gmail’de aç <span aria-hidden="true">↗</span></a>
+      <div class="contact-methods">
+        <button class="send-direct" type="button" aria-controls="direct-panel">Siteden mesaj gönder <span aria-hidden="true">→</span></button>
+        <button class="send-mail" type="button" aria-controls="mail-panel">E-postayla yaz <span aria-hidden="true">↗</span></button>
       </div>
+      <section id="direct-panel" hidden>
+        <div class="form-links">
+          <button type="button" class="go-back">← Geri</button>
+          <a id="open-form" target="_blank" rel="noopener noreferrer">Google Formlar’da aç ↗</a>
+        </div>
+        <iframe title="E-posta adresin ve mesajın" referrerpolicy="no-referrer"></iframe>
+      </section>
+      <section id="mail-panel" hidden>
+        <button type="button" class="go-back">← Geri</button>
+        <label for="letter-subject">Konu</label>
+        <input id="letter-subject" maxlength="100" placeholder="Örn. Yeni bir reklam filmi">
+        <label for="letter-body">Mesajın</label>
+        <textarea rows="4" id="letter-body" maxlength="800" placeholder="Aklındaki projeyi anlat…"></textarea>
+        <p class="film-note" hidden></p>
+        <p>Taslağı açıp e-posta uygulamanda Gönder’e bas.</p>
+        <div class="mail-options">
+          <a class="primary" id="mail-draft" href="mailto:${email}">E-postada aç <span aria-hidden="true">↗</span></a>
+          <a id="gmail-draft" target="_blank" rel="noopener noreferrer">Gmail’de aç <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
     </div>`;
+  const channels = document.querySelector('footer .socials').cloneNode(true);
+  modal.querySelector('.contact-methods').append(channels);
   document.body.append(modal);
   const subject = modal.querySelector('#letter-subject');
   const message = modal.querySelector('#letter-body');
@@ -29,7 +61,38 @@
   let filmURL = '';
   let autoSubject = '';
 
-  // Only the visitor's explicit choice opens a mail composer. No storage or submission API.
+  const methods = modal.querySelector('.contact-methods');
+  const direct = modal.querySelector('#direct-panel');
+  const mail = modal.querySelector('#mail-panel');
+  const frame = direct.querySelector('iframe');
+  let selectedFilm = '';
+  function choose(panel) {
+    methods.hidden = Boolean(panel);
+    direct.hidden = panel !== direct;
+    mail.hidden = panel !== mail;
+    modal.scrollTop = 0;
+    panel?.querySelector('button').focus({ preventScroll: true });
+  }
+  // Only the project link is prefilled. Google handles input and confirms delivery inside its form.
+  methods.querySelector('.send-direct').addEventListener('click', () => {
+    const form = new URL(formURL);
+    if (filmURL) form.searchParams.set('entry.1254752528', selectedFilm + ' ' + filmURL + '\n\n');
+    direct.querySelector('#open-form').href = form.href;
+    form.searchParams.set('embedded', 'true');
+    if (frame.src !== form.href) frame.src = form.href;
+    choose(direct);
+  });
+  methods.querySelector('.send-mail').addEventListener('click', () => {
+    choose(mail);
+    subject.focus();
+  });
+  for (const back of modal.querySelectorAll('.go-back')) {
+    back.addEventListener('click', () => {
+      choose(null);
+      methods.querySelector(back.closest('#mail-panel') ? '.send-mail' : '.send-direct').focus();
+    });
+  }
+
   function prepareMail() {
     const title = subject.value.trim() || 'Portfolyo üzerinden iletişim';
     const body = [message.value.trim(), filmURL].filter(Boolean).join('\n\n');
@@ -48,6 +111,8 @@
       event.preventDefault();
       const film = link.closest('#player');
       const title = film?.querySelector('#player-title').textContent;
+      selectedFilm = title || '';
+      choose(null);
       filmURL = film ? location.origin + location.pathname + location.hash : '';
       const note = modal.querySelector('.film-note');
       note.hidden = !film;
@@ -60,6 +125,7 @@
       status.textContent = '';
       prepareMail();
       modal.showModal();
+      modal.scrollTop = 0;
     });
   });
   function followContactLink() {
@@ -70,6 +136,7 @@
     }
   }
   modal.addEventListener('close', () => {
+    frame.removeAttribute('src');
     if (location.hash === '#iletisim') history.replaceState(history.state, '', location.pathname + location.search);
   });
   window.addEventListener('hashchange', followContactLink);
@@ -87,7 +154,7 @@
       status.textContent = 'Seçili adresi kopyalayabilirsin.';
     }
   });
-  for (const overlay of document.querySelectorAll('#iletisim, #film-seckisi')) {
+  for (const overlay of document.querySelectorAll('#iletisim, #film-seckisi, #work-view')) {
     overlay.addEventListener('click', event => {
       if (event.target !== overlay) return;
       const r = overlay.getBoundingClientRect();

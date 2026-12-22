@@ -244,7 +244,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 9 / 16;
   border: 1px solid #3b4234;
   border-radius: .7rem;
   background: #20291a;
@@ -257,8 +257,8 @@
 .library-poster img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 28%;
+  object-fit: contain;
+  background: #121411;
   transition: transform .3s ease;
 }
 
@@ -272,7 +272,7 @@
 }
 
 .library-card-link:hover .library-poster img {
-  transform: scale(1.035);
+  transform: scale(1.015);
 }
 
 .library-play {
@@ -287,6 +287,13 @@
   border-radius: 50%;
   background: #101110dd;
   color: #f4f7ed;
+}
+
+.library-card:not(.library-card-wide) .library-play {
+  top: .5rem;
+  bottom: auto;
+  width: 1.95rem;
+  height: 1.95rem;
 }
 
 .library-play::after {
@@ -369,4 +376,40 @@
   .library-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.library-select { display: none; }
+@media (max-width: 760px) {
+  .library-intro { padding: 1.15rem; border-radius: .85rem; align-items: center; gap: .5rem; }
+  .library-intro h1 { font-size: clamp(1.65rem, 7.5vw, 2.65rem); margin: 0; }
+  .library-intro > div p, .library-nav { display: none; }
+  .library-total { font-size: .78rem; gap: .25rem; }
+  .library-total strong { font-size: 1.15rem; }
+  .library-select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: .6rem .75rem;
+    background: #20291a;
+    color: var(--lime);
+    border: 1px solid #576643;
+    border-radius: .65rem;
+    min-height: 44px;
+    font: inherit;
+    font-weight: 600;
+  }
+  .library-tools, .library-tools-row { gap: .55rem; }
+  .library-tools { padding: .9rem 0; grid-template-columns: minmax(0, 1fr); }
+  .library-tools-row label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .library-tools-row input, .library-tools-row select, .library-discover { min-height: 44px; padding: .5rem .65rem; }
+  .library-tools-row select { padding-right: 1.6rem; text-overflow: ellipsis; }
+  .library-status { min-height: 2.6rem; margin: 0; font-size: .81rem; }
+  .library-section { padding-top: 1rem; }
+  .library-section-header h2 { font-size: 1.35rem; }
+  .library-section-header { margin-bottom: .7rem; }
+}
+@media (max-width: 420px) {
+  .library-intro { padding: .9rem; }
+  .library-total { display: none; }
+  .library-discover { font-size: .79rem; }
 }

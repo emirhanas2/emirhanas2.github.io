@@ -36,7 +36,9 @@
     "filename": "ridvan_dilmen_instagram.mp4",
     "folder": "videolar",
     "driveId": "1e_D1r1f77oozh2HdEn1uGG3ToWf-RyrA",
-    "addedOn": "2026-12-20"
+    "addedOn": "2026-12-20",
+    "localVideo": "spotlight/ridvan.mp4",
+    "duration": 42
   },
   {
     "id": "ngolo-kante",
@@ -232,7 +234,8 @@
     "folder": "videolar",
     "driveId": "1J36b3Gmp8AoX9ub9Dk3XLWQM-E73SBaD",
     "addedOn": "2026-12-20",
-    "duration": 50.5
+    "duration": 51,
+    "localVideo": "spotlight/saturn.mp4"
   },
   {
     "id": "olcek-08",
@@ -616,8 +619,9 @@
     "folder": "videolar",
     "driveId": "1iDO-Upl1kP3wh-8mb4ntSbJk3n-PwufT",
     "addedOn": "2026-12-04",
-    "duration": 54.9,
-    "series": "portal"
+    "duration": 55,
+    "series": "portal",
+    "localVideo": "spotlight/portal.mp4"
   },
   {
     "id": "portal-02",
@@ -1253,7 +1257,9 @@
     "detail": "Remotion kurgu",
     "poster": "covers/1OtNnXPEwU0J2hO5VWAAX3xH9ZsYYrieX.jpg",
     "filename": "demirbank_remotion_final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "localVideo": "spotlight/demir.mp4",
+    "duration": 57
   },
   {
     "id": "1tJA-D1Gh_DUF1kMwxmhzh9CybavvrDYB",
@@ -1291,46 +1297,50 @@
   {
     "id": "1lPWFJEMpiDtdKhhuP13gqujoNLdUJrGG",
     "driveId": "1lPWFJEMpiDtdKhhuP13gqujoNLdUJrGG",
-    "title": "Bölüm 01",
-    "category": "arsiv",
-    "label": "Denemeler & referanslar",
-    "detail": "Arşiv dosyası",
+    "title": "Gece Vardiyası · Kat −4",
+    "category": "sinematik",
+    "label": "Gece Vardiyası",
+    "detail": "Bölüm 01 · Gerilim",
     "poster": "covers/1fq4biwyLzzaXxTS32YPpQ4S4t-kOtVb5.png",
     "filename": "ep_01_short.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "series": "gece-vardiyasi"
   },
   {
     "id": "1H5Zz9tKFXNhM20BtwbYJopToK5bVb0eh",
     "driveId": "1H5Zz9tKFXNhM20BtwbYJopToK5bVb0eh",
-    "title": "Bölüm 02",
-    "category": "arsiv",
-    "label": "Denemeler & referanslar",
-    "detail": "Arşiv dosyası",
+    "title": "Gece Vardiyası · Sarı dosya",
+    "category": "sinematik",
+    "label": "Gece Vardiyası",
+    "detail": "Bölüm 02 · Gerilim",
     "poster": "covers/1dow5FAVfFIUUDQDt_IdJlEqHlV_lPqX9.png",
     "filename": "ep_02_short.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "series": "gece-vardiyasi"
   },
   {
     "id": "1GAoW1_alv2UfRJLLmH6fpbHAeMnjBv1c",
     "driveId": "1GAoW1_alv2UfRJLLmH6fpbHAeMnjBv1c",
-    "title": "Bölüm 03",
-    "category": "arsiv",
-    "label": "Denemeler & referanslar",
-    "detail": "Arşiv dosyası",
+    "title": "Gece Vardiyası · Tüneldeki sır",
+    "category": "sinematik",
+    "label": "Gece Vardiyası",
+    "detail": "Bölüm 03 · Gerilim",
     "poster": "covers/18uHBVRialBV3YnypjOURvIrck_LbdKeK.png",
     "filename": "ep_03_short.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "series": "gece-vardiyasi"
   },
   {
     "id": "1t4GX4ztEeQ67HRkxEoNeD6guG0zo3zVX",
     "driveId": "1t4GX4ztEeQ67HRkxEoNeD6guG0zo3zVX",
-    "title": "Bölüm 04",
-    "category": "arsiv",
-    "label": "Denemeler & referanslar",
-    "detail": "Arşiv dosyası",
+    "title": "Gece Vardiyası · Kül",
+    "category": "sinematik",
+    "label": "Gece Vardiyası",
+    "detail": "Bölüm 04 · Gerilim",
     "poster": "covers/1ig1eUu-tq6AmvqBmNeZqRl9xwZeG7N1N.png",
     "filename": "ep_04_short.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "series": "gece-vardiyasi"
   },
   {
     "id": "1SLOouhwVSA437mqww0l7dFYPyKDBhVSl",
@@ -1374,17 +1384,6 @@
     "detail": "Video kurgu",
     "poster": "covers/1hOK3QqAnqkWIEG559wVq0azIhESIJamU.jpg",
     "filename": "hami_mandirali_kayit_disi.mp4",
-    "folder": "videolar"
-  },
-  {
-    "id": "1QBu44W2PnFcw1P2BTijP_aXGYCg-7NlM",
-    "driveId": "1QBu44W2PnFcw1P2BTijP_aXGYCg-7NlM",
-    "title": "10 numara · Deneme",
-    "category": "arsiv",
-    "label": "Denemeler & referanslar",
-    "detail": "Arşiv dosyası",
-    "poster": "covers/1_DrPoKKfzXPt12i7WnILLuy0b9KNb2oV.jpg",
-    "filename": "hbf_10_numara_deneme.mp4",
     "folder": "videolar"
   },
   {
@@ -1476,29 +1475,6 @@
     "folder": "videolar"
   },
   {
-    "id": "1gTiaZn_GvepZ0VwXZgr1y5LMVhqElYIE",
-    "driveId": "1gTiaZn_GvepZ0VwXZgr1y5LMVhqElYIE",
-    "title": "Pearson: Altın soygunu · Referans",
-    "category": "arsiv",
-    "label": "Denemeler & referanslar",
-    "detail": "Referans dosyası",
-    "poster": "covers/1IcCPZMGoavnPF809yubCjEMO0aUcZlUy.png",
-    "filename": "pearson_gold_heist_reference.mp4",
-    "folder": "videolar"
-  },
-  {
-    "id": "1IR0zQES_DMMwC8JqU5i3TFKVdIHm0Za3",
-    "driveId": "1IR0zQES_DMMwC8JqU5i3TFKVdIHm0Za3",
-    "title": "Önizleme",
-    "category": "arsiv",
-    "label": "Denemeler & referanslar",
-    "detail": "Arşiv dosyası",
-    "poster": "generated/preview.webp",
-    "filename": "preview.mp4",
-    "folder": "videolar",
-    "generatedCover": true
-  },
-  {
     "id": "1ljy5U5cVl6qiUKqvwDzAZKt039up2KfQ",
     "driveId": "1ljy5U5cVl6qiUKqvwDzAZKt039up2KfQ",
     "title": "Ricardo Quaresma",
@@ -1587,18 +1563,6 @@
     "folder": "videolar"
   },
   {
-    "id": "1oGU8WeZGlzGxE_L9vaEcTJZ0F6XDcPUr",
-    "driveId": "1oGU8WeZGlzGxE_L9vaEcTJZ0F6XDcPUr",
-    "title": "Taktik · Demo",
-    "category": "arsiv",
-    "label": "Denemeler & referanslar",
-    "detail": "Arşiv dosyası",
-    "poster": "generated/tactics.webp",
-    "filename": "tactics_demo.mp4",
-    "folder": "videolar",
-    "generatedCover": true
-  },
-  {
     "id": "1DiRDNS_7lPP_GIPSdolgXaEaxhK6Bbdn",
     "driveId": "1DiRDNS_7lPP_GIPSdolgXaEaxhK6Bbdn",
     "title": "Fatih Terim",
@@ -1673,7 +1637,9 @@
     "detail": "Video kurgu",
     "poster": "covers/1XMXX2vcXf8nCMPvJmAPFOVfa7Kb3cumT.png",
     "filename": "vaka_gece_metrosu_short.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "localVideo": "spotlight/metro.mp4",
+    "duration": 42
   },
   {
     "id": "1l4O4KNEpPFmy6yK9Ynt7-3AyGQQDYrJ3",
@@ -1685,18 +1651,6 @@
     "poster": "covers/1m9BjIAzfAHHIDvnfAtj3qisGP8I3tcch.png",
     "filename": "vaka_kat13_short.mp4",
     "folder": "videolar"
-  },
-  {
-    "id": "1yscIxF6T7YZCS0X07OI8hjSdnlJ4lraK",
-    "driveId": "1yscIxF6T7YZCS0X07OI8hjSdnlJ4lraK",
-    "title": "Video",
-    "category": "arsiv",
-    "label": "Denemeler & referanslar",
-    "detail": "Arşiv dosyası",
-    "poster": "generated/video.webp",
-    "filename": "video.mp4",
-    "folder": "videolar",
-    "generatedCover": true
   },
   {
     "id": "1VbPT54GBd3JlIE2aRFfo9csBWeZFD2FX",

@@ -242,173 +242,78 @@ if (featuredGrid) {
 }
 
 function initialiseStudioReel() {
-  const reel = document.querySelector('#studio-reel');
-  const still = document.querySelector('#studio-reel-still');
-  const control = document.querySelector('#studio-reel-control');
-  const action = control.querySelector('.studio-reel-action');
-  const rail = document.querySelector('#studio-cues');
-  const filmButton = document.querySelector('#studio-cue-film');
-  const filmTitle = document.querySelector('#studio-cue-title');
-  const playerDialog = document.querySelector('#player');
-  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const dataPreference = window.matchMedia('(prefers-reduced-data: reduce)');
-  const connection = navigator.connection;
+  const panel = document.querySelector('#film-seckisi');
+  const reel = panel.querySelector('video');
+  const rail = panel.querySelector('.cut-list');
+  const watch = panel.querySelector('.cut-watch');
+  const chapters = [
+    { id: 'pullbear', name: 'Pull&Bear', start: 0, still: 1 },
+    { id: 'mlona', name: 'MLONA', start: 6, still: 7 },
+    { id: 'tintin', name: 'TinTin', start: 12, still: 13 },
+    { id: 'corba', name: 'Çabuk Çorba', start: 18, still: 20 },
+    { name: 'Shorts', start: 24, still: 25 }
+  ];
 
-  // Match the actual cut positions in assets/studio/reel.mp4, in seconds.
-  const cues = [
-    { id: 'mlona', start: 0, still: 'assets/studio/reel.webp' },
-    { id: 'pullbear', start: 2.96, still: 'assets/studio/cues/pullbear.webp' },
-    { id: 'tintin', start: 5.96, still: 'assets/studio/cues/tintin.webp' },
-    { id: 'corba', start: 8.96, still: 'assets/studio/cues/corba.webp' }
-  ].map(cue => ({ ...cue, film: films.find(film => film.id === cue.id) }));
-
-  let inView = false;
-  let userPreference = null;
-  let playbackUnavailable = false;
-  let activeCue;
-  let pendingSeek = null;
-
-  function showCue(cue) {
-    if (activeCue === cue) return;
-    activeCue = cue;
-    if (still.getAttribute('src') !== cue.still) still.src = cue.still;
-
-    filmButton.hidden = !cue.film;
-    if (cue.film) {
-      filmButton.dataset.video = cue.id;
-      filmTitle.textContent = cue.film.title;
-    }
-    for (const item of cues) {
-      if (!item.button) continue;
-      item.button.setAttribute('aria-pressed', String(item === cue));
-      item.button.style.removeProperty('--cue-progress');
-    }
-  }
-
-  function seekPendingCue() {
-    if (pendingSeek !== null && reel.readyState > 0) {
-      reel.currentTime = pendingSeek;
-      pendingSeek = null;
-    }
-  }
-
-  for (const cue of cues) {
-    if (!cue.film) continue;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'studio-cue';
-    button.setAttribute('aria-pressed', 'false');
-    button.setAttribute('aria-label', `${cue.film.title} ön izleme karesi`);
-
-    const image = document.createElement('img');
-    image.src = cue.still;
-    image.alt = '';
-    image.loading = 'lazy';
-    image.width = 1000;
-    image.height = 562;
-    const copy = document.createElement('span');
-    const title = document.createElement('strong');
-    title.textContent = cue.film.title;
-    const kind = document.createElement('small');
-    kind.textContent = cue.film.label;
-    copy.append(title, kind);
-    button.append(image, copy);
-
-    button.addEventListener('click', () => {
-      userPreference = false;
-      reel.pause();
-      reel.classList.remove('has-frame');
-      pendingSeek = cue.start + 0.04;
-      seekPendingCue();
-      showCue(cue);
-    });
-    cue.button = button;
-    rail.append(button);
-  }
-  rail.hidden = rail.children.length === 0;
-  showCue(cues[0]);
-
-  function syncPlayback() {
-    const prefersStillImage = motionPreference.matches || dataPreference.matches || connection?.saveData;
-    if (!modal.open || playbackUnavailable || !inView || document.hidden || playerDialog?.open || !(userPreference ?? !prefersStillImage)) {
-      if (!reel.paused) reel.pause();
-      if (prefersStillImage && userPreference !== true) reel.classList.remove('has-frame');
-      return;
-    }
-    if (!reel.paused) return;
-    if (!reel.getAttribute('src')) reel.src = reel.dataset.src;
-    seekPendingCue();
+  function playAt(time) {
+    reel.currentTime = time;
+    // The browser's own controls remain available in low-power mode.
     reel.play().catch(() => {});
   }
 
-  function updateControl() {
-    control.classList.toggle('is-playing', !reel.paused);
-    const label = reel.paused ? 'Ön izlemeyi oynat' : 'Ön izlemeyi duraklat';
-    action.textContent = label;
-    control.setAttribute('aria-label', label);
+  for (const chapter of chapters) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', chapter.name + ' bölümüne git');
+    const frame = document.createElement('img');
+    frame.alt = '';
+    frame.loading = 'lazy';
+    frame.src = 'assets/studio/cues/scene-' + chapter.still + '.webp';
+    const label = document.createElement('span');
+    label.textContent = chapter.name;
+    button.append(frame, label);
+    button.addEventListener('click', () => playAt(chapter.start));
+    chapter.button = button;
+    rail.append(button);
   }
 
-  function updatePlayingCue() {
-    if (reel.paused || reel.seeking || pendingSeek !== null) return;
-    const index = cues.findLastIndex(cue => cue.start <= reel.currentTime);
-    if (index < 0) return;
-    const cue = cues[index];
-    showCue(cue);
-    const end = cues[index + 1]?.start ?? reel.duration;
-    if (cue.button && end > cue.start) {
-      const progress = Math.min(100, 100 * (reel.currentTime - cue.start) / (end - cue.start));
-      cue.button.style.setProperty('--cue-progress', `${progress}%`);
+  let current;
+  function updateChapter() {
+    const active = chapters.filter(c => c.start <= reel.currentTime).at(-1);
+    if (!active || current === active) return;
+    current = active;
+    for (const chapter of chapters) {
+      chapter.button.setAttribute('aria-pressed', String(chapter === active));
+    }
+    if (active.id && films.some(f => f.id === active.id)) {
+      watch.dataset.video = active.id;
+      watch.href = '#izle/' + active.id;
+      watch.textContent = active.name + ' · Tamamını izle →';
+    } else {
+      delete watch.dataset.video;
+      watch.href = '#konseptler';
+      watch.textContent = 'Konsept seçkisine git →';
     }
   }
 
-  const modal = document.querySelector('#film-seckisi');
-  document.querySelectorAll('.reel-trigger').forEach(button => {
-    button.addEventListener('click', () => {
-      modal.showModal();
-      userPreference = true;
-      inView = true;
-      syncPlayback();
+  document.querySelectorAll('.reel-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      panel.showModal();
+      if (!reel.hasAttribute('src')) reel.src = reel.dataset.src;
+      playAt(0);
+      updateChapter();
     });
   });
-  modal.querySelector('.dismiss').addEventListener('click', () => modal.close());
-  modal.addEventListener('close', () => {
-    inView = false;
+  for (const event of ['timeupdate', 'seeking', 'loadedmetadata']) {
+    reel.addEventListener(event, updateChapter);
+  }
+  panel.querySelector('.dismiss').addEventListener('click', () => panel.close());
+  panel.querySelector('.cut-links').addEventListener('click', event => {
+    if (!event.target.closest('a') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     reel.pause();
-    if (reel.readyState) reel.currentTime = 0;
-    reel.classList.remove('has-frame');
-    pendingSeek = null;
-    showCue(cues[0]);
+    panel.close();
   });
-
-  reel.muted = true;
-  control.hidden = false;
-  control.addEventListener('click', () => {
-    userPreference = reel.paused;
-    syncPlayback();
-  });
-  reel.addEventListener('loadedmetadata', seekPendingCue);
-  reel.addEventListener('play', updateControl);
-  reel.addEventListener('pause', updateControl);
-  reel.addEventListener('playing', () => {
-    reel.classList.add('has-frame');
-    updatePlayingCue();
-  });
-  reel.addEventListener('timeupdate', updatePlayingCue);
-  reel.addEventListener('error', () => {
-    playbackUnavailable = true;
-    control.hidden = true;
-    reel.classList.remove('has-frame');
-  });
-
-  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting && entry.intersectionRatio >= 0.15;
-    syncPlayback();
-  }, { threshold: 0.15 }).observe(reel);
-  document.addEventListener('visibilitychange', syncPlayback);
-  if (playerDialog) new MutationObserver(syncPlayback).observe(playerDialog, { attributeFilter: ['open'] });
-  motionPreference.addEventListener('change', syncPlayback);
-  dataPreference.addEventListener('change', syncPlayback);
-  connection?.addEventListener?.('change', syncPlayback);
+  panel.addEventListener('close', () => reel.pause());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) reel.pause(); });
 }
 
 initialiseStudioReel();
@@ -432,3 +337,49 @@ if (films.length) {
 
 window.addEventListener('hashchange', redirectPreviousArchiveLink);
 redirectPreviousArchiveLink();
+
+function initialiseDesignGallery() {
+  const works = Array.from(document.querySelectorAll('.print'));
+  const viewer = document.querySelector('#work-view');
+  let selected = 0;
+
+  function show(index) {
+    selected = (index + works.length) % works.length;
+    const work = works[selected];
+    viewer.querySelector('h2').textContent = work.querySelector('h3').firstChild.textContent.trim();
+    for (const link of viewer.querySelectorAll('a')) link.href = work.href;
+    const image = viewer.querySelector('img');
+    image.src = work.href;
+    image.alt = work.querySelector('img').alt;
+    if (!viewer.open) viewer.showModal();
+  }
+
+  works.forEach((work, index) => work.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    show(index);
+  }));
+  viewer.querySelector('.dismiss').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    const step = event.target.closest('button[data-direction]');
+    if (step) show(selected + Number(step.dataset.direction));
+  });
+  viewer.addEventListener('keydown', event => {
+    if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+    event.preventDefault();
+    show(selected + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+}
+initialiseDesignGallery();
+
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      entry.target.animate([{ opacity: .55, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 480, easing: 'cubic-bezier(.18,.75,.24,1)' });
+    }
+  });
+  document.querySelectorAll('.featured-card, .print, .about-grid').forEach(item => observer.observe(item));
+}

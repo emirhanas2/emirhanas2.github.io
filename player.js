@@ -20,6 +20,67 @@ const screeningPrefix = '#izle/';
 let activeScreening = null;
 let screeningOpener = null;
 
+const steps = dialog.querySelector('.screening-step');
+let queue = [];
+function syncQueue(film) {
+  if (!dialog.open || !queue.includes(film)) {
+    const selectors = document.querySelector('.library-page')
+      ? ['.library-card:not([hidden]) .library-card-link']
+      : ['.concept-tile-watch', '.featured-cover'];
+    if (screeningOpener?.matches('.featured-cover, .reel-trigger') || (!screeningOpener && film.featured)) selectors.reverse();
+    const groups = selectors.map(selector => Array.from(document.querySelectorAll(selector),
+      link => screeningFilms.get(link.dataset.video)).filter(Boolean));
+    queue = groups.find(group => group.includes(film)) ||
+      screeningCatalog.filter(item => film.series ? item.series === film.series : item.category === film.category);
+  }
+  steps.hidden = queue.length < 2;
+  steps.querySelector('.step-count').textContent = (queue.indexOf(film) + 1) + ' / ' + queue.length;
+}
+
+function stepScreening(direction) {
+  if (!dialog.open || queue.length < 2) return;
+  const index = (queue.indexOf(activeScreening) + direction + queue.length) % queue.length;
+  const film = queue[index];
+  history.replaceState(history.state, '', screeningUrl(film));
+  openScreening(film, true);
+}
+
+steps.addEventListener('click', event => {
+  const button = event.target.closest('[data-jump]');
+  if (button) {
+    stepScreening(Number(button.dataset.jump));
+    button.focus({ preventScroll: true });
+  }
+});
+dialog.addEventListener('keydown', event => {
+  if (event.target.closest('video, iframe, input, textarea, select') ||
+      event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || steps.hidden) return;
+  if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  stepScreening(event.key === 'ArrowLeft' ? -1 : 1);
+});
+
+// Keep native scrubbing and the embedded Drive controls free of overlays.
+let gesture;
+dialog.addEventListener('pointerdown', event => {
+  gesture = null;
+  if (event.pointerType === 'mouse' || !event.isPrimary || steps.hidden ||
+      event.target.closest('button, a, input, iframe')) return;
+  if (event.target === video && event.clientY > video.getBoundingClientRect().bottom - 70) return;
+  gesture = { x: event.clientX, y: event.clientY, id: event.pointerId };
+});
+dialog.addEventListener('pointercancel', () => { gesture = null; });
+dialog.addEventListener('pointerup', event => {
+  if (!gesture || gesture.id !== event.pointerId) return;
+  const dx = event.clientX - gesture.x;
+  const dy = event.clientY - gesture.y;
+  gesture = null;
+  if (Math.abs(dx) > Math.max(52, Math.abs(dy) * 1.7)) {
+    event.preventDefault();
+    stepScreening(dx < 0 ? 1 : -1);
+  }
+});
+
 function screeningHash(film) {
   return screeningPrefix + encodeURIComponent(film.id);
 }
@@ -85,6 +146,7 @@ function releaseScreeningMedia() {
 function openScreening(film, playOnOpen = false, start = 0) {
   if (activeScreening === film && dialog.open) return;
   releaseScreeningMedia();
+  syncQueue(film);
   activeScreening = film;
   dialog.classList.toggle('landscape-player', Boolean(film.landscape));
   screeningTitle.textContent = film.title;
@@ -105,7 +167,9 @@ function openScreening(film, playOnOpen = false, start = 0) {
     video.poster = film.poster ? `/assets/${film.poster}` : '';
     video.src = `/assets/${film.localVideo}`;
     if (start > 0 && start < film.duration) video.currentTime = start;
-    document.querySelector('#video-direct').href = video.src;
+    document.querySelector('#video-direct').href = film.driveId
+      ? 'https://drive.google.com/file/d/' + encodeURIComponent(film.driveId) + '/view'
+      : video.src;
   } else {
     const driveBase = `https://drive.google.com/file/d/${encodeURIComponent(film.driveId)}`;
     if (film.poster) driveStill.src = `/assets/${film.poster}`;
@@ -191,7 +255,7 @@ document.addEventListener('click', event => {
   if (dialog.open) {
     history.replaceState(history.state, '', screeningUrl(film));
   } else {
-    screeningOpener = trigger;
+    screeningOpener = trigger.matches('.cut-watch') ? document.activeElement : trigger;
     history.pushState({ ...history.state, screeningFromPage: true }, '', screeningUrl(film));
   }
   openScreening(film, true, Number(trigger.dataset.start));

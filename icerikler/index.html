@@ -17,13 +17,13 @@
   <title>Tüm içeriklerim — Emirhan Eracar Studio</title>
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/library.css?v=library-20261211">
-  <link rel="stylesheet" href="/screening.css?v=screening-20261204">
-  <script src="/catalog.js?v=premiere-2" defer></script>
-  <script src="/library.js?v=premiere-1" defer></script>
-  <script src="/player.js?v=premiere-1" defer></script>
-  <link rel="stylesheet" href="/studio-ui.css?v=premiere-1">
-  <script src="/studio-ui.js?v=premiere-1" defer></script>
+  <link rel="stylesheet" href="/library.css?v=studio-1222a">
+  <link rel="stylesheet" href="/screening.css?v=studio-1222a">
+  <script src="/catalog.js?v=studio-1222a" defer></script>
+  <script src="/library.js?v=studio-1222a" defer></script>
+  <script src="/player.js?v=studio-1222a" defer></script>
+  <link rel="stylesheet" href="/studio-ui.css?v=studio-1222a">
+  <script src="/studio-ui.js?v=studio-1222a" defer></script>
 </head>
 <body class="library-page">
   <a class="skip" href="#isler">İçeriğe geç</a>
@@ -46,6 +46,7 @@
     <span id="son-eklenenler" class="library-anchor" aria-hidden="true"></span>
     <div class="library-tools" hidden>
       <nav aria-label="Arşiv konuları" class="library-nav" id="library-topics"></nav>
+      <select class="library-select" aria-label="Konu seç"></select>
       <div class="library-tools-row">
         <div class="library-search">
           <label for="video-search">Arşivde ara</label>
@@ -71,11 +72,22 @@
   </main>
   <footer class="wrap">
     <div class="footer-bottom">
+      <div class="socials">
+        <a href="https://www.instagram.com/2eemirhann/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/emirhan-eracar-600435283/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+
       <a class="wordmark" href="/">emirhaneracar<span>.studio</span></a>
       <a class="footer-mail" href="mailto:emirhaneracar@gmail.com">emirhaneracar@gmail.com</a>
       <a href="#isler">Başa dön</a>
     </div>
   </footer>
+  <a href="mailto:emirhaneracar@gmail.com" class="quick-contact" data-contact aria-label="Bana ulaşın" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <rect x="2" y="4.5" width="20" height="15" rx="4"/><path d="m3.5 6 7.3 6a2 2 0 0 0 2.4 0l7.3-6"/>
+    </svg>
+    <span>Bana ulaşın</span>
+  </a>
   <dialog id="player" class="screening-player" aria-labelledby="player-title">
     <header class="screening-header">
       <div>
@@ -93,6 +105,11 @@
             <img id="screening-drive-still" alt="">
             <span role="status">Video yükleniyor…</span>
           </div>
+        </div>
+        <div class="screening-step" role="group" aria-label="Videolar arasında gezin" hidden>
+          <button type="button" data-jump="-1" aria-label="Önceki video">←</button>
+          <span class="step-count" aria-live="polite"></span>
+          <button type="button" data-jump="1" aria-label="Sonraki video">→</button>
         </div>
         <p id="video-error" hidden>Video yüklenemedi. <a id="video-direct">Videoyu doğrudan aç</a>.</p>
       </div>

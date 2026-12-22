@@ -13,6 +13,7 @@
   const topics = new Map(topicDefinitions.map(([id, label]) => [id, { id, label, cards: [] }]));
   const tools = document.querySelector('.library-tools');
   const topicNav = document.querySelector('#library-topics');
+  const topicSelect = document.querySelector('.library-select');
   const groups = document.querySelector('#library-groups');
   const search = document.querySelector('#video-search');
   const sort = document.querySelector('#video-sort');
@@ -102,7 +103,14 @@
     const count = document.createElement('span');
     link.append(' ', count);
     topicNav.append(link);
-    return { link, count };
+    const option = new Option(label, link.hash);
+    topicSelect.add(option);
+    return { link, count, option, label };
+  }
+
+  function updateCount(nav, count) {
+    nav.count.textContent = formatter.format(count);
+    nav.option.textContent = nav.label + ' (' + nav.count.textContent + ')';
   }
 
   const allLink = createNavLink('isler', 'Tümü');
@@ -171,12 +179,12 @@
         }
       }
       topic.section.hidden = visibleCount === 0;
-      topic.nav.count.textContent = formatter.format(topicMatches);
+      updateCount(topic.nav, topicMatches);
       topic.count.textContent = `${formatter.format(visibleCount)} video`;
       totalMatches += topicMatches;
     }
-    allLink.count.textContent = formatter.format(totalMatches);
-    if (latestLink) latestLink.count.textContent = formatter.format(latestMatches);
+    updateCount(allLink, totalMatches);
+    if (latestLink) updateCount(latestLink, latestMatches);
 
     const count = visibleCards.length;
     const scope = selectedTopic?.label || (latestOnly ? 'Son eklenenler' : '');
@@ -192,6 +200,7 @@
       const valid = (hash === '#son-eklenenler' && latestDate) || topics.has(hash.slice(1));
       route = valid ? hash : '#isler';
     }
+    topicSelect.value = route || '#isler';
     for (const link of topicNav.querySelectorAll('a')) {
       const active = link.hash === (route || '#isler');
       if (active) link.setAttribute('aria-current', 'location');
@@ -218,6 +227,11 @@
     if (!link) return;
     event.preventDefault();
     if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    applyLibraryRoute();
+  });
+
+  topicSelect.addEventListener('change', () => {
+    if (location.hash !== topicSelect.value) history.pushState(null, '', topicSelect.value);
     applyLibraryRoute();
   });
 

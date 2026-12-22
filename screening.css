@@ -290,3 +290,36 @@
   color: #f3f6e8;
   font-size: .875rem;
 }
+
+.screening-player { touch-action: pan-y pinch-zoom; }
+.screening-media-well { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); }
+.screening-step:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: .45rem 1rem;
+  background: #0e110c;
+  border-top: 1px solid var(--line);
+  user-select: none;
+}
+.screening-step button {
+  width: 50px;
+  height: 44px;
+  border-radius: 25px;
+  background: #21251f;
+  color: var(--lime);
+  font-size: 1.3rem;
+}
+.screening-step button:hover { background: var(--lime); color: var(--bg); }
+.step-count { font: .875rem ui-monospace, monospace; color: #d4d9ce; }
+@media (pointer: coarse) {
+  .step-count::after { content: '  ·  Kaydır'; font-family: var(--font); }
+}
+@media (max-width: 720px) {
+  .screening-header { padding: .7rem 1rem; }
+  .screening-header h2 { font-size: 1.23rem; }
+  .screening-sidebar { padding: 1rem; }
+  .screening-step:not([hidden]) { justify-content: space-between; gap: .35rem; }
+  .screening-sidebar #player-description { font-size: .93rem; }
+}
