@@ -1,5 +1,21 @@
 [
   {
+    "id": "video-753c0857ae62488a",
+    "title": "YANKI",
+    "category": "sinematik",
+    "label": "Sinematik hikâyeler",
+    "detail": "Aksiyon kurgusu · Dark phonk ve hybrid trap",
+    "description": "Bir gözde beliren kelebekten yağmur altındaki düelloya. Karda başlayan dövüş, neon ışıklı bir kovalamaca ve kılıç sesleri bas vuruşlarıyla birbirine bağlanıyor.",
+    "poster": "uploads/cover-60ee456a9e529db498e4f885.webp",
+    "filename": "YANKI-Web.mp4",
+    "folder": "Yapay zekâ ile eklenenler",
+    "featured": false,
+    "landscape": true,
+    "localVideo": "uploads/video-8007e85b18053ee3b066fbbe.mp4",
+    "addedOn": "2026-12-26",
+    "duration": 40.0
+  },
+  {
     "id": "tanju-colak",
     "title": "Tanju Çolak",
     "category": "futbol",
