@@ -128,3 +128,7 @@ Do not add remote-control endpoints, put GitHub tokens in files, or expose local
 ### 2026-12-22 — Hakkımda bölümünde deneyim düzeltmesi
 
 Kullanıcının açıklamasına göre iş deneyimi “Üniversitenin basın biriminde çalıştım.” olarak düzeltildi. Sitenin HTML, JavaScript ve JSON dosyaları tarandı. Bu bilgi yalnızca ana sayfadaki Hakkımda bölümünde geçiyordu.
+
+### 2026-12-26 — YANKI
+
+YANKI, Sinematik hikâyeler bölümüne ayrı bir film olarak hazırlandı. Kaynak, orijinal renklerle tamamlanan 40 saniyelik 1080p aksiyon kurgusu. Kapak filmin yağmur altındaki düello karesinden alındı. Mevcut 32 saniyelik showreel korundu. Yerel ön izlemede 142 kayıt, iki kataloğun eşitliği, kapak yolları ve JavaScript sözdizimi kontrol edildi. Film bağlantısı açıldı ve tarayıcıda 22,79 saniyeden itibaren 1920 × 1080 oynatma doğrulandı.
