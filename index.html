@@ -17,15 +17,15 @@
   <link rel="preload" as="image" href="assets/yanki/still-0.webp" fetchpriority="high">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css"><script src="catalog.js?v=film-1226b" defer></script><script src="app.js?v=studio-1222a" defer></script>
-  <script src="/player.js?v=dec26c" defer></script>
+  <script src="/player.js?v=frames-27c" defer></script>
   <link rel="stylesheet" href="studio.css?v=studio-1222a">
   <link rel="stylesheet" href="concepts.css?v=studio-1222a">
-  <link rel="stylesheet" href="screening.css?v=studio-1222a">
+  <link rel="stylesheet" href="screening.css?v=frames-27b">
   <link rel="stylesheet" href="/studio-ui.css?v=studio-1222a">
   <script src="/studio-ui.js?v=dec26c" defer></script>
-  <link rel="stylesheet" href="cinema.css?v=1226">
-  <script defer src="cinema.js?v=1226"></script>
-  <script defer src="mixer.js?v=1226"></script>
+  <link rel="stylesheet" href="cinema.css?v=frames-27b">
+  <script defer src="cinema.js?v=frames-27b"></script>
+  <script defer src="mixer.js?v=frames-27b"></script>
 </head>
 <body class="home-page">
   <a class="skip" href="#main">İçeriğe geç</a>
@@ -56,7 +56,8 @@
           <div class="frame-tools">
             <button type="button" class="cycle" aria-label="Sahne geçişlerini duraklat" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M4.5 2v10M9.5 2v10"/></svg><span>Duraklat</span></button>
             <div class="scene-name"><small>YANKI &nbsp; / &nbsp; <span>01</span> — 05</small><b>Son bakış</b></div>
-            <button type="button" data-video="video-753c0857ae62488a" data-start="34.4" class="jump"><span aria-hidden="true">▶</span> Bu sahneden izle</button>
+            <a class="desk-mix" href="#kurgu"><svg aria-hidden="true" width="21" height="18" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8v4m4-8v12m5-14v16m5-13v10m4-7v4"/></svg>Kurgu masası <span aria-hidden="true">↓</span></a>
+            <button type="button" data-video="video-753c0857ae62488a" data-start="34.4375" class="jump"><span aria-hidden="true">▶</span> Bu sahneden izle</button>
           </div>
           <div class="frames" role="group" aria-label="YANKI’dan bir sahne seç"></div>
         </div>
@@ -70,7 +71,7 @@
       <div class="mix-copy">
         <p class="concept-kicker">YANKI &nbsp; / &nbsp; Kurgu masası</p>
         <h2 id="mix-title">Aynı sahne,<br><em>başka his.</em></h2>
-        <p>Patlamayla kılıç darbesinin arasına bir su damlası koydum. Müziği kapatıp dinle. Sekiz saniyenin ritmi nasıl değişiyor?</p>
+        <p>Patlamayla kılıç darbesinin arasına bir su damlası koydum. Bir an seç, müziği kapat ve aynı anı bir daha dinle.</p>
         <a href="#izle/video-753c0857ae62488a" data-video="video-753c0857ae62488a">Filmin tamamını izle ↗</a>
       </div>
       <div class="mixer">
@@ -78,7 +79,7 @@
           <video src="assets/yanki/cut.mp4" preload="none" poster="assets/yanki/cut.webp" width="1280" height="544" muted playsinline aria-hidden="true"></video>
           <span class="play-shape" aria-hidden="true"></span>
         </button>
-        <div class="transport"><button type="button" class="listen">▶ Oynat</button><span class="time">00:22.0</span><span> / 00:30.0</span></div>
+        <div class="transport"><button type="button" class="listen">▶ Oynat</button><span class="time">00:22.00</span><span> / 00:30.00</span></div>
         <div class="tracks">
           <div class="toggles">
             <button type="button" aria-pressed="true" data-layer="music">Müzik</button>
@@ -86,8 +87,14 @@
           </div>
           <div class="waves">
             <div></div><div></div><i></i>
+            <span class="cue-pins" aria-hidden="true"></span>
             <input type="range" aria-label="YANKI kesitinde oynatma konumu" min="0" max="8" step="0.01" value="0">
           </div>
+        </div>
+        <div class="sound-cues" role="group" aria-label="Ses anlarını dinle">
+          <button type="button" data-at="25.21"><img src="assets/yanki/impact.webp" alt="" width="272" height="144" loading="lazy"><span>Patlama<small>00:25.21</small></span></button>
+          <button type="button" data-at="26.12"><img src="assets/yanki/water.webp" alt="" width="272" height="144" loading="lazy"><span>Damla<small>00:26.12</small></span></button>
+          <button type="button" data-at="27.17"><img src="assets/yanki/sword.webp" alt="" width="272" height="144" loading="lazy"><span>Kılıç<small>00:27.17</small></span></button>
         </div>
         <span class="mix-note" role="status"></span>
       </div>
@@ -266,6 +273,7 @@
         <div class="screening-actions">
           <a class="film-contact" href="mailto:emirhaneracar@gmail.com" data-contact>Bu iş hakkında yaz <svg class="arrow-up" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
           <button type="button" id="screening-share">Bağlantıyı kopyala</button>
+          <button type="button" id="screening-moment" hidden>Bu andan paylaş</button>
           <a id="drive-direct" class="drive-direct" hidden target="_blank" rel="noopener noreferrer">Drive’da aç</a>
         </div>
         <p class="screening-share-status" id="screening-share-status" role="status"></p>

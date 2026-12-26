@@ -141,3 +141,9 @@ YANKI’nın beş karesi üzerinden sahne seçimi, sessiz görsel geçişler ve 
 Drive’daki videolar klasöründen 10 oyun, 9 fotoğraf ve 14 finans anlatısı için yerel 720 × 1280 video ve WebP kapakları hazırlandı. Aynı konunun görsel dili farklı kurguları ayrı adlarla kaydedildi. Ham medya, platform kopyaları ve geçmişte dışarıda bırakılan işler eklenmedi. Drive erişim ayarları değiştirilmedi.
 
 Yerelde 33 videonun tamamı çözüldü. İki katalogda aynı 175 kayıt, kapaklar ve betiklerin sözdizimi doğrulandı. Tarayıcıda YANKI’nın beş başlangıç konumu, yeni işler sırası, kurgu masasının iki ses düğmesi, showreel oynatma, arama ve mobil görünüm denendi.
+
+### 2026-12-26 — Ses anları ve zaman kodlu bağlantılar
+
+Kurgu Masası bağlantısı dar ekranlara da yerleştirildi. Patlama, Damla ve Kılıç düğmeleri dalga formunda işaretlenen seslerin 0,25 saniye öncesinden başlar. Seçilen müzik ve efekt durumu korunur. Sahne seçerken otomatik geçiş bekler. Kullanıcı isterse geçişi düğmeyle hemen başlatabilir.
+
+Yerel videoların belirli bir anına `#izle/<id>?t=<saniye>` ile gidilebilir. Ana sayfa ve arşiv oynatıcılarının HTML eşitliği ve JavaScript sözdizimi kontrol edildi. 17 genişlikte taşma kontrolü, üç ses anı, fare ve klavye ile geçişler ve 24 fps YANKI planlarının başlangıçları tarayıcıda denendi. Zaman kodlu bağlantı ile tam film bağlantısı, test panosu kullanılarak karşılaştırıldı.

@@ -7,6 +7,29 @@
   const status = panel.querySelector('.mix-note');
   const time = panel.querySelector('.time');
   const layers = Array.from(panel.querySelectorAll('[data-layer]'),button=>({button}));
+  const cues = [...panel.querySelectorAll('[data-at]')];
+  const pins = panel.querySelector('.cue-pins');
+  const start = 22, length = 8;
+  function mark(selected) {
+    cues.forEach((button,i) => {
+      if (button===selected) button.setAttribute('aria-current','true');
+      else button.removeAttribute('aria-current');
+      pins.children[i].classList.toggle('selected', button===selected);
+    });
+  }
+  for (const button of cues) {
+    const pin = document.createElement('span');
+    const at = Number(button.dataset.at) - start;
+    pin.style.left = (100*at/length)+'%';
+    pins.append(pin);
+    button.addEventListener('click', () => {
+      // Let the attack arrive after a quarter second of lead-in.
+      mark(button);
+      silence();
+      media.currentTime = Math.max(0,at-.25);
+      if(!playing && !starting) toggle();
+    });
+  }
   let context, load, playing = false, starting = false, animation, anchor, token = 0;
   async function prepare() {
     context ||= new AudioContext();
@@ -49,9 +72,9 @@
   }
   function tick() {
     range.value=media.currentTime;
-    panel.style.setProperty('--at', (100*media.currentTime/8)+'%');
-    time.textContent='00:'+(22+media.currentTime).toFixed(1);
-    range.setAttribute('aria-valuetext',(22+media.currentTime).toFixed(1)+' saniye');
+    panel.style.setProperty('--at', (100*media.currentTime/length)+'%');
+    time.textContent='00:'+(start+media.currentTime).toFixed(2);
+    range.setAttribute('aria-valuetext',(start+media.currentTime).toFixed(2)+' saniye');
     if(playing && !media.paused) {
       if(anchor!==null && Math.abs(context.currentTime-anchor-media.currentTime)>.09)align();
       animation=requestAnimationFrame(tick);
@@ -75,8 +98,12 @@
     status.textContent='';
     play.textContent='Açılıyor…';
     try {
-      if(media.ended || media.currentTime>=7.99) media.currentTime=0;
-      if(media.networkState===0) media.load();
+      if(media.ended || media.currentTime>=length-.01) {
+        mark(null);
+        media.currentTime=0;
+      }
+      // A load() here would discard a cue chosen before metadata arrived.
+      media.preload='auto';
       await prepare();
       if(key!==token)return;
       await media.play();
@@ -103,6 +130,7 @@
   media.addEventListener('seeked',align);
   media.addEventListener('pause',()=>{if(playing)stop();});
   range.addEventListener('input',()=>{
+    mark(null);
     media.currentTime=Number(range.value);
     if(!playing) tick();
   });

@@ -323,3 +323,20 @@
   .screening-step:not([hidden]) { justify-content: space-between; gap: .35rem; }
   .screening-sidebar #player-description { font-size: .93rem; }
 }
+
+/* The time link is offered only for videos the player can seek. */
+.screening-actions #screening-moment {
+  background:transparent;
+  color:var(--lime);
+  border-radius:.55rem;
+  padding:.6rem .75rem;
+  font-size:.875rem;
+  font-weight:600;
+  border:1px solid #657054;
+}
+.screening-actions #screening-moment:hover {border-color:var(--lime);background:#d6fa7311}
+.screening-actions button {min-height:44px}
+@media(max-width:400px){
+  .screening-actions {gap:.4rem}
+  .screening-actions #screening-share,.screening-actions #screening-moment {font-size:13px;flex:1 1 auto;padding:.6rem .45rem}
+}

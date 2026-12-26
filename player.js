@@ -15,6 +15,7 @@ const screeningRelated = screeningRelatedList.closest('section');
 const screeningShareStatus = document.querySelector('#screening-share-status');
 const screeningShareFallback = document.querySelector('#screening-share-fallback');
 const screeningShareUrl = document.querySelector('#screening-share-url');
+const momentShare = document.querySelector('#screening-moment');
 const screeningFilms = new Map(screeningCatalog.map(film => [film.id, film]));
 const screeningPrefix = '#izle/';
 let activeScreening = null;
@@ -88,15 +89,24 @@ function screeningHash(film) {
 function filmFromScreeningHash(hash) {
   if (!hash.startsWith(screeningPrefix)) return undefined;
   try {
-    return screeningFilms.get(decodeURIComponent(hash.slice(screeningPrefix.length)));
+    return screeningFilms.get(decodeURIComponent(hash.slice(screeningPrefix.length).split('?')[0]));
   } catch {
     return undefined;
   }
 }
 
-function screeningUrl(film) {
+function checkedStart(film, seconds) {
+  return film.localVideo && Number.isFinite(seconds) && seconds > 0 &&
+    seconds < (film.duration || 86400) ? seconds : 0;
+}
+
+const yankiId = 'video-753c0857ae62488a';
+function screeningUrl(film, seconds) {
   const url = new URL(location.href);
-  url.hash = screeningHash(film);
+  const start = checkedStart(film, seconds);
+  // A selected opening scene has its own still, unlike a film opened from the catalog.
+  const openingScene = film.id === yankiId && seconds === 0;
+  url.hash = screeningHash(film) + (start || openingScene ? '?t=' + start : '');
   return url;
 }
 
@@ -144,7 +154,11 @@ function releaseScreeningMedia() {
 }
 
 function openScreening(film, playOnOpen = false, start = 0) {
-  if (activeScreening === film && dialog.open) return;
+  start = checkedStart(film, start);
+  if (activeScreening === film && dialog.open) {
+    if (film.localVideo) video.currentTime = start;
+    return;
+  }
   releaseScreeningMedia();
   syncQueue(film);
   activeScreening = film;
@@ -160,13 +174,16 @@ function openScreening(film, playOnOpen = false, start = 0) {
   screeningShareFallback.hidden = true;
   renderScreeningRecommendations(film);
   const local = Boolean(film.localVideo);
+  momentShare.hidden = !local;
   video.hidden = !local;
   driveFrame.hidden = local;
   driveLink.hidden = local;
   if (local) {
-    video.poster = film.poster ? `/assets/${film.poster}` : '';
+    const butterfly = film.id === yankiId && location.hash === screeningHash(film) + '?t=0';
+    video.poster = butterfly ? '/assets/yanki/still-1.webp' : film.poster && !start ? `/assets/${film.poster}` : '';
+    video.preload = start ? 'metadata' : 'none';
     video.src = `/assets/${film.localVideo}`;
-    if (start > 0 && start < film.duration) video.currentTime = start;
+    if (start) video.currentTime = start;
     document.querySelector('#video-direct').href = film.driveId
       ? 'https://drive.google.com/file/d/' + encodeURIComponent(film.driveId) + '/view'
       : video.src;
@@ -243,7 +260,8 @@ function syncScreeningRoute() {
     return;
   }
   if (!history.state?.screeningFromPage) screeningOpener = null;
-  openScreening(film);
+  const params = new URLSearchParams(location.hash.split('?')[1]);
+  openScreening(film, false, Number(params.get('t')));
 }
 
 document.addEventListener('click', event => {
@@ -252,23 +270,29 @@ document.addEventListener('click', event => {
   const film = trigger && screeningFilms.get(trigger.dataset.video);
   if (!film) return;
   event.preventDefault();
+  const start=Number(trigger.dataset.start);
   if (dialog.open) {
-    history.replaceState(history.state, '', screeningUrl(film));
+    history.replaceState(history.state, '', screeningUrl(film,start));
   } else {
     screeningOpener = trigger.matches('.cut-watch') ? document.activeElement : trigger;
-    history.pushState({ ...history.state, screeningFromPage: true }, '', screeningUrl(film));
+    history.pushState({ ...history.state, screeningFromPage: true }, '', screeningUrl(film,start));
   }
-  openScreening(film, true, Number(trigger.dataset.start));
+  openScreening(film, true, start);
 });
 
-document.querySelector('#screening-share').addEventListener('click', async () => {
+async function copyScreening(atMoment) {
   const film = activeScreening;
   if (!film) return;
-  const url = screeningUrl(film).href;
+  const end = video.duration || film.duration || Infinity;
+  const seconds = atMoment ? Math.max(0, Number(Math.min(video.currentTime,end-.001).toFixed(6))) : 0;
+  const url = screeningUrl(film, atMoment ? seconds : undefined).href;
+  const hundredths = Math.round(seconds*100);
+  const stamp = String(Math.floor(hundredths/6000)).padStart(2,'0')+':'+
+    ((hundredths%6000)/100).toFixed(2).padStart(5,'0');
   try {
     await navigator.clipboard.writeText(url);
     if (film !== activeScreening) return;
-    screeningShareStatus.textContent = 'Bağlantı kopyalandı.';
+    screeningShareStatus.textContent = atMoment ? stamp + ' bağlantısı kopyalandı.' : 'Bağlantı kopyalandı.';
     screeningShareFallback.hidden = true;
   } catch {
     if (film !== activeScreening) return;
@@ -278,7 +302,9 @@ document.querySelector('#screening-share').addEventListener('click', async () =>
     screeningShareUrl.focus();
     screeningShareUrl.select();
   }
-});
+}
+document.querySelector('#screening-share').addEventListener('click', () => copyScreening(false));
+momentShare.addEventListener('click', () => copyScreening(true));
 
 document.querySelector('#close-player').addEventListener('click', closeScreeningRoute);
 dialog.addEventListener('cancel', event => {

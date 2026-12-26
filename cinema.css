@@ -240,3 +240,38 @@
 @media(max-width:760px){.to-mixer{font-size:13px}}
 @media(max-width:620px){.to-mixer{margin:9px 0 0}.film-desk{margin-top:13px}}
 @media(max-width:375px){.to-mixer{display:none}}
+
+/* Scene navigation and the sound editor use the same emphasis for an active cut. */
+.desk-mix{display:none}
+@media(max-width:480px){
+ .to-mixer{display:none}
+ .frame-tools{display:grid;grid-template-columns:1fr auto;gap:1px 5px;margin-bottom:5px}
+ .scene-name{grid-area:1 / 1}
+ .frame-tools .cycle:not([hidden]){grid-area:1 / 2;justify-self:end;padding:0 12px}
+ .frame-tools .jump{grid-area:2 / 2;justify-content:flex-end;font-size:12px;margin-left:0}
+ .desk-mix{grid-area:2 / 1;display:inline-flex;align-items:center;justify-self:start;gap:6px;font-size:12px;font-weight:600;min-height:44px}
+ .desk-mix svg,.desk-mix span{color:var(--lime)}
+ .desk-mix span{font-size:16px}
+ .film-desk{margin-top:20px}
+}
+.cue-pins{position:absolute;inset:0;pointer-events:none}
+.cue-pins span{position:absolute;top:-2px;bottom:-2px;border-left:1px dashed #ffffff6b}
+.cue-pins span::before{content:'';background:#ced5cc;box-shadow:0 0 0 1px #101419;position:absolute;top:-3px;left:-4px;width:7px;height:7px;transform:rotate(45deg)}
+.cue-pins .selected{border-color:var(--lime);border-left-style:solid}
+.cue-pins .selected::before{background:var(--lime);box-shadow:0 0 10px #d6fa7366}
+.waves i{z-index:1}
+.sound-cues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:2px 18px 18px}
+.sound-cues button{display:flex;align-items:center;gap:10px;color:var(--text);text-align:left;background:#22262a;border:1px solid #383e42;border-radius:9px;padding:5px;min-height:52px;overflow:hidden;font-size:14px;line-height:1.2;font-weight:600}
+.sound-cues img{display:block;width:46%;height:48px;object-fit:cover;border-radius:5px}
+.sound-cues small{font:11px/1.2 ui-monospace,monospace;display:block;margin-top:4px;color:#afb6bc}
+.sound-cues button:hover{border-color:#a6afa4}
+.sound-cues [aria-current=true]{border-color:var(--lime);color:var(--lime);background:#262e20}
+.sound-cues [aria-current=true] small{color:inherit}
+.sound-cues button:focus-visible{outline-offset:2px}
+@media(max-width:1150px) and (min-width:901px),(max-width:580px){
+ .sound-cues{gap:7px;margin:4px 12px 14px}
+ .sound-cues button{display:grid;padding:0 0 7px;gap:6px;text-align:center;font-size:13px}
+ .sound-cues img{width:100%;height:clamp(43px,12vw,68px);border-radius:0}
+ .sound-cues small{margin-top:2px}
+}
+@media(max-width:375px){.transport{gap:5px;font-size:11px}.transport button{font-size:13px}}

@@ -4,13 +4,17 @@
   const stills = [...stage.querySelectorAll('.negative img')];
   const jump = stage.querySelector('.jump');
   const cycle = stage.querySelector('.cycle');
+  const desk = stage.querySelector('.film-desk');
+  let hovering = false, focused = false;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // Target the middle of each opening frame, away from the 24 fps edit boundary.
+  const frameTime = frame => Number(((frame + .5)/24).toFixed(6));
   const scenes = [
-    ['Son bakış', 34.4, 69, 68],
+    ['Son bakış', frameTime(826), 69, 68],
     ['Kelebek', 0, 29, 46],
-    ['Karşılaşma', 2.17, 19, 50],
-    ['Takip', 19.58, 9, 39],
-    ['Kılıçlar', 26.79, 27, 50]
+    ['Karşılaşma', frameTime(52), 19, 50],
+    ['Takip', frameTime(470), 9, 39],
+    ['Kılıçlar', frameTime(643), 27, 50]
   ];
   let active = 0, playing = !reduced.matches, visible = true, elapsed = 0;
   let request = 0, queued = false, tickID, last;
@@ -106,7 +110,7 @@
   function sync() {
     cancelAnimationFrame(tickID);
     last=0;
-    if (visible && playing && !document.hidden && !document.querySelector('dialog[open]'))
+    if (visible && playing && !hovering && !focused && !document.hidden && !document.querySelector('dialog[open]'))
       tickID=requestAnimationFrame(tick);
     else ctx?.clearRect(0,0,canvas.width,canvas.height);
   }
@@ -120,7 +124,31 @@
   cycle.hidden=false;
   display(0,stills[0]);
   pause(!playing);
-  cycle.addEventListener('click',()=>pause(playing));
+  cycle.addEventListener('click',()=>{
+    // An explicit resume takes priority until the next hover or focus change.
+    if(!playing) { hovering=false; focused=false; }
+    else if(queued) { request++; queued=false; }
+    pause(playing);
+  });
+  // Touch input can synthesize a pointerenter with no matching leave.
+  function hold() {
+    if ((hovering || focused) && playing && queued) {
+      request++;
+      queued = false;
+    }
+    sync();
+  }
+  desk.addEventListener('pointerenter', e => {
+    if(e.pointerType === 'mouse') { hovering = true; hold(); }
+  });
+  desk.addEventListener('pointerleave', () => { hovering = false; sync(); });
+  desk.addEventListener('focusin', e => {
+    focused = e.target.matches(':focus-visible');
+    hold();
+  });
+  desk.addEventListener('focusout', e => {
+    if (!desk.contains(e.relatedTarget)) { focused = false; sync(); }
+  });
   reduced.addEventListener('change',()=>pause(reduced.matches));
   document.addEventListener('visibilitychange',sync);
   new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync();}).observe(stage);
