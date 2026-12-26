@@ -3,47 +3,105 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101110">
-  <meta name="description" content="Emirhan Eracar — görsel hikâye anlatıcısı, video editörü ve iletişim tasarımcısı. Video, tasarım ve stratejik iletişimden seçili çalışmalar.">
+  <meta name="description" content="Emirhan Eracar’ın sinematik videoları, kısa filmleri, reklam kurguları ve tasarım işleri. YANKI’yı izle, bir sahneden diğerine geç ve film arşivini keşfet.">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Emirhan Eracar — Görsel Hikâye Anlatıcısı">
-  <meta property="og:description" content="Emirhan Eracar — görsel hikâye anlatıcısı, video editörü ve iletişim tasarımcısı. Video, tasarım ve stratejik iletişimden seçili çalışmalar.">
-  <meta property="og:image" content="https://emirhanas2.github.io/assets/studio/portfolio.png">
+  <meta property="og:description" content="Emirhan Eracar’ın sinematik videoları, kısa filmleri, reklam kurguları ve tasarım işleri. YANKI’yı izle, bir sahneden diğerine geç ve film arşivini keşfet.">
+  <meta property="og:image" content="https://emirhanas2.github.io/assets/yanki/portfolio.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Emirhan Eracar’ın Satürn, Rıdvan Dilmen ve Gece metrosu kapaklarından oluşan seçkisi">
+  <meta property="og:image:alt" content="Emirhan Eracar’ın portfolyosu ve YANKI’dan beş film karesi">
   <meta name="twitter:card" content="summary_large_image">
   <title>Emirhan Eracar — Görsel Hikâye Anlatıcısı</title>
+  <link rel="preload" as="image" href="assets/yanki/still-0.webp" fetchpriority="high">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css"><script src="catalog.js?v=yanki-1226" defer></script><script src="app.js?v=studio-1222a" defer></script>
-  <script src="/player.js?v=studio-1222a" defer></script>
+  <link rel="stylesheet" href="style.css"><script src="catalog.js?v=film-1226b" defer></script><script src="app.js?v=studio-1222a" defer></script>
+  <script src="/player.js?v=dec26c" defer></script>
   <link rel="stylesheet" href="studio.css?v=studio-1222a">
   <link rel="stylesheet" href="concepts.css?v=studio-1222a">
   <link rel="stylesheet" href="screening.css?v=studio-1222a">
   <link rel="stylesheet" href="/studio-ui.css?v=studio-1222a">
-  <script src="/studio-ui.js?v=studio-1222a" defer></script>
+  <script src="/studio-ui.js?v=dec26c" defer></script>
+  <link rel="stylesheet" href="cinema.css?v=1226">
+  <script defer src="cinema.js?v=1226"></script>
+  <script defer src="mixer.js?v=1226"></script>
 </head>
 <body class="home-page">
   <a class="skip" href="#main">İçeriğe geç</a>
   <header class="header wrap">
     <a class="wordmark" href="#" aria-label="Emirhan Eracar Studio ana sayfa"><svg class="brand-symbol" viewBox="0 0 46 32" aria-hidden="true"><path fill="currentColor" d="M9 2h16l-4 7H5Zm-5 10h16l-4 7H0Zm0 10h16l-4 7H0Zm26-20h16l-4 7H26Zm-5 10h16l-4 7H21Zm0 10h16l-4 7H21Z"/></svg>emirhaneracar<span>.studio</span></a>
-    <nav aria-label="Ana menü"><a class="nav-selected" href="#one-cikanlar">Seçili işler</a><a href="/icerikler/">Tüm içeriklerim</a><a class="design-link" href="#tasarim">Tasarım</a><a href="#hakkimda">Hakkımda</a></nav>
+    <nav aria-label="Ana menü"><a class="nav-selected" href="#one-cikanlar"><span class="long-nav">Seçili işler</span><span class="short-nav">İşler</span></a><a href="/icerikler/"><span class="long-nav">Tüm içeriklerim</span><span class="short-nav">Arşiv</span></a><a class="design-link" href="#tasarim">Tasarım</a><a href="#hakkimda">Hakkımda</a></nav>
     <a class="contact-open" href="mailto:emirhaneracar@gmail.com" data-contact>Bana ulaşın <svg class="arrow-up" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   </header>
   <main id="main">
-    <section class="concept-home wrap" id="konseptler" aria-labelledby="hero-title">
+    <section class="premiere" aria-labelledby="hero-title" data-scene="0">
+      <div class="negative" aria-hidden="true">
+        <img class="exposed" src="assets/yanki/still-0.webp" width="1920" height="816" fetchpriority="high" alt="">
+        <img alt="" width="1920" height="816">
+        <canvas></canvas>
+      </div>
+      <div class="wrap premiere-inner">
+        <div class="byline">
+          <p class="overline">Video editörü <span></span> İletişim tasarımcısı</p>
+          <h1 id="hero-title">Emirhan<br><em>Eracar.</em></h1>
+          <p class="intro">Görüntünün ritmini sesle kuruyorum. Kısa filmler, reklamlar ve sinematik videolar üretiyorum.</p>
+          <div class="screen-actions">
+            <a href="#izle/video-753c0857ae62488a" data-video="video-753c0857ae62488a" class="main-watch"><span class="play-shape" aria-hidden="true"></span>YANKI’yı izle <small>00:40</small></a>
+            <button class="reel-trigger" aria-haspopup="dialog" aria-controls="film-seckisi" type="button"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 4v16M18 4v16M2 9h4m-4 6h4m12-6h4m-4 6h4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg>Showreel <small>00:32</small></button>
+          </div>
+        </div>
+        <a class="to-mixer" href="#kurgu"><svg aria-hidden="true" width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8v4m4-8v12m5-14v16m5-13v10m4-7v4"/></svg>Kurgu masasını dene <span aria-hidden="true">↓</span></a>
+        <div class="film-desk">
+          <div class="frame-tools">
+            <button type="button" class="cycle" aria-label="Sahne geçişlerini duraklat" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M4.5 2v10M9.5 2v10"/></svg><span>Duraklat</span></button>
+            <div class="scene-name"><small>YANKI &nbsp; / &nbsp; <span>01</span> — 05</small><b>Son bakış</b></div>
+            <button type="button" data-video="video-753c0857ae62488a" data-start="34.4" class="jump"><span aria-hidden="true">▶</span> Bu sahneden izle</button>
+          </div>
+          <div class="frames" role="group" aria-label="YANKI’dan bir sahne seç"></div>
+        </div>
+      </div>
+    </section>
+    <section class="recent wrap" aria-labelledby="fresh-title">
+      <div class="recent-head"><h2 id="fresh-title">Yeni <em>işler.</em></h2><a href="/icerikler/#son-eklenenler">Tüm yeniler <span aria-hidden="true">↗</span></a></div>
+      <div class="new-films"></div>
+    </section>
+    <section class="mix wrap" id="kurgu" aria-labelledby="mix-title">
+      <div class="mix-copy">
+        <p class="concept-kicker">YANKI &nbsp; / &nbsp; Kurgu masası</p>
+        <h2 id="mix-title">Aynı sahne,<br><em>başka his.</em></h2>
+        <p>Patlamayla kılıç darbesinin arasına bir su damlası koydum. Müziği kapatıp dinle. Sekiz saniyenin ritmi nasıl değişiyor?</p>
+        <a href="#izle/video-753c0857ae62488a" data-video="video-753c0857ae62488a">Filmin tamamını izle ↗</a>
+      </div>
+      <div class="mixer">
+        <button type="button" class="monitor" aria-label="Sahneyi oynat">
+          <video src="assets/yanki/cut.mp4" preload="none" poster="assets/yanki/cut.webp" width="1280" height="544" muted playsinline aria-hidden="true"></video>
+          <span class="play-shape" aria-hidden="true"></span>
+        </button>
+        <div class="transport"><button type="button" class="listen">▶ Oynat</button><span class="time">00:22.0</span><span> / 00:30.0</span></div>
+        <div class="tracks">
+          <div class="toggles">
+            <button type="button" aria-pressed="true" data-layer="music">Müzik</button>
+            <button type="button" aria-pressed="true" data-layer="fx">Efekt</button>
+          </div>
+          <div class="waves">
+            <div></div><div></div><i></i>
+            <input type="range" aria-label="YANKI kesitinde oynatma konumu" min="0" max="8" step="0.01" value="0">
+          </div>
+        </div>
+        <span class="mix-note" role="status"></span>
+      </div>
+    </section>
+    <section class="concept-home wrap" id="konseptler" aria-labelledby="worlds-title">
       <div class="sky" aria-hidden="true">
         <canvas id="starlight"></canvas>
       </div>
       <div class="concept-hero">
         <div class="concept-copy">
-          <p class="concept-kicker">Görsel hikâye anlatıcısı</p>
-          <h1 id="hero-title">Emirhan<br><em>Eracar.<svg aria-hidden="true" viewBox="0 0 430 34" fill="none"><path d="M3 30Q130 5 339 4Q393 4 426 12Q224 2 55 32" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></em></h1>
-          <p class="concept-role">Video editörü <span>&amp;</span> iletişim tasarımcısı</p>
-          <div class="concept-actions">
-            <button class="primary reel-trigger" type="button" aria-haspopup="dialog" aria-controls="film-seckisi"><span class="play-shape" aria-hidden="true"></span>Showreel’i izle <small>00:32</small></button>
-            <a class="concept-archive-link" href="/icerikler/">Tüm içeriklerim <svg class="arrow-up" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-          </div>
+          <p class="concept-kicker">Kısa anlatılar</p>
+          <h2 id="worlds-title">Yedi ayrı<br><em>dünya.</em></h2>
+          <p class="concept-role">Bir oyundaki küçük bir hatadan, tarihe geçen bir fotoğrafın kadraj dışında kalan hikâyesine. Her seride başka bir görsel dil deniyorum.</p>
+          <a class="concept-archive-link" href="/icerikler/">Tüm içeriklerim <span aria-hidden="true">↗</span></a>
         </div>
         <div class="deck">
           <div class="concept-stage" id="concept-stage" role="group" aria-label="Konseptlerden seçili videolar" hidden>
@@ -156,8 +214,10 @@
       <div class="wrap about-grid">
         <div><p class="eyebrow">HAKKIMDA</p><h2 id="about-title">Merhaba,<br>ben <em>Emirhan.</em></h2></div>
         <div class="about-copy">
-          <p>Video editörü ve iletişim tasarımcısıyım. Bazen bir futbolcunun hikâyesini bir dakikaya sığdırıyorum. Bazen de yazdığım kısa filmde kamera karşısına geçiyorum.</p>
-          <p>Halkla İlişkiler ve Reklamcılık eğitimi aldım. Üniversitenin basın biriminde çalıştım. İşlerim arasında Kontrol Sende farkındalık kampanyası, Academatch marka kimliği ve Altın &amp; Kül video kurguları da var.</p>
+          <p>Bir etkinliği çekerken sahnedeki konuşmacı kadar onu dinleyen yüzlere de bakarım. Kastamonu Üniversitesi’nin basın biriminde çalışırken etkinlikleri fotoğrafladım. Bazen bütün hikâye o ikinci kadrajda saklı.</p>
+          <p>Halkla İlişkiler ve Reklamcılık mezunuyum. Bugün kamera arkasında, kurgu masasında ve bazen de kendi yazdığım filmin içinde çalışıyorum. Bir markanın fikrini reklam filmine, bir oyuncunun hikâyesini bir dakikalık videoya dönüştürüyorum.</p>
+          <p>YANKI’da sinematik bir duyguyu sesle kurmak istedim. Bir patlamadan sonra müziği bir an geri çektim. Önce suya düşen damlayı, ardından iki kılıcın çarpışmasını duyuyorsun. Kurguda en sevdiğim an, birbirinden çok uzak iki görüntünün tek bir sesle birleştiği o an.</p>
+          <a href="#izle/video-753c0857ae62488a" data-video="video-753c0857ae62488a" data-start="24">YANKI’daki geçişi izle ↗</a>
           <a href="mailto:emirhaneracar@gmail.com" data-contact>Birlikte çalışalım ↗</a>
         </div>
       </div>

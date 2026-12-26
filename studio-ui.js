@@ -14,6 +14,9 @@
       quick.hidden = visibleContacts.size > 0;
     });
     observer.observe(topLink);
+    // Keep the floating mail shortcut clear of interactive galleries and the sound mixer.
+    document.querySelectorAll('.premiere, .recent, .concept-home, .mix, .featured, .design-work')
+      .forEach(section => observer.observe(section));
     if (footerLink) observer.observe(footerLink);
   } else quick.hidden = false;
   const modal = document.createElement('dialog');
