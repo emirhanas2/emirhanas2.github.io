@@ -5,6 +5,12 @@
   const jump = stage.querySelector('.jump');
   const cycle = stage.querySelector('.cycle');
   const desk = stage.querySelector('.film-desk');
+  const compact = matchMedia('(max-width:620px)');
+  const scenesToggle = stage.querySelector('.scene-toggle');
+  const tools = desk.querySelector('.frame-tools');
+  const menuToggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('site-menu');
+  const contact = document.querySelector('.header .contact-open');
   let hovering = false, focused = false;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   // Target the middle of each opening frame, away from the 24 fps edit boundary.
@@ -110,7 +116,7 @@
   function sync() {
     cancelAnimationFrame(tickID);
     last=0;
-    if (visible && playing && !hovering && !focused && !document.hidden && !document.querySelector('dialog[open]'))
+    if (visible && !desk.hidden && playing && !hovering && !focused && !document.hidden && !document.querySelector('dialog[open]'))
       tickID=requestAnimationFrame(tick);
     else ctx?.clearRect(0,0,canvas.width,canvas.height);
   }
@@ -123,7 +129,62 @@
   }
   cycle.hidden=false;
   display(0,stills[0]);
+  function showMenu(open) {
+    menu.hidden = compact.matches && !open;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.querySelector('path').setAttribute('d',open ? 'M4 4l16 16M4 20 20 4' : 'M1 8h22M1 16h22');
+  }
+  function showScenes(open) {
+    desk.hidden = compact.matches && !open;
+    scenesToggle.setAttribute('aria-expanded', String(open));
+    if (desk.hidden) {
+      hovering = focused = false;
+      if (queued && playing) { request++; queued=false; }
+    }
+    sync();
+  }
+  function layout() {
+    // Match keyboard order to the visual order, including after rotation.
+    const small = compact.matches;
+    const current = document.activeElement;
+    menuToggle.hidden = scenesToggle.hidden = !small;
+    if (small) {
+      menuToggle.before(contact);
+      desk.append(jump);
+    } else {
+      menu.after(contact);
+      tools.append(jump);
+    }
+    showMenu(false);
+    showScenes(false);
+    if (small && menu.contains(current)) menuToggle.focus({preventScroll:true});
+    else if (small && desk.contains(current)) scenesToggle.focus({preventScroll:true});
+    else if (current === jump || current === contact) current.focus({preventScroll:true});
+  }
+  layout();
   pause(!playing);
+  compact.addEventListener('change',layout);
+  menuToggle.addEventListener('click',()=>showMenu(menu.hidden));
+  menu.addEventListener('click',e=>{ if (e.target.closest('a')) showMenu(false); });
+  function dismissMenu(e) {
+    if (compact.matches && !menu.hidden && !menu.contains(e.target) && !menuToggle.contains(e.target)) showMenu(false);
+  }
+  document.addEventListener('pointerdown',dismissMenu);
+  document.addEventListener('focusin',dismissMenu);
+  scenesToggle.addEventListener('click',()=>{
+    showScenes(desk.hidden);
+    if (!desk.hidden) desk.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+  });
+  document.addEventListener('keydown',e=>{
+    if (e.key !== 'Escape' || !compact.matches || document.querySelector('dialog[open]')) return;
+    if (!menu.hidden) {
+      showMenu(false);
+      menuToggle.focus();
+    } else if (!desk.hidden && stage.contains(document.activeElement)) {
+      showScenes(false);
+      scenesToggle.focus();
+    }
+  });
   cycle.addEventListener('click',()=>{
     // An explicit resume takes priority until the next hover or focus change.
     if(!playing) { hovering=false; focused=false; }
@@ -156,7 +217,7 @@
   document.querySelectorAll('dialog').forEach(d=>observer.observe(d,{attributes:true,attributeFilter:['open']}));
   let start;
   stage.addEventListener('touchstart',e=>{
-    start=e.target.closest('button,a')?null:e.touches[0];
+    start=desk.hidden || e.target.closest('button,a')?null:e.touches[0];
   },{passive:true});
   stage.addEventListener('touchend',e=>{
     if(!start) return;

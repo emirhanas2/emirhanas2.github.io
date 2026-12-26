@@ -147,3 +147,9 @@ Yerelde 33 videonun tamamı çözüldü. İki katalogda aynı 175 kayıt, kapakl
 Kurgu Masası bağlantısı dar ekranlara da yerleştirildi. Patlama, Damla ve Kılıç düğmeleri dalga formunda işaretlenen seslerin 0,25 saniye öncesinden başlar. Seçilen müzik ve efekt durumu korunur. Sahne seçerken otomatik geçiş bekler. Kullanıcı isterse geçişi düğmeyle hemen başlatabilir.
 
 Yerel videoların belirli bir anına `#izle/<id>?t=<saniye>` ile gidilebilir. Ana sayfa ve arşiv oynatıcılarının HTML eşitliği ve JavaScript sözdizimi kontrol edildi. 17 genişlikte taşma kontrolü, üç ses anı, fare ve klavye ile geçişler ve 24 fps YANKI planlarının başlangıçları tarayıcıda denendi. Zaman kodlu bağlantı ile tam film bağlantısı, test panosu kullanılarak karşılaştırıldı.
+
+### 2026-12-26 — Mobil açılışın sadeleştirilmesi
+
+Ana sayfada 620 piksel ve altında menü ve YANKI'nın beş sahnesi ayrı düğmelerle açılıyor. İletişim, YANKI, Showreel ve Kurgu Masası doğrudan erişilebilir kaldı. Sahne şeridi kapanınca otomatik geçiş duruyor. Son seçim korunuyor.
+
+Tarayıcıda 320–1920 piksel arasında 37 genişlikte taşma ve yerleşim kontrol edildi. Klavyeyle gezinme, Escape ile odağın geri dönmesi, iletişim, Showreel, Kurgu Masası ve beş sahnenin başlangıç zamanları denendi. Hareket azaltma tercihi açık ve kapalıyken açılış incelendi. Aynı sanat eleştirmeni 10 ekran görüntüsünü ve kodu değerlendirerek bu sürüme 100/100 verdi.
