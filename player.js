@@ -181,8 +181,11 @@ function openScreening(film, playOnOpen = false, start = 0) {
   if (local) {
     const butterfly = film.id === yankiId && location.hash === screeningHash(film) + '?t=0';
     video.poster = butterfly ? '/assets/yanki/still-1.webp' : film.poster && !start ? `/assets/${film.poster}` : '';
-    video.preload = start ? 'metadata' : 'none';
+    video.preload = 'metadata';
+    video.dataset.retried = '0';
+    video.dataset.startAt = String(start);
     video.src = `/assets/${film.localVideo}`;
+    video.load();
     if (start) video.currentTime = start;
     document.querySelector('#video-direct').href = film.driveId
       ? 'https://drive.google.com/file/d/' + encodeURIComponent(film.driveId) + '/view'
@@ -211,6 +214,7 @@ function openScreening(film, playOnOpen = false, start = 0) {
   }
   dialog.scrollTop = 0;
   screeningTitle.focus({ preventScroll: true });
+  video.dataset.pendingPlay = local && playOnOpen ? '1' : '0';
   if (local && playOnOpen) video.play().catch(() => {});
 }
 
@@ -317,8 +321,21 @@ dialog.addEventListener('click', event => {
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeScreeningRoute();
   }
 });
+video.addEventListener('play', () => { video.dataset.pendingPlay = '1'; });
+video.addEventListener('playing', () => { video.dataset.pendingPlay = '0'; });
 video.addEventListener('error', () => {
-  if (activeScreening?.localVideo && video.getAttribute('src')) screeningError.hidden = false;
+  if (!activeScreening?.localVideo || !video.getAttribute('src') || !video.error) return;
+  if (video.dataset.retried !== '1' && [2, 4].includes(video.error.code)) {
+    video.dataset.retried = '1';
+    const seek = video.currentTime || Number(video.dataset.startAt) || 0;
+    const resume = !video.paused || video.dataset.pendingPlay === '1';
+    video.src = '/assets/' + activeScreening.localVideo + '?retry=1';
+    video.load();
+    if (seek) video.currentTime = seek;
+    if (resume) video.play().catch(() => {});
+    return;
+  }
+  screeningError.hidden = false;
 });
 window.addEventListener('hashchange', event => {
   syncScreeningRoute();

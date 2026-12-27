@@ -159,3 +159,5 @@ Tarayıcıda 320–1920 piksel arasında 37 genişlikte taşma ve yerleşim kont
 Drive’daki 25 dosyadan devam planları ve kopyalar birleştirilerek 13 film hazırlandı. YANKI kendi bağlantısında güncellendi. On iki yeni filmle katalog 187 kayda çıktı. Son Düello, Kralın Gül Bahçesi ve Kızıl Takip ana sayfada Kısa filmler bölümünde yer alıyor. Son eklenenler filtresi yeni 12 filmi gösteriyor.
 
 Ses ve görüntü süreleri kontrol edildi. Aynı sanat eleştirmeni filmleri zaman sıralı kareler ve ses üzerinden değerlendirdi. Tüm filmler 95 veya 96 aldı. 390 pikselde ana sayfa ve Son Düello oynatıcısı denendi.
+
+Oynatıcı açılınca medya bilgilerini yükler. Ağ veya kaynak hatasında bağlantıyı bir kez yenileyerek izleme konumunu korur.
