@@ -23,8 +23,8 @@
   <link rel="stylesheet" href="screening.css?v=frames-27b">
   <link rel="stylesheet" href="/studio-ui.css?v=studio-1222a">
   <script src="/studio-ui.js?v=dec26c" defer></script>
-  <link rel="stylesheet" href="cinema.css?v=perde-27f">
-  <script defer src="cinema.js?v=perde-27f"></script>
+  <link rel="stylesheet" href="cinema.css?v=sinema-27a">
+  <script defer src="cinema.js?v=sinema-27a"></script>
   <script defer src="mixer.js?v=frames-27b"></script>
 </head>
 <body class="home-page">
@@ -69,9 +69,14 @@
         </div>
       </div>
     </section>
-    <section class="recent wrap screening-selection" aria-labelledby="shorts-title">
-      <div class="recent-head"><h2 id="shorts-title">Kısa <em>filmler.</em></h2><a href="/icerikler/#son-eklenenler">Tüm filmler <span aria-hidden="true">↗</span></a></div>
-      <div class="perde-rail"></div>
+    <section id="sinematik-isler" class="recent wrap screening-selection" aria-labelledby="shorts-title">
+      <div class="recent-head">
+        <h2 id="shorts-title">Sinematik <em>İşler</em></h2>
+        <span class="film-total"></span>
+      </div>
+      <p class="film-note">Bir kılıcın çekildiği an, bir bakış, ansızın kesilen bir motor sesi. Bu filmlerde ritmi bazen tek bir sesle, bazen de sessizlikle kuruyorum.</p>
+      <div class="perde-rail" id="sinematik-filmler"></div>
+      <button class="more-films" type="button" aria-expanded="false" aria-controls="sinematik-filmler" hidden></button>
     </section>
     <section class="recent wrap" aria-labelledby="fresh-title">
       <div class="recent-head"><h2 id="fresh-title">Kısa <em>öyküler.</em></h2><a href="/icerikler/">Tüm işler <span aria-hidden="true">↗</span></a></div>

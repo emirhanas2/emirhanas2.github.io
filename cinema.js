@@ -230,12 +230,14 @@
   const films = window.PORTFOLIO_FILMS || [];
   const strip = document.querySelector('.new-films');
   const gallery = document.querySelector('.perde-rail');
-  const features = ['son-duello','gul','kizil'];
-  const picks = [...features, 'zelda','solvay','hgs','hitman','apollo','skyrim'];
-  for(const slug of picks) {
-    const wide=features.includes(slug);
-    const film=films.find(f=>f.id===(wide?'perde-'+slug:'film-'+slug+'-26'));
-    if(!film)continue;
+  const leads = ['perde-son-duello','perde-gul','perde-kizil'];
+  const cinematic = films.filter(f => f.category === 'sinematik' && f.landscape);
+  const ordered = [...leads.map(id => cinematic.find(f => f.id === id)).filter(Boolean),
+    ...cinematic.filter(f => !leads.includes(f.id))];
+  const shorts = ['zelda','solvay','hgs','hitman','apollo','skyrim']
+    .map(slug => films.find(f => f.id === 'film-'+slug+'-26')).filter(Boolean);
+  for (const film of [...ordered, ...shorts]) {
+    const wide = ordered.includes(film);
     const item=document.createElement('a');
     item.href='#izle/'+film.id;
     item.dataset.video=film.id;
@@ -254,6 +256,30 @@
     topic.textContent=wide?film.detail:film.series==='portal'?'Portal':film.label;
     item.append(art,title,topic);
     (wide?gallery:strip).append(item);
+  }
+  const toggle = document.querySelector('.more-films');
+  const count = gallery.children.length;
+  document.querySelector('.film-total').textContent = count + ' film';
+  const extra = Array.from(gallery.children).slice(3);
+  if (extra.length) {
+    toggle.hidden = false;
+    const showAll = expanded => {
+      for (const card of extra) card.hidden = !expanded;
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? 'Daha az göster ↑' : 'Tüm filmleri göster (' + count + ') ↓';
+    };
+    showAll(false);
+    toggle.addEventListener('click', () => {
+      const expand = toggle.getAttribute('aria-expanded') !== 'true';
+      showAll(expand);
+      if (expand) {
+        extra[0].focus({preventScroll:true});
+        extra[0].scrollIntoView({block:'center'});
+      } else {
+        toggle.focus({preventScroll:true});
+        toggle.scrollIntoView({block:'end'});
+      }
+    });
   }
   if(!gallery.children.length) gallery.closest('section').hidden=true;
   if(!strip.children.length) strip.closest('.recent').hidden=true;

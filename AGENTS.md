@@ -161,3 +161,13 @@ Drive’daki 25 dosyadan devam planları ve kopyalar birleştirilerek 13 film ha
 Ses ve görüntü süreleri kontrol edildi. Aynı sanat eleştirmeni filmleri zaman sıralı kareler ve ses üzerinden değerlendirdi. Tüm filmler 95 veya 96 aldı. 390 pikselde ana sayfa ve Son Düello oynatıcısı denendi.
 
 Oynatıcı açılınca medya bilgilerini yükler. Ağ veya kaynak hatasında bağlantıyı bir kez yenileyerek izleme konumunu korur.
+
+### 2026-12-27 — Ana sayfada Sinematik İşler
+
+**Amaç.** Daha önce “Kısa filmler” bölümünde üç kart vardı. Diğer filmlere ulaşmak için ziyaretçinin arşivde son eklenenlere gitmesi gerekiyordu. Artık [Sinematik İşler](https://emirhanas2.github.io/#sinematik-isler) ana sayfada, YANKI açılışının hemen altında. Bölüm son eklenme tarihinden bağımsız çalışıyor.
+
+- **index.html** — Başlık, kalıcı bölüm bağlantısı, film sayısı ve Emirhan’ın kurgu yaklaşımını anlatan kısa bir giriş eklendi. Arşive yönlendiren bağlantı yerine aynı sayfada açılan bir düğme yerleştirildi. Düğmenin kontrol ettiği alan ve açık/kapalı durumu ekran okuyuculara bildiriliyor. Önbellekteki eski kodun kullanılmaması için cinema.css ve cinema.js sürümleri sinema-27a oldu.
+- **cinema.js** — PORTFOLIO_FILMS içinden category değeri sinematik ve landscape değeri true olan kayıtlar seçiliyor. İlk üç sıra leads listesindeki Son Düello, Kralın Gül Bahçesi ve Kızıl Takip için ayrıldı. Kalan işler katalog sırasıyla geliyor. İlk üç film ikinci defa eklenmiyor. YANKI hem açılıştan hem seçkiden aynı kayıtla oynuyor. Düğme üçten fazla iş varsa görünüyor. Açılınca odak ilk yeni karta, kapanınca düğmeye gidiyor. Film sayısı ve oynatıcı sırası tüm seçkiyi kapsıyor. Altı dikey kısa öykü ayrı kaldı.
+- **cinema.css** — Masaüstünde üç sütun, küçük ekranlarda ilk kart tam genişlikte ve altında iki sütun kullanılıyor. Son sırada tek kalan kart geniş yerleşiyor. Film sayısı, giriş metni, açma düğmesi ve klavye odağı için stiller eklendi. Gizli kartlar kapalıyken yer kaplamıyor.
+- **Katalog ve medya** — 187 kayıt ve mevcut medya dosyaları korundu. Videolar yeniden yüklenmedi. Başlangıçta üç kart, açıldığında 13 kart var. Sonraki yatay sinematik filmler için standart katalog ekleme sürecini izleyin. data/catalog.json ile catalog.js eşleşmeli. Yeni kayda category olarak sinematik, landscape olarak true verildiğinde bölüm otomatik güncellenir. Vitrin sırasını değiştirmek için yalnızca cinema.js içindeki leads kimliklerini düzenleyin.
+- **Yerel kontrol** — 320, 390, 768 ve 1440 pikselde 3 → 13 → 3 kart geçişi ve yatay taşma kontrol edildi. Kar Üstünde İki Rakip açıldığında oynatıcı 4 / 13 gösterdi ve görüntü 1920 × 1080 oynadı. Altı kısa öykü yerinde kaldı.
