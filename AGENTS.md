@@ -153,3 +153,9 @@ Yerel videoların belirli bir anına `#izle/<id>?t=<saniye>` ile gidilebilir. An
 Ana sayfada 620 piksel ve altında menü ve YANKI'nın beş sahnesi ayrı düğmelerle açılıyor. İletişim, YANKI, Showreel ve Kurgu Masası doğrudan erişilebilir kaldı. Sahne şeridi kapanınca otomatik geçiş duruyor. Son seçim korunuyor.
 
 Tarayıcıda 320–1920 piksel arasında 37 genişlikte taşma ve yerleşim kontrol edildi. Klavyeyle gezinme, Escape ile odağın geri dönmesi, iletişim, Showreel, Kurgu Masası ve beş sahnenin başlangıç zamanları denendi. Hareket azaltma tercihi açık ve kapalıyken açılış incelendi. Aynı sanat eleştirmeni 10 ekran görüntüsünü ve kodu değerlendirerek bu sürüme 100/100 verdi.
+
+### 2026-12-27 — PERDE kısa film seçkisi
+
+Drive’daki 25 dosyadan devam planları ve kopyalar birleştirilerek 13 film hazırlandı. YANKI kendi bağlantısında güncellendi. On iki yeni filmle katalog 187 kayda çıktı. Son Düello, Kralın Gül Bahçesi ve Kızıl Takip ana sayfada Kısa filmler bölümünde yer alıyor. Son eklenenler filtresi yeni 12 filmi gösteriyor.
+
+Ses ve görüntü süreleri kontrol edildi. Aynı sanat eleştirmeni filmleri zaman sıralı kareler ve ses üzerinden değerlendirdi. Tüm filmler 95 veya 96 aldı. 390 pikselde ana sayfa ve Son Düello oynatıcısı denendi.

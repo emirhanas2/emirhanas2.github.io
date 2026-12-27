@@ -229,9 +229,12 @@
   });
   const films = window.PORTFOLIO_FILMS || [];
   const strip = document.querySelector('.new-films');
-  const picks = ['zelda','solvay','hgs','hitman','apollo','skyrim'];
+  const gallery = document.querySelector('.perde-rail');
+  const features = ['son-duello','gul','kizil'];
+  const picks = [...features, 'zelda','solvay','hgs','hitman','apollo','skyrim'];
   for(const slug of picks) {
-    const film=films.find(f=>f.id==='film-'+slug+'-26');
+    const wide=features.includes(slug);
+    const film=films.find(f=>f.id===(wide?'perde-'+slug:'film-'+slug+'-26'));
     if(!film)continue;
     const item=document.createElement('a');
     item.href='#izle/'+film.id;
@@ -248,9 +251,10 @@
     title.textContent=film.title;
     const topic=document.createElement('span');
     topic.className='topic';
-    topic.textContent=film.series==='portal'?'Portal':film.label;
+    topic.textContent=wide?film.detail:film.series==='portal'?'Portal':film.label;
     item.append(art,title,topic);
-    strip.append(item);
+    (wide?gallery:strip).append(item);
   }
+  if(!gallery.children.length) gallery.closest('section').hidden=true;
   if(!strip.children.length) strip.closest('.recent').hidden=true;
 })();

@@ -27,7 +27,7 @@ function syncQueue(film) {
   if (!dialog.open || !queue.includes(film)) {
     const selectors = document.querySelector('.library-page')
       ? ['.library-card:not([hidden]) .library-card-link']
-      : ['.concept-tile-watch', '.new-films a[data-video]', '.featured-cover'];
+      : ['.concept-tile-watch', '.perde-rail a[data-video]', '.new-films a[data-video]', '.featured-cover'];
     if (screeningOpener?.matches('.featured-cover, .reel-trigger') || (!screeningOpener && film.featured)) selectors.reverse();
     const groups = selectors.map(selector => Array.from(document.querySelectorAll(selector),
       link => screeningFilms.get(link.dataset.video)).filter(Boolean));
