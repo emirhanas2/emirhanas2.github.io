@@ -37,7 +37,7 @@ $('#form').onsubmit=async e=>{e.preventDefault();if(working)return;$('#form-erro
     if(!cover&&!row.poster)throw Error('Bir kapak görseli seç.');if(cover&&cover.size>12*1024*1024)throw Error('Kapak en fazla 12 MB olabilir.');
     if(source==='drive'){row.driveId=parseDrive($('#drive').value.trim());delete row.localVideo;delete row.duration;row.filename='Google Drive videosu';}
     if(source==='upload'){if(!video)throw Error('MP4 video seç.');if(video.size>90*1024*1024)throw Error('Video 90 MB sınırını aşıyor. Drive bağlantısı kullan.');row.localVideo=await upload(video,'video');delete row.driveId;delete row.duration;row.filename=video.name;}
-    if(cover){row.poster=await upload(cover,'cover');delete row.generatedCover;}
+    if(cover){row.poster=await upload(cover,'cover');delete row.generatedCover;delete row.thumbnail;}
     const rows=editing?state.rows.map(x=>x.id===row.id?row:x):[row,...state.rows];await saveRows(rows);$('#editor').close();message('Taslak kaydedildi. Siteye aktarmak için “Değişiklikleri yayınla” düğmesine bas.');
   }catch(e){$('#form-error').textContent=e.message}finally{working=false;$('#save').disabled=false;$('#close').disabled=false;$('#file-status').textContent='';render()}
 };

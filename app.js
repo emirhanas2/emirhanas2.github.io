@@ -18,12 +18,12 @@ function initialiseConceptShowcase() {
     { series: 'portal', name: 'Portal', filmId: 'portal-01', tint: '#659681' },
     { category: 'oyun', name: 'Oyun', filmId: 'gta', cover: 'concepts/gta.webp', tint: '#995cac' },
     { category: 'finans', name: 'Finans', filmId: '16d7xFfs8SBTR3pTMK05PBEs3UQ2WKUWj', cover: 'concepts/demirbank.webp', tint: '#928451' },
-    { category: 'produksiyon', name: 'Prodüksiyon', filmId: 'corba', tint: '#996341' },
+    { series: 'portal', detail: 'Fotoğraf hikâyesi', name: 'Fotoğraf', filmId: 'film-skyscraper-26', tint: '#64808f' },
     { category: 'futbol', name: 'Futbol', filmId: 'ridvan-dilmen', tint: '#4266b0' }
   ].map(entry => {
     const selectedFilm = films.find(film => film.id === entry.filmId && film.poster);
     const alternative = selectedFilm ? null : films.find(film => film.poster && (
-      entry.series ? film.series === entry.series : film.category === entry.category && !film.series
+      entry.series ? film.series === entry.series && (!entry.detail || film.detail === entry.detail) : film.category === entry.category && !film.series && !film.landscape
     ));
     const film = selectedFilm || alternative;
     return film ? { name: entry.name, tint: entry.tint, film, cover: selectedFilm && entry.cover ? entry.cover : film.poster } : null;
@@ -166,6 +166,11 @@ function initialiseConceptShowcase() {
     tile.append(button, link);
     choices.append(tile);
   });
+  const archive = document.createElement('a');
+  archive.className = 'last-tile';
+  archive.href = '/icerikler/';
+  archive.innerHTML = '<span>Arşive git ↗</span><strong>' + films.length + '</strong> video';
+  choices.append(archive);
   selectConcept(0);
   controls.hidden = entries.length < 2;
   choices.hidden = false;
@@ -308,11 +313,26 @@ function initialiseStudioReel() {
   }
   panel.querySelector('.dismiss').addEventListener('click', () => panel.close());
   panel.querySelector('.cut-links').addEventListener('click', event => {
-    if (!event.target.closest('a') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!event.target.closest('.cut-watch') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     reel.pause();
     panel.close();
   });
-  panel.addEventListener('close', () => reel.pause());
+  // Shared showreel links open on the poster. Sound starts with a user gesture.
+  function followReelLink() {
+    if (location.hash !== '#showreel') {
+      if (panel.open) panel.close();
+      return;
+    }
+    if (!panel.open) panel.showModal();
+    if (!reel.hasAttribute('src')) reel.src = reel.dataset.src;
+    updateChapter();
+  }
+  window.addEventListener('hashchange', followReelLink);
+  followReelLink();
+  panel.addEventListener('close', () => {
+    reel.pause();
+    if (location.hash === '#showreel') history.replaceState(null, '', location.pathname + location.search);
+  });
   document.addEventListener('visibilitychange', () => { if (document.hidden) reel.pause(); });
 }
 
@@ -341,34 +361,90 @@ redirectPreviousArchiveLink();
 function initialiseDesignGallery() {
   const works = Array.from(document.querySelectorAll('.print'));
   const viewer = document.querySelector('#work-view');
+  const strip = viewer.querySelector('.print-strip');
+  const large = viewer.querySelector('.full-print img');
+  const status = viewer.querySelector('.copy-feedback');
+  const fallback = viewer.querySelector('.copy-fallback');
+  const name = work => work.querySelector('h3').firstChild.textContent.trim();
+  const route = work => '#afis/' + work.dataset.slug;
   let selected = 0;
 
   function show(index) {
     selected = (index + works.length) % works.length;
     const work = works[selected];
-    viewer.querySelector('h2').textContent = work.querySelector('h3').firstChild.textContent.trim();
-    for (const link of viewer.querySelectorAll('a')) link.href = work.href;
-    const image = viewer.querySelector('img');
-    image.src = work.href;
-    image.alt = work.querySelector('img').alt;
+    viewer.querySelector('.work-index').textContent = 'AFİŞ  /  ' + String(selected + 1).padStart(2, '0') + ' — ' + String(works.length).padStart(2, '0');
+    viewer.querySelector('#work-type').textContent = work.querySelector('p').textContent;
+    viewer.querySelector('#work-name').textContent = name(work);
+    viewer.querySelector('#work-note').textContent = work.dataset.note;
+    viewer.querySelector('.full-print').href = viewer.querySelector('.full-size').href = work.href;
+    large.src = work.href;
+    large.alt = work.querySelector('img').alt;
+    status.textContent = '';
+    fallback.hidden = true;
+    Array.from(strip.children).forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
     if (!viewer.open) viewer.showModal();
+    viewer.scrollTop = 0;
   }
 
-  works.forEach((work, index) => work.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
+  function select(index) {
     show(index);
-  }));
+    history.replaceState(history.state, '', route(works[selected]));
+  }
+  function sync() {
+    const index = works.findIndex(work => route(work) === location.hash);
+    if (index >= 0) show(index);
+    else if (viewer.open) viewer.close();
+  }
+  works.forEach((work, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', name(work) + ' afişini göster');
+    const image = work.querySelector('img').cloneNode();
+    image.alt = '';
+    button.append(image);
+    button.addEventListener('click', () => select(i));
+    strip.append(button);
+    work.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState({ fromGallery: true }, '', route(work));
+      show(i);
+    });
+  });
+  viewer.querySelector('.copy-work').addEventListener('click', async () => {
+    const url = location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (location.href === url) status.textContent = 'Afiş bağlantısı kopyalandı.';
+    } catch {
+      if (location.href !== url) return;
+      fallback.value = url;
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.select();
+    }
+  });
   viewer.querySelector('.dismiss').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('close', () => {
+    if (!location.hash.startsWith('#afis/')) return;
+    if (history.state?.fromGallery) history.back();
+    else {
+      history.replaceState(null, '', '#tasarim');
+      works[selected].focus({ preventScroll: true });
+      document.getElementById('tasarim').scrollIntoView({ behavior: 'instant' });
+    }
+  });
   viewer.addEventListener('click', event => {
     const step = event.target.closest('button[data-direction]');
-    if (step) show(selected + Number(step.dataset.direction));
+    if (step) select(selected + Number(step.dataset.direction));
   });
   viewer.addEventListener('keydown', event => {
-    if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+    if (!['ArrowRight', 'ArrowLeft'].includes(event.key) || event.target === fallback) return;
     event.preventDefault();
-    show(selected + (event.key === 'ArrowRight' ? 1 : -1));
+    select(selected + (event.key === 'ArrowRight' ? 1 : -1));
   });
+  window.addEventListener('hashchange', sync);
+  sync();
 }
 initialiseDesignGallery();
 

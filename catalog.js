@@ -1704,7 +1704,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Opuscar kurgu",
     "poster": "covers/1JZEf_myFaUzFO698-oDYMOw7FQeVDODJ.png",
     "filename": "05_CSGO_Lotto_Opuscar_Final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1JZEf_myFaUzFO698-oDYMOw7FQeVDODJ.webp"
   },
   {
     "id": "1WqpBKLcvAoFDS0muzPyHbdI-nGAFVIVb",
@@ -1715,7 +1716,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Stickman anlatım",
     "poster": "covers/1tOqt2sWwJmMWIyU0nSbIjECRm2BFnTA3.png",
     "filename": "06_Crytek_Crysis_StickmanTalker_60fps.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1tOqt2sWwJmMWIyU0nSbIjECRm2BFnTA3.webp"
   },
   {
     "id": "1rOeHpFiQEvTahe4tIA3m3HQ2jJhB_zzG",
@@ -1726,7 +1728,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Stickman anlatım",
     "poster": "covers/1QCccYNmQH-s2gC6nUmIGQRsiqQMhn1AP.png",
     "filename": "07_GTA6_Florida_Joker_StickmanTalker_60fps.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1QCccYNmQH-s2gC6nUmIGQRsiqQMhn1AP.webp"
   },
   {
     "id": "1fZTLSzcUyhHHO7L4GD0wG2x9927sqL0L",
@@ -1737,7 +1740,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Stickman anlatım",
     "poster": "covers/1jgVeS9DvtAOJfe36iOLJ4BOPF8NeeQmE.png",
     "filename": "08_WarThunder_Pentagon_Leak_StickmanTalker_60fps.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1jgVeS9DvtAOJfe36iOLJ4BOPF8NeeQmE.webp"
   },
   {
     "id": "1FE_dA-qc9ThaGryZDBGnpLiacn1sHZLV",
@@ -1748,7 +1752,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1uBTLu42T3UQpiujAEqHdJtW_O8k1A7jb.png",
     "filename": "09_NoCom_2b2t_HyperFrames_30fps.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1uBTLu42T3UQpiujAEqHdJtW_O8k1A7jb.webp"
   },
   {
     "id": "1d0_myMU7tr-4dEuEjceXu1XVIFp0d-jl",
@@ -1759,7 +1764,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Remotion kurgu",
     "poster": "covers/1S-tPsN2oYVIA5Yhw0A6T_JeaUcmTrFdM.png",
     "filename": "10_GhostCar_Xbox_Remotion_60fps.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1S-tPsN2oYVIA5Yhw0A6T_JeaUcmTrFdM.webp"
   },
   {
     "id": "1FD9oQIzx7qwuwq80HY_vVQn0GNemZGls",
@@ -1770,7 +1776,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Remotion kurgu",
     "poster": "covers/1mvBFYegc_zlqw12cfkSke0Em6EMHWKQJ.png",
     "filename": "11_Koma_Dostluk_Remotion_60fps.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1mvBFYegc_zlqw12cfkSke0Em6EMHWKQJ.webp"
   },
   {
     "id": "1E4zOjESTKSnFSSHILu3SKnyPGfjgklVe",
@@ -1781,7 +1788,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Yumurta stili",
     "poster": "covers/1vnyCSBuHv-a-0JywnpdzGCAO94lCXqtx.png",
     "filename": "12_GTA_Cildiran_Polis_YumurtaStili.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1vnyCSBuHv-a-0JywnpdzGCAO94lCXqtx.webp"
   },
   {
     "id": "1ckBlyKjDfbf450nTFkn2PnSBZkkgDXLd",
@@ -1792,7 +1800,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Yumurta stili",
     "poster": "covers/1BivLUmUkYEF_sbHoJ2g4-3UrmQb0yOcI.png",
     "filename": "14_Hitman_Ucan_Canta_YumurtaStili.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1BivLUmUkYEF_sbHoJ2g4-3UrmQb0yOcI.webp"
   },
   {
     "id": "1_s508wXSvKT1rJO3SgSGgDBS9PsHmhOz",
@@ -1803,7 +1812,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Yumurta stili",
     "poster": "covers/18n6PrP1u9vUDKZvNjVBr4fAbEsNbzWGt.png",
     "filename": "15_DevilMayCry_YumurtaStili.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/18n6PrP1u9vUDKZvNjVBr4fAbEsNbzWGt.webp"
   },
   {
     "id": "1KcEd0tibr9qfCRme5hSTVZ5F2pGypXNF",
@@ -1814,7 +1824,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Yumurta stili",
     "poster": "covers/1DY2PiuEv_hS1MKCsjrpqdpjvDFtTlbGk.png",
     "filename": "16_Fallout3_Tren_YumurtaStili_youtube.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1DY2PiuEv_hS1MKCsjrpqdpjvDFtTlbGk.webp"
   },
   {
     "id": "1Z3RCWHBG-nVF8G40qQ4saGO8lqKcrsnP",
@@ -1825,7 +1836,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Yumurta stili",
     "poster": "covers/1oNuFdNxa4Blei4RViO0g_IRK1bNN9ARS.png",
     "filename": "17_GTA6_Simulasyon_YumurtaStili_youtube.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1oNuFdNxa4Blei4RViO0g_IRK1bNN9ARS.webp"
   },
   {
     "id": "1d8Mw5CYMyn8XEqfT3KHnfPW3HbRfwsIV",
@@ -1836,7 +1848,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Yumurta stili",
     "poster": "covers/1oTjr40_2oILwOZaG70xp-1nuSCSOatft.png",
     "filename": "18_SF2_Combo_YumurtaStili_youtube.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1oTjr40_2oILwOZaG70xp-1nuSCSOatft.webp"
   },
   {
     "id": "1V5hB-8-6_9oqfNJxPsNKSnh2KvGy_LMT",
@@ -1847,7 +1860,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "YouTube sürümü",
     "poster": "covers/10l8-FM7-zJ_JYDEbBIinSSbCCZM0jxYv.png",
     "filename": "19_Skyrim_Dev_Uzay_Programi_youtube.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/10l8-FM7-zJ_JYDEbBIinSSbCCZM0jxYv.webp"
   },
   {
     "id": "1qWT4sRu1Nwfz9Ilx0SeKgARH6tgKziHz",
@@ -1858,7 +1872,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "YouTube sürümü",
     "poster": "covers/12faGmTKHxmJh9TPhpOwF_b3xhXZEsKQl.png",
     "filename": "20_Mortal_Kombat_Ermac_youtube.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/12faGmTKHxmJh9TPhpOwF_b3xhXZEsKQl.webp"
   },
   {
     "id": "1CPKIUIfC-ar7NWeVxww1YKbzA8E06buh",
@@ -1869,7 +1884,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "YouTube sürümü",
     "poster": "covers/18US0GohnqsJOV3KJ1zfg0RrIJs0FaMja.jpg",
     "filename": "adriano_youtube.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/18US0GohnqsJOV3KJ1zfg0RrIJs0FaMja.webp"
   },
   {
     "id": "1hn4v6YeYgqmgNrWHFVBM2nDS4hlY3F5_",
@@ -1880,7 +1896,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/137AoniP5ut4tIRWVeL7gxxwDfUYDqxQq.jpg",
     "filename": "alex_de_souza_kayit_disi.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/137AoniP5ut4tIRWVeL7gxxwDfUYDqxQq.webp"
   },
   {
     "id": "1jA3zbvEic2bjfrd42mKGyfA9mhzb2hKS",
@@ -1891,7 +1908,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/19rRbm0BAgXIcLfHjtci79TnGJeeCB2F-.jpg",
     "filename": "andres_escobar_kayit_disi.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/19rRbm0BAgXIcLfHjtci79TnGJeeCB2F-.webp"
   },
   {
     "id": "1-X9SW3VhHdQKIMihtlIlkPPCE03-LNsk",
@@ -1902,7 +1920,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1BpHNp4H9iCqeEx-Ej5dSuSJJb1ari30I.jpg",
     "filename": "arda_guler_kayit_disi.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1BpHNp4H9iCqeEx-Ej5dSuSJJb1ari30I.webp"
   },
   {
     "id": "1v5kDzRGbTXqSLO2Qo5lnDnF92cs4GWyu",
@@ -1913,7 +1932,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "YouTube sürümü",
     "poster": "covers/1ix4NkSmfTA10aXLSUcc5ISl268T9-mbn.png",
     "filename": "Ayna0300_youtube.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1ix4NkSmfTA10aXLSUcc5ISl268T9-mbn.webp"
   },
   {
     "id": "1KY_RanbqadPFax1ztyQ6Q3Vem4OZWvNF",
@@ -1924,7 +1944,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1qmMC_oFAC3B3XpRSY6o-WzlnDC9_vpVD.jpg",
     "filename": "banker_bako_finans_hikayesi_final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1qmMC_oFAC3B3XpRSY6o-WzlnDC9_vpVD.webp"
   },
   {
     "id": "1pNmnDXPLKhP8LllFenCyL8VGH5r_mrlt",
@@ -1947,7 +1968,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "YouTube sürümü",
     "poster": "covers/1MVdppvCv8yEMn_6fpMwBxjlaeVWUkpWE.png",
     "filename": "BebekTelsizi_youtube.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1MVdppvCv8yEMn_6fpMwBxjlaeVWUkpWE.webp"
   },
   {
     "id": "1u0_ncDxJkLSrWwaLJ3FTGCtsnyrymhdk",
@@ -1958,7 +1980,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1h5FJeYmx2zDgqZ3EBlsHjngz8jP5aUMc.jpg",
     "filename": "cem_uzan_finans_hikayesi_final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1h5FJeYmx2zDgqZ3EBlsHjngz8jP5aUMc.webp"
   },
   {
     "id": "1dVW9MaGzt_qgoKTWYyRqNckJL9LMCtOm",
@@ -1969,7 +1992,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/13w4K-1WG1jNLPO4g2lcI4HOnve_0sOUm.jpg",
     "filename": "cevat_prekazi_kayit_disi.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/13w4K-1WG1jNLPO4g2lcI4HOnve_0sOUm.webp"
   },
   {
     "id": "1gcsCJmpS2E-Sv5U5chDE0Xn4RhIfH_ov",
@@ -1980,7 +2004,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1Gd6oAo5tUGyertd0uBRV4vtXR8pQ2afm.jpg",
     "filename": "christian_atsu_kayit_disi.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1Gd6oAo5tUGyertd0uBRV4vtXR8pQ2afm.webp"
   },
   {
     "id": "10YbzEZK3YIEEUsu9xMf9GjWtIAX07yQF",
@@ -1991,7 +2016,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1syAYd-Vo3RnZO8g_ldnnVPRozCjG9aNT.jpg",
     "filename": "ciftlik_bank_finans_hikayesi_final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1syAYd-Vo3RnZO8g_ldnnVPRozCjG9aNT.webp"
   },
   {
     "id": "16d7xFfs8SBTR3pTMK05PBEs3UQ2WKUWj",
@@ -2004,7 +2030,8 @@ window.PORTFOLIO_FILMS = [
     "filename": "demirbank_remotion_final.mp4",
     "folder": "videolar",
     "localVideo": "spotlight/demir.mp4",
-    "duration": 57
+    "duration": 57,
+    "thumbnail": "small/1OtNnXPEwU0J2hO5VWAAX3xH9ZsYYrieX.webp"
   },
   {
     "id": "1tJA-D1Gh_DUF1kMwxmhzh9CybavvrDYB",
@@ -2015,7 +2042,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/16r54moRa3YMj24fLKgyAnzPCYDlF5H1k.jpg",
     "filename": "dilan_polat_finans_hikayesi_final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/16r54moRa3YMj24fLKgyAnzPCYDlF5H1k.webp"
   },
   {
     "id": "1nbiRangzebdkd4IlNgQFfzgjhQEGaC3t",
@@ -2026,7 +2054,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "YouTube sürümü",
     "poster": "covers/1zCbZimjFk71ET_p5eMgvWbv5c8EvOSEj.jpg",
     "filename": "drogba_youtube.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1zCbZimjFk71ET_p5eMgvWbv5c8EvOSEj.webp"
   },
   {
     "id": "1nO7_g-hGtkkjoy9nj5Jk0hX9LJVp-xHg",
@@ -2037,7 +2066,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Remotion kurgu",
     "poster": "covers/152fOV_3nfkJd75On77svWiZNDv3WfzCB.jpg",
     "filename": "egebank_remotion_final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/152fOV_3nfkJd75On77svWiZNDv3WfzCB.webp"
   },
   {
     "id": "1lPWFJEMpiDtdKhhuP13gqujoNLdUJrGG",
@@ -2049,7 +2079,8 @@ window.PORTFOLIO_FILMS = [
     "poster": "covers/1fq4biwyLzzaXxTS32YPpQ4S4t-kOtVb5.png",
     "filename": "ep_01_short.mp4",
     "folder": "videolar",
-    "series": "gece-vardiyasi"
+    "series": "gece-vardiyasi",
+    "thumbnail": "small/1fq4biwyLzzaXxTS32YPpQ4S4t-kOtVb5.webp"
   },
   {
     "id": "1H5Zz9tKFXNhM20BtwbYJopToK5bVb0eh",
@@ -2061,7 +2092,8 @@ window.PORTFOLIO_FILMS = [
     "poster": "covers/1dow5FAVfFIUUDQDt_IdJlEqHlV_lPqX9.png",
     "filename": "ep_02_short.mp4",
     "folder": "videolar",
-    "series": "gece-vardiyasi"
+    "series": "gece-vardiyasi",
+    "thumbnail": "small/1dow5FAVfFIUUDQDt_IdJlEqHlV_lPqX9.webp"
   },
   {
     "id": "1GAoW1_alv2UfRJLLmH6fpbHAeMnjBv1c",
@@ -2073,7 +2105,8 @@ window.PORTFOLIO_FILMS = [
     "poster": "covers/18uHBVRialBV3YnypjOURvIrck_LbdKeK.png",
     "filename": "ep_03_short.mp4",
     "folder": "videolar",
-    "series": "gece-vardiyasi"
+    "series": "gece-vardiyasi",
+    "thumbnail": "small/18uHBVRialBV3YnypjOURvIrck_LbdKeK.webp"
   },
   {
     "id": "1t4GX4ztEeQ67HRkxEoNeD6guG0zo3zVX",
@@ -2085,7 +2118,8 @@ window.PORTFOLIO_FILMS = [
     "poster": "covers/1ig1eUu-tq6AmvqBmNeZqRl9xwZeG7N1N.png",
     "filename": "ep_04_short.mp4",
     "folder": "videolar",
-    "series": "gece-vardiyasi"
+    "series": "gece-vardiyasi",
+    "thumbnail": "small/1ig1eUu-tq6AmvqBmNeZqRl9xwZeG7N1N.webp"
   },
   {
     "id": "1SLOouhwVSA437mqww0l7dFYPyKDBhVSl",
@@ -2096,7 +2130,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Remotion kurgu",
     "poster": "covers/1SELbJnmI9SSaeN_Y4kkcLzMNJoN2Wxwe.jpg",
     "filename": "etibank_dinc_bilgin_remotion_final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1SELbJnmI9SSaeN_Y4kkcLzMNJoN2Wxwe.webp"
   },
   {
     "id": "1hUmZ-HrHnIPVgE0OJbiA1sjYXy3Hm6RY",
@@ -2107,7 +2142,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "YouTube sürümü",
     "poster": "covers/1OxXBJ1pAS3vwNNujJUIHZ6XCK8UD6I1f.png",
     "filename": "Galeri0342_youtube.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1OxXBJ1pAS3vwNNujJUIHZ6XCK8UD6I1f.webp"
   },
   {
     "id": "10mln3As8omxolRLA-kbCxKe-ycCUh0uy",
@@ -2118,7 +2154,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/17OxPh3iDVSOCtdoFUQYHHEZY4yzOcDcs.jpg",
     "filename": "gheorghe_hagi_kayit_disi.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/17OxPh3iDVSOCtdoFUQYHHEZY4yzOcDcs.webp"
   },
   {
     "id": "1_AAHpj7iuNxbnGLJX1yUlpEMIg9GKqoT",
@@ -2129,7 +2166,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1hOK3QqAnqkWIEG559wVq0azIhESIJamU.jpg",
     "filename": "hami_mandirali_kayit_disi.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1hOK3QqAnqkWIEG559wVq0azIhESIJamU.webp"
   },
   {
     "id": "1yZjiha5J-yyM2EjAQjC84KJrpjgakKHZ",
@@ -2140,7 +2178,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Remotion kurgu",
     "poster": "covers/1w2roMCiDlh6FU-2D_GZ_sgeKzDNExmFu.jpg",
     "filename": "ihlas_finans_remotion_final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1w2roMCiDlh6FU-2D_GZ_sgeKzDNExmFu.webp"
   },
   {
     "id": "1v5PAjONoCsIx93a1Krq39JDT440aynGg",
@@ -2151,7 +2190,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1sh7VGMj0sKzkGE91-WIAaFyG_Mqyfn5p.jpg",
     "filename": "imar_bankasi_finans_hikayesi_final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1sh7VGMj0sKzkGE91-WIAaFyG_Mqyfn5p.webp"
   },
   {
     "id": "1nqLnMr1Mpqaq0SzVM2lckRII_kRPiriX",
@@ -2162,7 +2202,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1QqyCE3iTwjHUlhLW1wkxVP4O7JMXyn67.jpg",
     "filename": "jet_fadil_finans_hikayesi_final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1QqyCE3iTwjHUlhLW1wkxVP4O7JMXyn67.webp"
   },
   {
     "id": "1OAECw_TEINvkjmWyp-5144FsrN8OoHDM",
@@ -2173,7 +2214,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "YouTube sürümü",
     "poster": "covers/17Z2taCpxRt6GhwhGNDSrzIE5thB_x7DA.png",
     "filename": "KapiZili0317_youtube.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/17Z2taCpxRt6GhwhGNDSrzIE5thB_x7DA.webp"
   },
   {
     "id": "1zHUzWTQ5ChR1Ckw4SPZKG58qWt4ZJmn5",
@@ -2184,7 +2226,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/14WcEESGMrXiU06vPTPY_fcr8_N9J0vEQ.jpg",
     "filename": "kombassan_holding_finans_hikayesi_final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/14WcEESGMrXiU06vPTPY_fcr8_N9J0vEQ.webp"
   },
   {
     "id": "1yZWtEioZ37Rx-FcB-6rX-QJ4iBUWzby-",
@@ -2195,7 +2238,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "YouTube sürümü",
     "poster": "covers/18g2AjSSfpesKi7GbwYANJ3GLe4j0GzIJ.jpg",
     "filename": "lefter_youtube.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/18g2AjSSfpesKi7GbwYANJ3GLe4j0GzIJ.webp"
   },
   {
     "id": "1UM1APFUTczTmGB92ZHKv46LXEFO1_grn",
@@ -2206,7 +2250,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1yTxvH2BkrD8tIYWFIRGI4eZnT7Ko-a5G.jpg",
     "filename": "metin_oktay_kayit_disi.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1yTxvH2BkrD8tIYWFIRGI4eZnT7Ko-a5G.webp"
   },
   {
     "id": "1bG-E6Sjyzfen-jW_K6dsdaX1MXnvKdbr",
@@ -2217,7 +2262,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "YouTube sürümü",
     "poster": "covers/1lYRpLC0gKDCQX3CiFvSg0Rs1bU5jcAqJ.jpg",
     "filename": "muslera_youtube.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1lYRpLC0gKDCQX3CiFvSg0Rs1bU5jcAqJ.webp"
   },
   {
     "id": "1ljy5U5cVl6qiUKqvwDzAZKt039up2KfQ",
@@ -2228,7 +2274,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1ohY_lLdA-2uyYCNuqwu6UdZDyPg4oiT6.jpg",
     "filename": "ricardo_quaresma_kayit_disi.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1ohY_lLdA-2uyYCNuqwu6UdZDyPg4oiT6.webp"
   },
   {
     "id": "18QAnGZGkJAu0ROzhOaYNGz4FEycpge_b",
@@ -2239,7 +2286,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1P_OaDjFxE1c8U7J4JjrlA53kMtOxujuP.jpg",
     "filename": "robert_enke_kayit_disi.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1P_OaDjFxE1c8U7J4JjrlA53kMtOxujuP.webp"
   },
   {
     "id": "1dNKbrrMmMbrqaf7nEgciMFsz3wHJ0yqX",
@@ -2250,7 +2298,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1eYBow4GTSI-spAQcRlja-IF9q0eWIdsz.jpg",
     "filename": "samsunspor_1989_kayit_disi.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1eYBow4GTSI-spAQcRlja-IF9q0eWIdsz.webp"
   },
   {
     "id": "1hSr1gJpXxHGalYvGUM_vA7TtSIt2fMuc",
@@ -2261,7 +2310,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1t0wTFy8lEpxYFViI6cXsIuU1curvcA-F.jpg",
     "filename": "secil_erzan_finans_hikayesi_final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1t0wTFy8lEpxYFViI6cXsIuU1curvcA-F.webp"
   },
   {
     "id": "12qYGRYEINTXcfgHzlns16XguPWFtrJCB",
@@ -2272,7 +2322,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1W9VuHN-xi-E440k_t9HmNpf8ceq41kk0.jpg",
     "filename": "selcuk_parsadan_finans_hikayesi_final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1W9VuHN-xi-E440k_t9HmNpf8ceq41kk0.webp"
   },
   {
     "id": "1SkME8GSj16wCtOXhRZe_8X2GNyBTEpjI",
@@ -2283,7 +2334,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1W-zOtDzYqqa-yxOFJg_kbmSjiq0yCi8K.jpg",
     "filename": "sergen_yalcin_kayit_disi.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1W-zOtDzYqqa-yxOFJg_kbmSjiq0yCi8K.webp"
   },
   {
     "id": "17GDfdAjiiT9dcMl_B-LjxrK7m-UKuxsp",
@@ -2294,7 +2346,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1LV8MCmw2S40iZOIzdLGd6CWy1kw7I1O-.jpg",
     "filename": "suleyman_seba_kayit_disi.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1LV8MCmw2S40iZOIzdLGd6CWy1kw7I1O-.webp"
   },
   {
     "id": "1orATdVCtSwCS5AkTwb81yUOPNs5SqaCH",
@@ -2305,7 +2358,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1BHwIBmBGeYxrRIp_RxnMdakFxYPqTq1e.jpg",
     "filename": "sulun_osman_finans_hikayesi_final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1BHwIBmBGeYxrRIp_RxnMdakFxYPqTq1e.webp"
   },
   {
     "id": "1DiRDNS_7lPP_GIPSdolgXaEaxhK6Bbdn",
@@ -2316,7 +2370,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1qr4AFKMV9Yg4exuylexYHONvou4qH5EP.jpg",
     "filename": "terim_kayit_disi.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1qr4AFKMV9Yg4exuylexYHONvou4qH5EP.webp"
   },
   {
     "id": "1nKXUqiB2ZYKR59nGme_GK7n17mvlljel",
@@ -2327,7 +2382,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1jX5ZML98DrfvuJUP0AeEHELEBVtHoYA5.jpg",
     "filename": "thodex_finans_hikayesi_final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1jX5ZML98DrfvuJUP0AeEHELEBVtHoYA5.webp"
   },
   {
     "id": "1713F3zlYXEYlMF70yXUQbmBaBrEbIl_B",
@@ -2338,7 +2394,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1WQGJPQ-WaP_6wedUum71tl6Bq87x43LM.jpg",
     "filename": "titan_finans_hikayesi_final.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1WQGJPQ-WaP_6wedUum71tl6Bq87x43LM.webp"
   },
   {
     "id": "1dlQlUc01dVmhNe46qIuWOW5zbvXTrPL2",
@@ -2349,7 +2406,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1xfuMhW1CrL-_o6-Ix1gQzUDvBQCstTqd.jpg",
     "filename": "turkiye_belcika_taktik.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1xfuMhW1CrL-_o6-Ix1gQzUDvBQCstTqd.webp"
   },
   {
     "id": "1AIdjP1WppfN23CaRB4WUfTv4UTux3tOj",
@@ -2360,7 +2418,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1SMcQBJbE-UNSnlPRVfNQwod0RUjCT5hA.jpg",
     "filename": "turkiye_fransa_taktik.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1SMcQBJbE-UNSnlPRVfNQwod0RUjCT5hA.webp"
   },
   {
     "id": "1X3IUF30V6XkbZA9lQmMNOsZpdbTrG_cy",
@@ -2371,7 +2430,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1YrWlTfY7ACCjpixf7e43GKVKsjdRpTOX.png",
     "filename": "vaka_gece_benzinligi_short.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1YrWlTfY7ACCjpixf7e43GKVKsjdRpTOX.webp"
   },
   {
     "id": "1SDu0qaeOG7DoYMbkqJ9R0iQ_vSIHuW6z",
@@ -2384,7 +2444,8 @@ window.PORTFOLIO_FILMS = [
     "filename": "vaka_gece_metrosu_short.mp4",
     "folder": "videolar",
     "localVideo": "spotlight/metro.mp4",
-    "duration": 42
+    "duration": 42,
+    "thumbnail": "small/1XMXX2vcXf8nCMPvJmAPFOVfa7Kb3cumT.webp"
   },
   {
     "id": "1l4O4KNEpPFmy6yK9Ynt7-3AyGQQDYrJ3",
@@ -2395,7 +2456,8 @@ window.PORTFOLIO_FILMS = [
     "detail": "Video kurgu",
     "poster": "covers/1m9BjIAzfAHHIDvnfAtj3qisGP8I3tcch.png",
     "filename": "vaka_kat13_short.mp4",
-    "folder": "videolar"
+    "folder": "videolar",
+    "thumbnail": "small/1m9BjIAzfAHHIDvnfAtj3qisGP8I3tcch.webp"
   },
   {
     "id": "1VbPT54GBd3JlIE2aRFfo9csBWeZFD2FX",

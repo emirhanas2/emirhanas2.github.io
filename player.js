@@ -128,7 +128,7 @@ function renderScreeningRecommendations(film) {
     cover.className = 'screening-related-cover';
     if (candidate.poster) {
       const image = document.createElement('img');
-      image.src = `/assets/${candidate.poster}`;
+      image.src = `/assets/${candidate.thumbnail || candidate.poster}`;
       image.alt = '';
       image.loading = 'lazy';
       cover.append(image);
@@ -279,6 +279,7 @@ document.addEventListener('click', event => {
     history.replaceState(history.state, '', screeningUrl(film,start));
   } else {
     screeningOpener = trigger.matches('.cut-watch') ? document.activeElement : trigger;
+    if (location.hash === '#showreel') history.replaceState(null, '', location.pathname + location.search);
     history.pushState({ ...history.state, screeningFromPage: true }, '', screeningUrl(film,start));
   }
   openScreening(film, true, start);

@@ -1,13 +1,14 @@
 (() => {
   const films = window.PORTFOLIO_FILMS || [];
   const topicDefinitions = [
+    ['sinema', 'Sinematik filmler'],
     ['produksiyon', 'Film ve prodüksiyon'],
     ['olcek', 'Ölçek'],
     ['portal-bolumleri', 'Portal'],
     ['oyun', 'Oyun hikâyeleri'],
     ['futbol', 'Kayıt Dışı Futbol'],
     ['finans', 'Finans hikâyeleri'],
-    ['sinematik', 'Sinematik hikâyeler'],
+    ['sinematik', 'Dikey hikâyeler'],
     ['arsiv', 'Denemeler ve referanslar']
   ];
   const topics = new Map(topicDefinitions.map(([id, label]) => [id, { id, label, cards: [] }]));
@@ -45,7 +46,7 @@
     poster.className = 'library-poster';
     if (film.poster) {
       const image = document.createElement('img');
-      image.src = `/assets/${film.poster}`;
+      image.src = `/assets/${film.thumbnail || film.poster}`;
       image.alt = '';
       image.loading = 'lazy';
       image.decoding = 'async';
@@ -85,12 +86,13 @@
     if (date > latestDate) latestDate = date;
     return {
       film, tile, date, catalogIndex,
-      searchText: normalise([film.title, film.label, film.detail, film.description, film.filename, topicLabel].join(' '))
+      searchText: normalise([film.title, film.label, film.detail, film.description, topicLabel].join(' '))
     };
   }
 
   films.forEach((film, index) => {
-    const id = film.series === 'portal' ? 'portal-bolumleri' : film.category;
+    const id = film.series === 'portal' ? 'portal-bolumleri'
+      : film.category === 'sinematik' && film.landscape ? 'sinema' : film.category;
     if (!topics.has(id)) topics.set(id, { id, label: film.label, cards: [] });
     const topic = topics.get(id);
     topic.cards.push(createCard(film, topic.label, index));
@@ -191,6 +193,9 @@
     summary.textContent = `${scope ? scope + ' · ' : ''}${formatter.format(count)} ${query ? 'sonuç' : 'video'}`;
     clearSearch.hidden = !query;
     empty.hidden = count > 0;
+    if (!count) empty.textContent = scope && totalMatches > 0
+      ? 'Bu bölümde sonuç yok. Diğer konulardaki ' + totalMatches + ' eşleşmeyi görmek için Tümü’nü seç.'
+      : 'Bu aramayla eşleşen video yok. Başka bir kelime deneyebilirsin.';
     discover.hidden = count < 2;
   }
 

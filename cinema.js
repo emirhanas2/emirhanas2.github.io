@@ -5,6 +5,7 @@
   const jump = stage.querySelector('.jump');
   const cycle = stage.querySelector('.cycle');
   const desk = stage.querySelector('.film-desk');
+  const smallMenu = matchMedia('(max-width:980px)');
   const compact = matchMedia('(max-width:620px)');
   const scenesToggle = stage.querySelector('.scene-toggle');
   const tools = desk.querySelector('.frame-tools');
@@ -130,7 +131,7 @@
   cycle.hidden=false;
   display(0,stills[0]);
   function showMenu(open) {
-    menu.hidden = compact.matches && !open;
+    menu.hidden = smallMenu.matches && !open;
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.querySelector('path').setAttribute('d',open ? 'M4 4l16 16M4 20 20 4' : 'M1 8h22M1 16h22');
   }
@@ -147,27 +148,26 @@
     // Match keyboard order to the visual order, including after rotation.
     const small = compact.matches;
     const current = document.activeElement;
-    menuToggle.hidden = scenesToggle.hidden = !small;
-    if (small) {
-      menuToggle.before(contact);
-      desk.append(jump);
-    } else {
-      menu.after(contact);
-      tools.append(jump);
-    }
+    menuToggle.hidden = !smallMenu.matches;
+    scenesToggle.hidden = !small;
+    if (smallMenu.matches) menuToggle.before(contact);
+    else menu.after(contact);
+    if (small) desk.append(jump);
+    else tools.append(jump);
     showMenu(false);
     showScenes(false);
-    if (small && menu.contains(current)) menuToggle.focus({preventScroll:true});
+    if (smallMenu.matches && menu.contains(current)) menuToggle.focus({preventScroll:true});
     else if (small && desk.contains(current)) scenesToggle.focus({preventScroll:true});
     else if (current === jump || current === contact) current.focus({preventScroll:true});
   }
   layout();
   pause(!playing);
   compact.addEventListener('change',layout);
+  smallMenu.addEventListener('change',layout);
   menuToggle.addEventListener('click',()=>showMenu(menu.hidden));
   menu.addEventListener('click',e=>{ if (e.target.closest('a')) showMenu(false); });
   function dismissMenu(e) {
-    if (compact.matches && !menu.hidden && !menu.contains(e.target) && !menuToggle.contains(e.target)) showMenu(false);
+    if (smallMenu.matches && !menu.hidden && !menu.contains(e.target) && !menuToggle.contains(e.target)) showMenu(false);
   }
   document.addEventListener('pointerdown',dismissMenu);
   document.addEventListener('focusin',dismissMenu);
@@ -176,11 +176,11 @@
     if (!desk.hidden) desk.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
   });
   document.addEventListener('keydown',e=>{
-    if (e.key !== 'Escape' || !compact.matches || document.querySelector('dialog[open]')) return;
+    if (e.key !== 'Escape' || !smallMenu.matches || document.querySelector('dialog[open]')) return;
     if (!menu.hidden) {
       showMenu(false);
       menuToggle.focus();
-    } else if (!desk.hidden && stage.contains(document.activeElement)) {
+    } else if (compact.matches && !desk.hidden && stage.contains(document.activeElement)) {
       showScenes(false);
       scenesToggle.focus();
     }
@@ -247,7 +247,8 @@
     im.loading='lazy';im.alt='';im.src='/assets/'+film.poster;
     const marker=document.createElement('small');
     const s=Math.floor(film.duration);
-    marker.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+    if (Number.isFinite(s) && s > 0) marker.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+    else marker.hidden = true;
     art.append(im,marker);
     const title=document.createElement('strong');
     title.textContent=film.title;
@@ -266,7 +267,7 @@
     const showAll = expanded => {
       for (const card of extra) card.hidden = !expanded;
       toggle.setAttribute('aria-expanded', String(expanded));
-      toggle.textContent = expanded ? 'Daha az göster ↑' : 'Tüm filmleri göster (' + count + ') ↓';
+      toggle.textContent = expanded ? 'Daha az göster ↑' : extra.length + ' film daha göster ↓';
     };
     showAll(false);
     toggle.addEventListener('click', () => {
@@ -282,5 +283,14 @@
     });
   }
   if(!gallery.children.length) gallery.closest('section').hidden=true;
-  if(!strip.children.length) strip.closest('.recent').hidden=true;
+  const selection = strip.closest('details');
+  selection.hidden = !shorts.length;
+  if (shorts.length !== 6) selection.querySelector('summary span:nth-child(2)').textContent = shorts.length + ' kısa öykü daha';
+  for (const film of shorts.slice(0,3)) {
+    const poster = new Image();
+    poster.loading = 'lazy';
+    poster.alt = '';
+    poster.src = '/assets/' + film.poster;
+    selection.querySelector('.stack').append(poster);
+  }
 })();

@@ -1,24 +1,31 @@
 (() => {
   const email = 'emirhaneracar@gmail.com';
   const formURL = 'https://docs.google.com/forms/d/e/1FAIpQLScRuWKkJjIl4CpLeKk3mnFr7ZT8_Qy6hPD3phjR6u_XroDhhw/viewform';
-  const quick = document.querySelector('.quick-contact');
-  const topLink = document.querySelector('.header [data-contact]');
-  const footerLink = document.querySelector('footer [data-contact]');
-  if ('IntersectionObserver' in window) {
-    const visibleContacts = new Set();
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) visibleContacts.add(entry.target);
-        else visibleContacts.delete(entry.target);
-      }
-      quick.hidden = visibleContacts.size > 0;
+  const masthead = document.querySelector('.masthead');
+  const anchors = [...masthead.querySelectorAll('nav a[href^="#"]')];
+  const sections = anchors.map(a => document.getElementById(a.hash.slice(1)));
+  let pending = false;
+  let marked;
+  function updateHeader() {
+    pending = false;
+    masthead.classList.toggle('scrolled', window.scrollY > 32);
+    const at = Math.min(window.innerHeight * .33, 260);
+    let current = -1;
+    sections.forEach((section, i) => { if (section?.getBoundingClientRect().top <= at && !section.hidden) current = i; });
+    if (current === marked) return;
+    marked = current;
+    anchors.forEach((link, index) => {
+      if (current === index) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
     });
-    observer.observe(topLink);
-    // Keep the floating mail shortcut clear of interactive galleries and the sound mixer.
-    document.querySelectorAll('.premiere, .recent, .concept-home, .mix, .featured, .design-work')
-      .forEach(section => observer.observe(section));
-    if (footerLink) observer.observe(footerLink);
-  } else quick.hidden = false;
+  }
+  function requestHeader() {
+    if (!pending) requestAnimationFrame(updateHeader);
+    pending = true;
+  }
+  window.addEventListener('scroll', requestHeader, { passive: true });
+  window.addEventListener('resize', requestHeader);
+  updateHeader();
   const modal = document.createElement('dialog');
   modal.id = 'iletisim';
   modal.setAttribute('aria-labelledby', 'contact-heading');
@@ -30,6 +37,7 @@
     <div class="letter">
       <div class="recipient"><a href="mailto:${email}">${email}</a><button type="button" id="copy-address">Kopyala</button></div>
       <span id="copy-status" role="status"></span>
+      <p class="project-context" hidden></p>
       <div class="contact-methods">
         <button class="send-direct" type="button" aria-controls="direct-panel">Siteden mesaj gönder <span aria-hidden="true">→</span></button>
         <button class="send-mail" type="button" aria-controls="mail-panel">E-postayla yaz <span aria-hidden="true">↗</span></button>
@@ -47,7 +55,6 @@
         <input id="letter-subject" maxlength="100" placeholder="Örn. Yeni bir reklam filmi">
         <label for="letter-body">Mesajın</label>
         <textarea rows="4" id="letter-body" maxlength="800" placeholder="Aklındaki projeyi anlat…"></textarea>
-        <p class="film-note" hidden></p>
         <p>Taslağı açıp e-posta uygulamanda Gönder’e bas.</p>
         <div class="mail-options">
           <a class="primary" id="mail-draft" href="mailto:${email}">E-postada aç <span aria-hidden="true">↗</span></a>
@@ -56,19 +63,24 @@
       </section>
     </div>`;
   const channels = document.querySelector('footer .socials').cloneNode(true);
+  const card = document.createElement('a');
+  card.href = '/assets/emirhan-eracar.vcf';
+  card.download = 'Emirhan Eracar.vcf';
+  card.textContent = 'Rehbere ekle ↓';
+  channels.append(card);
   modal.querySelector('.contact-methods').append(channels);
   document.body.append(modal);
   const subject = modal.querySelector('#letter-subject');
   const message = modal.querySelector('#letter-body');
   const status = modal.querySelector('#copy-status');
-  let filmURL = '';
+  let projectURL = '';
   let autoSubject = '';
 
   const methods = modal.querySelector('.contact-methods');
   const direct = modal.querySelector('#direct-panel');
   const mail = modal.querySelector('#mail-panel');
   const frame = direct.querySelector('iframe');
-  let selectedFilm = '';
+  let selectedProject = '';
   function choose(panel) {
     methods.hidden = Boolean(panel);
     direct.hidden = panel !== direct;
@@ -79,7 +91,7 @@
   // Only the project link is prefilled. Google handles input and confirms delivery inside its form.
   methods.querySelector('.send-direct').addEventListener('click', () => {
     const form = new URL(formURL);
-    if (filmURL) form.searchParams.set('entry.1254752528', selectedFilm + ' ' + filmURL + '\n\n');
+    if (projectURL) form.searchParams.set('entry.1254752528', selectedProject + ' ' + projectURL + '\n\n');
     direct.querySelector('#open-form').href = form.href;
     form.searchParams.set('embedded', 'true');
     if (frame.src !== form.href) frame.src = form.href;
@@ -98,7 +110,7 @@
 
   function prepareMail() {
     const title = subject.value.trim() || 'Portfolyo üzerinden iletişim';
-    const body = [message.value.trim(), filmURL].filter(Boolean).join('\n\n');
+    const body = [message.value.trim(), projectURL].filter(Boolean).join('\n\n');
     modal.querySelector('#mail-draft').href = 'mailto:' + email + '?subject=' +
       encodeURIComponent(title) + '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
     const params = new URLSearchParams({ view: 'cm', fs: '1', to: email, su: title, body });
@@ -112,15 +124,18 @@
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
-      const film = link.closest('#player');
-      const title = film?.querySelector('#player-title').textContent;
-      selectedFilm = title || '';
+      const project = link.closest('#player, #work-view, #film-seckisi');
+      const reel = project?.id === 'film-seckisi';
+      const title = reel ? 'Showreel' : project?.querySelector('h2').textContent;
+      selectedProject = title || '';
       choose(null);
-      filmURL = film ? location.origin + location.pathname + location.hash : '';
-      const note = modal.querySelector('.film-note');
-      note.hidden = !film;
-      note.textContent = film ? 'Taslağa “' + title + '” videosunun bağlantısı eklenecek.' : '';
-      if (film) film.querySelector('video').pause();
+      const url = new URL(location.pathname, location.origin);
+      url.hash = reel ? 'showreel' : location.hash;
+      projectURL = project ? url.href : '';
+      const note = modal.querySelector('.project-context');
+      note.hidden = !project;
+      note.textContent = project ? '“' + title + '” bağlantısı mesajına eklenecek.' : '';
+      project?.querySelector('video')?.pause();
       if (!subject.value.trim() || subject.value === autoSubject) {
         autoSubject = title ? 'Proje · ' + title : '';
         subject.value = autoSubject;
