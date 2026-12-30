@@ -21,14 +21,15 @@
     ['Kelebek', 0, 29, 46],
     ['Karşılaşma', frameTime(52), 19, 50],
     ['Takip', frameTime(470), 9, 39],
-    ['Kılıçlar', frameTime(643), 27, 50]
+    ['Şövalye', frameTime(676), 44, 50]
   ];
   let active = 0, playing = !reduced.matches, visible = true, elapsed = 0;
   let request = 0, queued = false, tickID, last;
+  const sceneQuery = i => i === 4 ? '?v=atelier-30a' : '';
   const buttons = scenes.map(([name], i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.innerHTML = '<img src="assets/yanki/thumb-' + i + '.webp" alt="" width="260" height="140"><i></i>';
+    b.innerHTML = '<img src="assets/yanki/thumb-' + i + '.webp' + sceneQuery(i) + '" alt="" width="260" height="140"><i></i>';
     b.setAttribute('aria-label',name + ' sahnesini seç');
     b.addEventListener('click', () => select(i, true));
     b.addEventListener('keydown', e => {
@@ -64,7 +65,7 @@
     if (i === active) { queued = false; return; }
     queued = true;
     const img = stills.find(v => !v.classList.contains('exposed'));
-    img.src = 'assets/yanki/still-' + i + '.webp';
+    img.src = 'assets/yanki/still-' + i + '.webp' + sceneQuery(i);
     try { await img.decode(); }
     catch { if(token === request) { queued = false; pause(true); } return; }
     if(token === request) display(i,img);

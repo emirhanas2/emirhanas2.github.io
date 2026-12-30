@@ -139,7 +139,6 @@
 .scene-name{order:1;min-width:112px}
 .scene-name small{font-size:11px}
 .frames button{min-height:44px}
-.premiere[data-scene="4"] .negative:after{background:linear-gradient(#050607e8,transparent 30%,#06090d55 53%,var(--ink)),linear-gradient(90deg,#070a0dfa 6%,#070a0dd6 28%,transparent 78%)}
 .mix{position:relative;z-index:1;display:grid;grid-template-columns: .8fr 1.2fr;gap:6vw;align-items:center;padding-block:clamp(50px,6vw,100px)}
 .mix h2{font-size:clamp(54px,5.6vw,87px);letter-spacing:-.065em;line-height:1.02;margin-bottom:24px;font-weight:650}
 .mix h2 em{color:var(--lime);font-weight:400}
@@ -188,7 +187,6 @@
  .tracks{padding:0 12px 14px;gap:9px}
  .transport{padding-inline:12px;font-size:12px}
  .toggles button{font-size:13px;padding-inline:9px;gap:6px}
- .premiere[data-scene="4"] .negative:after{background:linear-gradient(#070a0ded,#060a0da6 25%,transparent 43%,#07090d9c 65%,var(--ink) 95%)}
 }
 @media(max-width:375px){
  .frame-tools{display:grid;grid-template-columns:1fr auto}
